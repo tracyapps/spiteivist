@@ -1,0 +1,31 @@
+---
+/* Ransom-note lettering: every letter cut from a different magazine.
+   <Ransom>Burn it down</Ransom>
+   Screen readers hear the plain words; the jumble is decoration. */
+interface Props { text?: string; as?: 'h1' | 'h2' | 'h3' | 'p' }
+const { as: Tag = 'h2' } = Astro.props;
+const text = Astro.props.text ?? (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
+const looks = [
+  'background:#ffd60a;font-family:Unbounded,sans-serif;font-weight:900',
+  'background:#111;color:#fffdf8;font-family:Georgia,serif;font-style:italic',
+  'background:#ff86cc;font-family:"Atkinson Hyperlegible Next",sans-serif;font-weight:700',
+  'background:#fffdf8;font-family:"Courier New",monospace;font-weight:700',
+  'background:#5be3b5;font-family:Unbounded,sans-serif;font-weight:500',
+  'background:#6cd0ff;font-family:Georgia,serif;font-weight:700',
+];
+let n = 7;
+const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+const letters = [...text].map(ch => ch === ' '
+  ? { ch, style: '' }
+  : { ch, style: `${looks[Math.floor(rnd() * looks.length)]};transform:rotate(${(rnd() * 12 - 6).toFixed(1)}deg)` });
+---
+<Tag class="ransom">
+  <span class="sr">{text}</span>
+  <span aria-hidden="true">{letters.map(l => l.ch === ' ' ? <span class="gap" /> : <span class="l" style={l.style}>{l.ch}</span>)}</span>
+</Tag>
+<style>
+  .ransom{font-size:clamp(34px,6vw,72px);line-height:1.25;margin:0 0 .4em;display:flex;flex-wrap:wrap}
+  .l{display:inline-block;padding:.02em .12em;margin:.04em;border:2px solid #111;box-shadow:2px 2px 0 #111;text-transform:uppercase}
+  .gap{display:inline-block;width:.4em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>

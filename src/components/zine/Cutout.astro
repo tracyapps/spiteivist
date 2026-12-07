@@ -1,0 +1,16 @@
+---
+/* A piece of paper glued onto the page, at a tilt, with optional tape.
+   <Cutout tilt={-3} tape colour="#fffdf8">Words or images</Cutout> */
+interface Props { tilt?: number; tape?: boolean; colour?: string }
+const { tilt = -2, tape = true, colour = '#fffdf8' } = Astro.props;
+---
+<div class:list={['cutout', { tape }]} style={`--tilt:${tilt}deg;--paper:${colour}`}><slot /></div>
+<style>
+  .cutout{position:relative;background:var(--paper);color:#111;padding:clamp(16px,2.5vw,28px);border:2px solid #111;box-shadow:5px 6px 0 rgba(0,0,0,.85);transform:rotate(var(--tilt));margin:18px 6px}
+  .cutout :global(p:first-child){margin-top:0}
+  .cutout :global(p:last-child){margin-bottom:0}
+  .tape::before,.tape::after{content:"";position:absolute;top:-12px;width:64px;height:24px;background:rgba(255,214,10,.75)}
+  .tape::before{left:-10px;transform:rotate(-28deg)}
+  .tape::after{right:-10px;transform:rotate(24deg)}
+  :global(.calm) .cutout{transform:rotate(var(--tilt))}
+</style>

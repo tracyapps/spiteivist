@@ -1,0 +1,12 @@
+---
+import Window from '../components/os/Window.astro';
+---
+<Window id="w-grad" title="grad[hue]ly" x={0.22} y={0.2} colour="var(--pink)">
+  <div class="body">
+    <p class="tagline">Put the rainbow back in order.</p>
+    <p>A tiny taste: sort these from lightest to darkest. Pick one, then pick where it goes.</p>
+    <div class="swatches" id="sw" role="group" aria-label="Swatches"></div>
+    <p class="msg" id="sw-msg" aria-live="polite"></p>
+    <div class="row"><button class="b alt" type="button" id="shuffle">Shuffle</button><a class="b" href="https://gradhuely.com" target="_blank" rel="noopener">Play the real one<span class="sr"> (new tab)</span></a></div>
+  </div>
+</Window>

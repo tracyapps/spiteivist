@@ -1,0 +1,39 @@
+---
+/*
+  "Pull up a chair": one form for every kind of contribution.
+  Where submissions go is set by "formEndpoint" in src/data/site.json. Until that's set,
+  the form offers to copy the message instead of pretending it sent.
+*/
+import Window from '../components/os/Window.astro';
+import site from '../data/site.json';
+---
+<Window id="w-chair" title="Pull up a chair" x={0.34} y={0.04} colour="var(--sun)" suggest={false}>
+  <div class="body">
+    <p>There's always room at this table. Send a pitch, a link, a fix, or just raise your hand.</p>
+    <form class="form" id="chair-form" novalidate data-endpoint={site.formEndpoint}>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input type="text" id="f-hp" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field"><label for="f-type">What brings you here?</label>
+        <select id="f-type" name="type">
+          <option value="zine">Write or make something for the zine</option>
+          <option value="network">Join the podcast network</option>
+          <option value="wallpaper">Submit a wallpaper design</option>
+          <option value="link">Add a link or resource</option>
+          <option value="correction">Fix something that's wrong</option>
+          <option value="help">Help out</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <p class="tip" id="f-tip"></p>
+      <div class="field"><label for="f-about">Which part of the site? <span class="opt">(optional)</span></label><input type="text" id="f-about" name="about" autocomplete="off"></div>
+      <div class="two">
+        <div class="field"><label for="f-name">What should we call you? <span class="opt">(optional)</span></label><input type="text" id="f-name" name="name" autocomplete="nickname"></div>
+        <div class="field"><label for="f-contact">How can we reach you? <span class="opt" id="f-contact-req">(optional)</span></label><input type="text" id="f-contact" name="contact" autocomplete="email" aria-describedby="f-contact-err"><p class="err-msg" id="f-contact-err" hidden>We need a way to write back for this one.</p></div>
+      </div>
+      <div class="field"><label for="f-link">A link <span class="opt">(optional: your show, your work, a source)</span></label><input type="url" id="f-link" name="link" inputmode="url" placeholder="https://" aria-describedby="f-link-err"><p class="err-msg" id="f-link-err" hidden>Links need to start with https://</p></div>
+      <div class="field"><label for="f-msg">Tell us</label><textarea id="f-msg" name="message" required aria-describedby="f-msg-err"></textarea><p class="err-msg" id="f-msg-err" hidden>Write a little something first.</p></div>
+      <p class="privacy">Only tapps and the site's editors read what you send. Nothing is published without asking you first.</p>
+      <div class="row tight"><button class="b" type="submit" id="f-send">Send it</button><button class="b alt" type="button" id="f-copy" hidden>Copy my message</button></div>
+      <p class="status" id="f-status" aria-live="polite"></p>
+    </form>
+  </div>
+</Window>

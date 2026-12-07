@@ -1,0 +1,12 @@
+---
+import Window from '../components/os/Window.astro';
+const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+---
+<Window id="w-doku" title="*doku" x={0.36} y={0.1} colour="var(--sun)">
+  <div class="body">
+    <div class="sgrid" aria-hidden="true">{[...puzzle].map(c => <span>{c === '0' ? '' : c}</span>)}</div>
+    <p class="tagline">Your kind of puzzle.</p>
+    <p>Classic, colours and jigsaw modes. Unlimited puzzles, without lives or pressure. Rest is resistance.</p>
+    <div class="row"><a class="b" href="https://stardoku.app" target="_blank" rel="noopener">Go to stardoku.app<span class="sr"> (new tab)</span></a></div>
+  </div>
+</Window>

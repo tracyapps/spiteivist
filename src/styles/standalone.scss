@@ -1,0 +1,9 @@
+/* The thin bar on inner pages when they're opened directly (not inside SpiteOS).
+   Inside SpiteOS the browser window already has its own address bar, so this hides. */
+.standalone{
+  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;
+  background:#111;color:#fff;padding:8px max(5vw,16px);font:700 15px/1.3 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  a{color:#fff;text-underline-offset:3px;padding:8px 0;display:inline-block}
+  a:focus-visible{outline:3px solid #ffd60a;outline-offset:2px;box-shadow:none}
+}
+.framed .standalone{display:none}

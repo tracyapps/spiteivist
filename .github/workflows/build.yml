@@ -1,0 +1,17 @@
+# Builds the site on every push and pull request, so a broken file shows up as a red X on GitHub
+# before it ever reaches the live site.
+name: Build
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build

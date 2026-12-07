@@ -1,0 +1,12 @@
+---
+/* Two facing pages, side by side on wide screens, stacked on phones.
+   <Spread>  ...left page...  <hr/>  ...right page...  </Spread>  -- or use two <div>s. */
+interface Props { gap?: string }
+const { gap = 'clamp(16px,3vw,40px)' } = Astro.props;
+---
+<div class="spread" style={`--gap:${gap}`}><slot /></div>
+<style>
+  .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-block:clamp(24px,4vw,56px)}
+  .spread > :global(hr){display:none}
+  @media (max-width:700px){.spread{grid-template-columns:minmax(0,1fr)}}
+</style>

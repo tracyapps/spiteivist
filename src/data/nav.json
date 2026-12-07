@@ -1,0 +1,8 @@
+[
+  { "label": "Manifesto", "window": "w-man" },
+  { "label": "Toolkit", "page": "/toolkit/" },
+  { "label": "Podcast", "window": "w-player" },
+  { "label": "Zine", "window": "w-zine" },
+  { "label": "Take action", "window": "w-act" },
+  { "label": "Pull up a chair", "chair": "other" }
+]

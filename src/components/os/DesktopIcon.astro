@@ -1,0 +1,9 @@
+---
+import { icon } from '../../lib/icons';
+import { actionAttrs, type Action } from '../../lib/actions';
+interface Props { item: Action & { label: string; icon: string } }
+const { item } = Astro.props;
+// "manifesto.txt" can break before ".txt" on narrow screens
+const label = item.label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\./g, '<wbr>.');
+---
+<div role="listitem"><button class="ico" type="button" {...actionAttrs(item)}><Fragment set:html={icon(item.icon)} /><span set:html={label} /></button></div>

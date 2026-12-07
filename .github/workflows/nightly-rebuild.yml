@@ -1,0 +1,19 @@
+# Rebuilds the live site every night, so the network page picks up new episodes from friends' RSS feeds.
+# Setup (once the host is picked): make a "deploy hook" URL in Vercel or Cloudflare Pages, then add it
+# to this repo under Settings > Secrets and variables > Actions as DEPLOY_HOOK_URL.
+# Until that secret exists, this does nothing.
+name: Nightly rebuild
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 09:17 UTC, about 3 AM in Chicago
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the deploy hook
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "No DEPLOY_HOOK_URL secret yet. Skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild started."

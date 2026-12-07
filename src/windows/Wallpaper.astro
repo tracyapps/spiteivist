@@ -1,0 +1,28 @@
+---
+/* The wallpaper picker. Drawn presets are in src/scripts/wallpapers.js; image wallpapers are listed in src/data/wallpapers.json. */
+import Window from '../components/os/Window.astro';
+import wallpapers from '../data/wallpapers.json';
+---
+<Window id="w-paper" title="Wallpaper" x={0.3} y={0.05} colour="var(--sky)">
+  <div class="body">
+    <p>Dress the desktop in your own spite. Your pick is remembered in this browser.</p>
+    <ul class="papers" id="papers"></ul>
+    <fieldset class="diy" id="diy">
+      <legend>Make your own</legend>
+      <div class="field"><label for="wp-ground">Ground</label><input type="color" id="wp-ground" value="#2f9e44"></div>
+      <div class="field"><label for="wp-accent">Accent</label><input type="color" id="wp-accent" value="#ffd60a"></div>
+      <div class="field"><label for="wp-pattern">Pattern</label><select id="wp-pattern"><option value="stripes">Stripes</option><option value="dots">Halftone dots</option><option value="waves">Waves</option><option value="none">None</option></select></div>
+      <label class="check" for="wp-word"><input type="checkbox" id="wp-word" checked>Big “spite” wordmark</label>
+      <div class="field wide"><label for="wp-text">Wordmark text</label><input type="text" id="wp-text" value="spite" maxlength="14"></div>
+      <div class="wide"><button class="b" type="button" id="wp-use-diy">Use my wallpaper</button></div>
+    </fieldset>
+    <div class="dl" id="wp-dl">
+      <span class="lab">Download the current one:</span>
+      <button class="b alt" type="button" data-size="phone">For my phone</button>
+      <button class="b alt" type="button" data-size="desktop">For my computer</button>
+    </div>
+    <p class="status" id="wp-status" aria-live="polite"></p>
+    <div class="row"><button class="b" type="button" data-chair="wallpaper" data-about="Wallpaper designs">Submit a wallpaper design</button></div>
+  </div>
+  <script type="application/json" id="wallpaper-images" set:html={JSON.stringify(wallpapers.images)} />
+</Window>

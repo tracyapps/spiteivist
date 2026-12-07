@@ -1,0 +1,44 @@
+---
+/*
+  The layout for every page that opens inside SpiteOS's browser window
+  (toolkit, network, episodes, zines, plain pages). Each one also works on its own at its real address.
+  Pages import their own fonts (src/fonts/) and styles (src/styles/).
+*/
+import site from '../data/site.json';
+import '../styles/standalone.scss';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · {site.name}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title={site.podcast.title} href="/podcast/feed.xml">
+  <script is:inline>
+    // runs before paint: inside SpiteOS, hide the standalone bar; follow the OS motion setting
+    if (window.parent !== window) document.documentElement.classList.add('framed');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calm');
+  </script>
+  <slot name="head" />
+</head>
+<body>
+  <nav class="standalone" aria-label="Site">
+    <a href={`/?open=${encodeURIComponent(Astro.url.pathname)}`}>Open this page in SpiteOS</a>
+    <span>{site.domain}{Astro.url.pathname}</span>
+  </nav>
+  <slot />
+  <script>
+    import '../scripts/bridge.js';
+  </script>
+</body>
+</html>

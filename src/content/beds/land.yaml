@@ -1,0 +1,10 @@
+name: Land
+blurb: The land has stewards. Learn who they are.
+colour: "#6fd38a"
+order: 3
+items:
+  - name: Native Land Digital
+    url: https://native-land.ca
+    note: Find whose land you're on.
+  - name: Land back funds
+    note: Indigenous-led groups to support directly. Coming soon.

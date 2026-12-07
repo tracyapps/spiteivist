@@ -1,0 +1,43 @@
+---
+/*
+  SpiteBox, the podcast player. Its playlist is built from src/content/episodes/.
+  Episodes with `audio:` really play; ones without it run the tape visually.
+*/
+import Window from '../components/os/Window.astro';
+import { getEpisodes, toSeconds } from '../lib/episodes';
+const eps = (await getEpisodes()).map(e => ({
+  slug: e.id, n: e.data.number, title: e.data.title, dur: toSeconds(e.data.duration), audio: e.data.audio?.url ?? null,
+}));
+const reel = '<svg class="reel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fffdf8" stroke="#111" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#1d0b22"/><path d="M20 4v8M20 28v8M4 20h8M28 20h8" stroke="#1d0b22" stroke-width="3"/></svg>';
+---
+<Window id="w-player" title="SpiteBox" x={0.6} y={0.06} suggest={false}>
+  <div class="deck" id="deck">
+    <div class="lcd">
+      <div class="reels" aria-hidden="true" set:html={reel + reel} />
+      <div>
+        <div class="ticker" aria-hidden="true"><span id="tick"></span></div>
+        <div class="readout">
+          <div class="time" id="time" aria-hidden="true">00:00</div>
+          <div class="viz" id="viz" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="seek"><label for="seek">Position</label><input type="range" id="seek" min="0" max="1" value="0" step="1"></div>
+    <div class="ctrls">
+      <button class="key" type="button" id="prev" aria-label="Previous episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM20 4 9 12l11 8z" fill="#111"/></svg></button>
+      <button class="key big" type="button" id="play" aria-pressed="false" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi" d="M6 3 L21 12 L6 21Z" fill="#111"/></svg></button>
+      <button class="key" type="button" id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="#111"/></svg></button>
+      <button class="key" type="button" id="next" aria-label="Next episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h3v16h-3zM4 4l11 8-11 8z" fill="#111"/></svg></button>
+      <div class="vol"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="80"></div>
+    </div>
+    <div class="deck-row">
+      <button class="b" type="button" id="details">Episode page</button>
+      <button class="b alt" type="button" data-page="/network/" data-title="The Spiteivist Network">Network</button>
+      <button class="b alt" type="button" id="pl-toggle" aria-expanded="true" aria-controls="pl">Playlist</button>
+    </div>
+    <ol class="pl" id="pl" aria-label="Playlist"></ol>
+    <p class="sr" id="pl-live" aria-live="polite"></p>
+    <p class="feed-link"><a href="/podcast/feed.xml">RSS feed</a> for your podcast app</p>
+  </div>
+  <script type="application/json" id="episodes-data" set:html={JSON.stringify(eps)} />
+</Window>

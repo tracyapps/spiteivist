@@ -1,0 +1,97 @@
+---
+/*
+  /toolkit/ : the concrete "Through the Cracks" page.
+  Seed packets come from src/content/tools/, resource beds from src/content/beds/.
+*/
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import site from '../data/site.json';
+import '../fonts/concrete.js';
+import '../styles/toolkit.scss';
+
+const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
+const beds = (await getCollection('beds')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(tools.map(t => render(t)));
+// each tool can have an .svg with the same name for its packet art
+const art = import.meta.glob('/src/content/tools/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const artFor = (id: string) => art[`/src/content/tools/${id}.svg`]?.replace('<svg ', '<svg aria-hidden="true" focusable="false" ') ?? '';
+---
+<Page title="Toolkit" description="Tools that grew through the cracks, and resources planted where you can find them.">
+  <a class="skip" href="#tools">Skip to the tools</a>
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <svg class="slab" id="slab" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><pattern id="speck" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="1.4" fill="#6f6a64"/><circle cx="40" cy="6" r="1" fill="#b3aea7"/><circle cx="26" cy="38" r="1.6" fill="#77726c"/><circle cx="52" cy="48" r="1.1" fill="#b8b3ac"/></pattern></defs>
+        <rect width="1200" height="760" fill="#9a958f"/><rect width="1200" height="760" fill="url(#speck)"/>
+        <path d="M0 380 H1200 M600 0 V760" stroke="#87827c" stroke-width="6"/>
+        <g id="cracks"></g><g id="plants"></g><g id="fx"></g>
+      </svg>
+      <div class="hero-copy">
+        <span class="crumb">Toolkit and resources</span>
+        <h1 id="h1">Tools that grew <span class="paint">through the cracks.</span></h1>
+        <p class="tape">Each one exists because a corporation walked away from the people who depended on it. So we planted our own.</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="bomb" type="button">Throw a seed bomb</button>
+        <p class="tally" aria-live="polite" aria-atomic="true"><b id="count">5</b>cracks in the system</p>
+      </div>
+    </section>
+
+    <section class="band packets-sec" id="tools" aria-labelledby="tools-h" tabindex="-1">
+      <div class="wrap">
+        <h2 id="tools-h">The spite seed packets</h2>
+        <p class="lede">Made by tapps, out of spite and care, for everyone who got left behind. Built a spiteful tool of your own? <button class="link-btn" type="button" data-ask="link" data-about="Toolkit: seed packets">Tell us about it.</button></p>
+        <div class="packets">
+          {tools.map((tool, k) => {
+            const { Content } = rendered[k];
+            return (
+              <article class="packet" style={`--pic:${tool.data.colour}`}>
+                <div class="crimp" aria-hidden="true"></div>
+                <div class="pic" set:html={artFor(tool.id)} />
+                <h3>{tool.data.name}</h3>
+                <p class="tag">{tool.data.tagline}</p>
+                <div class="about"><Content /></div>
+                <dl>{tool.data.facts.map(f => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}</dl>
+                <a class="go" href={tool.data.url} target="_blank" rel="noopener">{tool.data.linkText}<span class="sr"> (opens in a new tab)</span></a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="beds-h">
+      <div class="wrap">
+        <h2 id="beds-h">Resource beds</h2>
+        <p class="lede">Other people's good work, planted where you can find it. Take what you need, share what you can.</p>
+        <div class="beds">
+          {beds.map(bed => (
+            <div class="bed" style={`--c:${bed.data.colour}`}>
+              <h3>{bed.data.name}</h3>
+              <p>{bed.data.blurb}</p>
+              <ul>
+                {bed.data.items.map(item => (
+                  <li>
+                    {item.url
+                      ? <a href={item.url} target="_blank" rel="noopener">{item.name}<span class="sr"> (opens in a new tab)</span></a>
+                      : <b>{item.name}</b>}
+                    {item.note && <span>{item.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="asks">
+          <button class="btn" type="button" data-ask="link" data-about="Toolkit: resource beds">Suggest a resource</button>
+          <button class="btn ghost" type="button" data-ask="correction" data-about="Toolkit: resource beds">Report a broken or wrong link</button>
+          <button class="btn ghost" type="button" data-ask="help" data-about="Toolkit">Help tend the garden</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+  <script>
+    import '../scripts/seed-bombs.js';
+  </script>
+</Page>

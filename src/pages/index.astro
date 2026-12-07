@@ -1,0 +1,110 @@
+---
+/*
+  The home page: SpiteOS, the desktop.
+    Menu bar items   -> src/data/nav.json
+    Desktop icons    -> src/data/desktop.json (icons are SVGs in src/icons/)
+    Windows          -> src/windows/ (one file each)
+    Footer text      -> src/data/site.json
+*/
+import site from '../data/site.json';
+import nav from '../data/nav.json';
+import desktop from '../data/desktop.json';
+import DesktopIcon from '../components/os/DesktopIcon.astro';
+import { icon } from '../lib/icons';
+import { actionAttrs } from '../lib/actions';
+import Welcome from '../windows/Welcome.astro';
+import Browser from '../windows/Browser.astro';
+import Player from '../windows/Player.astro';
+import Exp from '../windows/Exp.astro';
+import Doku from '../windows/Doku.astro';
+import Grad from '../windows/Grad.astro';
+import Manifesto from '../windows/Manifesto.astro';
+import Act from '../windows/Act.astro';
+import Junk from '../windows/Junk.astro';
+import Wallpaper from '../windows/Wallpaper.astro';
+import Zine from '../windows/Zine.astro';
+import Chair from '../windows/Chair.astro';
+import Bin from '../windows/Bin.astro';
+import '../fonts/os.js';
+import '../fonts/lcd.js';
+import '../styles/spiteos.scss';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{site.name}: SpiteOS</title>
+  <meta name="description" content={site.description}>
+  <link rel="canonical" href={site.url + '/'}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title={site.podcast.title} href="/podcast/feed.xml">
+  <meta property="og:title" content={site.name}>
+  <meta property="og:description" content={site.description}>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desktop</a>
+
+<header class="menubar">
+  <a class="os" href="#desk" aria-label="SpiteOS, Spiteivist home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff5f1f" stroke="#fff" stroke-width="2"/><path d="M12 4 C16 9 17 11 15 15 C14 17 10 17 9 15 C7 11 10 9 12 4Z" fill="#ffd60a"/></svg>
+    SpiteOS
+  </a>
+  <nav aria-label="Main">
+    <ul>{nav.map(item => <li><button type="button" {...actionAttrs(item)}>{item.label}</button></li>)}</ul>
+  </nav>
+  <div class="tray">
+    <span class="nowplaying" id="np-tray" aria-hidden="true"></span>
+    <button class="calm-btn" id="calm" type="button" aria-pressed="false">Pause motion</button>
+    <span class="clock" id="clock" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="desk" class="desk" tabindex="-1">
+  <h1 class="sr">Spiteivist: an operating system built out of spite</h1>
+  <div class="paper-name" aria-hidden="true">spite</div>
+
+  <div class="icons" role="list" aria-label="Desktop">
+    {desktop.icons.map(item => <DesktopIcon item={item} />)}
+  </div>
+
+  <div class="junk" role="list" aria-label="Legacy software">
+    {desktop.junk.map(j => (
+      <div role="listitem"><button class="ico sys" type="button" data-open={`w-${j.id}`} data-sys={j.id} data-name={j.label}><Fragment set:html={icon(j.icon)} /><span set:html={j.label.replace(/([a-z])([A-Z])/g, '$1<wbr>$2').replace('.', '<wbr>.')} /></button></div>
+    ))}
+  </div>
+
+  <button class="ico bin" type="button" id="bin" data-open="w-bin"><Fragment set:html={icon('dustbin')} /><span id="bin-label">Dustbin of History</span></button>
+
+  <Welcome />
+  <Browser />
+  <Player />
+  <Exp />
+  <Doku />
+  <Grad />
+  <Manifesto />
+  <Act />
+  <Junk />
+  <Wallpaper />
+  <Zine />
+  <Chair />
+  <Bin />
+
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+
+<footer class="foot">
+  {site.footer.map(line => <span>{line}</span>)}
+  <span><a href="/about/">About</a> · <a href="/podcast/feed.xml">Podcast RSS</a></span>
+</footer>
+
+<script>
+  import '../scripts/spiteos.js';
+  import '../scripts/player.js';
+  import '../scripts/toys.js';
+  import '../scripts/wallpapers.js';
+  import '../scripts/chair.js';
+  import '../scripts/start.js';
+</script>
+</body>
+</html>

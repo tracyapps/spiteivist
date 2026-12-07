@@ -1,0 +1,9 @@
+name: Rest and care
+blurb: Rest is resistance. So is asking for help.
+colour: "#9fd8ff"
+order: 4
+items:
+  - name: Mutual aid networks
+    note: Ask, offer, and organize locally. Coming soon.
+  - name: Crisis lines run by and for us
+    note: Peer support that won't send cops. Coming soon.

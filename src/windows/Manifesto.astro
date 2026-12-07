@@ -1,0 +1,8 @@
+---
+/* The words live in src/data/manifesto.txt. Line breaks are kept exactly as typed. */
+import Window from '../components/os/Window.astro';
+import text from '../data/manifesto.txt?raw';
+---
+<Window id="w-man" title="manifesto.txt" x={0.26} y={0.1} colour="var(--paper)">
+  <div class="body"><p class="note">{text.trim()}<span class="caret" aria-hidden="true"></span></p></div>
+</Window>

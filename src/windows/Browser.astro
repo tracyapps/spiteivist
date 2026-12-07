@@ -1,0 +1,17 @@
+---
+/* The browser window: site sections (toolkit, network, episodes, zines, pages) open here, full page. */
+import Window from '../components/os/Window.astro';
+import site from '../data/site.json';
+---
+<Window id="w-browser" title="Browser" x={0.1} y={0.04} suggest={false}>
+  <button slot="bar" class="mx" type="button" id="maxi" aria-pressed="true" aria-label="Exit full page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+  <div class="chrome">
+    <button class="nav-b" type="button" id="back" aria-label="Back" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3 L5 10 L12 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <button class="nav-b" type="button" id="fwd" aria-label="Forward" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3 L15 10 L8 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <button class="nav-b" type="button" id="reload" aria-label="Reload"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10 A6 6 0 1 1 13 4.8 M13 1 V5 H17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+    <button class="nav-b wide" type="button" id="b-suggest">Suggest a change</button>
+    <div class="addr"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="1" fill="#111"/><path d="M4 6 V4 a3 3 0 0 1 6 0 V6" fill="none" stroke="#111" stroke-width="2"/></svg><span class="sr">Address: </span><span id="addr">{site.domain}</span></div>
+    <a class="nav-b wide" id="b-out" href="/" target="_blank" rel="noopener">Open in a tab<span class="sr"> (new tab)</span></a>
+  </div>
+  <div class="view"><iframe id="frame" title="Page" src="about:blank"></iframe></div>
+</Window>

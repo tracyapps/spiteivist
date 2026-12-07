@@ -1,0 +1,23 @@
+---
+/* /zines/ : the zine shelf. */
+import Page from '../../layouts/Page.astro';
+import { getZines } from '../../lib/zines';
+import '../../fonts/os.js';
+import '../../styles/zine.scss';
+const zines = await getZines();
+---
+<Page title="Zines" description="No templates, no house style, no gatekeepers.">
+  <main class="zine">
+    <header class="zine-head">
+      <h1>The zine shelf</h1>
+      <p>No templates, no house style, no gatekeepers. If it's furious, tender, funny or true, it belongs.</p>
+    </header>
+    {zines.length
+      ? <ul class="shelf">{zines.map(z => <li><a href={`/zines/${z.id}/`} style={`--c:${z.data.colour}`}><h2>{z.data.title}</h2><p>{z.data.summary}</p></a></li>)}</ul>
+      : <p>The first issue is being cut and pasted right now.</p>}
+    <footer class="zine-foot">
+      <button class="b" type="button" data-ask="zine" data-about="Zine">Pitch something</button>
+      <button class="b alt" type="button" data-ask="help" data-about="Zine: editing, layout, printing">Help make it</button>
+    </footer>
+  </main>
+</Page>

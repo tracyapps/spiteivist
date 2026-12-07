@@ -1,0 +1,18 @@
+---
+import Window from '../components/os/Window.astro';
+import { getZines } from '../lib/zines';
+const zines = await getZines();
+const tags = ['Essays', 'Poems', 'Prayers', 'Comics', 'Collage', 'Photos', 'Recipes', 'How-tos', 'Letters', 'Rants'];
+---
+<Window id="w-zine" title="Zine" x={0.28} y={0.08} colour="var(--pink)">
+  <div class="body">
+    <h3>{zines.length ? 'Fresh off the copier.' : 'The zine is being cut and pasted right now.'}</h3>
+    <p>No templates, no house style, no gatekeepers. If it's furious, tender, funny or true, it belongs. Drafts, sketches and half-formed rage all welcome.</p>
+    <ul class="tags">{tags.map(t => <li>{t}</li>)}</ul>
+    <div class="row">
+      {zines.length > 0 && <button class="b" type="button" data-page="/zines/" data-title="Zines">Read the zines</button>}
+      <button class:list={['b', { alt: zines.length > 0 }]} type="button" data-chair="zine" data-about="Zine">Pitch something</button>
+      <button class="b alt" type="button" data-chair="help" data-about="Zine: editing, layout, printing">Help make it</button>
+    </div>
+  </div>
+</Window>

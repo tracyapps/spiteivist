@@ -1,0 +1,13 @@
+---
+/* The checklist lives in src/data/actions.json. */
+import Window from '../components/os/Window.astro';
+import actions from '../data/actions.json';
+---
+<Window id="w-act" title="Take action" x={0.4} y={0.16} colour="var(--mint)">
+  <div class="body">
+    <p>{actions.intro}</p>
+    <ul class="checks">
+      {actions.items.map(item => <li><label><input type="checkbox"><span>{item}</span></label></li>)}
+    </ul>
+  </div>
+</Window>

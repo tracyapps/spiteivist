@@ -1,0 +1,23 @@
+/* The bare frame around every zine. Zines bring their own looks through blocks (src/components/zine/),
+   so this stays out of the way on purpose. */
+:root{color-scheme:light;--ink:#111;--paper:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--zine,#ff86cc);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px #ffd60a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zine{max-width:1100px;margin-inline:auto;padding:clamp(24px,5vw,64px) max(4vw,16px)}
+.zine-head{margin-bottom:clamp(24px,4vw,48px)}
+.zine-head .meta{font-weight:700;margin:0 0 6px}
+.zine-head h1{font:900 clamp(40px,7vw,96px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;margin:0 0 12px;text-wrap:balance}
+.zine-body > :where(p, ul, ol, blockquote){max-width:62ch}
+.zine-body img{max-width:100%;height:auto;display:block}
+.zine-foot{margin-top:clamp(32px,5vw,64px);border-top:3px dashed var(--ink);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.b{font:700 15px/1 Unbounded,sans-serif;border:3px solid var(--ink);border-radius:999px;padding:12px 18px;min-height:46px;background:#ffd60a;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.b.alt{background:var(--paper)}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.draft-flag{background:#111;color:#ffd60a;font:700 14px/1 Unbounded,sans-serif;padding:8px 12px;display:inline-block;margin-bottom:12px}
+.shelf{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.shelf a{display:block;border:3px solid var(--ink);background:var(--c);padding:18px;box-shadow:6px 6px 0 var(--ink);text-decoration:none;min-height:180px}
+.shelf h2{font:900 24px/1.05 Unbounded,sans-serif;margin:0 0 8px}

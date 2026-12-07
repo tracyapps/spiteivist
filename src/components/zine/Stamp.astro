@@ -1,0 +1,10 @@
+---
+/* A rubber stamp. <Stamp>Paid in full</Stamp>  or  <Stamp colour="#111" tilt={8}>Denied</Stamp>
+   Pick an ink colour with at least 4.5:1 contrast against the page behind it. */
+interface Props { colour?: string; tilt?: number }
+const { colour = '#7a0036', tilt = -8 } = Astro.props;
+---
+<p class="stamp" style={`--ink:${colour};--tilt:${tilt}deg`}><slot /></p>
+<style>
+  .stamp{display:inline-block;font:900 clamp(20px,3vw,34px)/1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);border:5px double var(--ink);border-radius:8px;padding:.3em .6em;transform:rotate(var(--tilt));margin:.6em 0;mix-blend-mode:multiply}
+</style>

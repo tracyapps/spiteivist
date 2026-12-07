@@ -1,0 +1,20 @@
+{
+  "name": "Spiteivist",
+  "domain": "spiteivist.com",
+  "url": "https://spiteivist.com",
+  "description": "An operating system for people who are done asking nicely. Tools, zines and a podcast network, built out of spite and care.",
+  "footer": [
+    "No trackers. No ads. No billionaires were consulted.",
+    "Copy and episodes are draft samples."
+  ],
+  "formEndpoint": "",
+  "podcast": {
+    "title": "The Spiteivist podcast",
+    "author": "tapps",
+    "description": "Long talks about short fuses. Organizers, theologians, land defenders, and people who are simply done.",
+    "language": "en-us",
+    "category": "Society & Culture",
+    "explicit": true,
+    "cover": "/podcast-cover.png"
+  }
+}

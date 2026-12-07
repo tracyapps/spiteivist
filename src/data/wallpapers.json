@@ -1,0 +1,4 @@
+{
+  "_readme": "Image wallpapers. Drop the file in public/wallpapers/ and add an entry here. The drawn presets (Blood orange, Concrete bloom...) live in src/scripts/wallpapers.js.",
+  "images": []
+}

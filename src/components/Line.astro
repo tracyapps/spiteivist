@@ -1,0 +1,9 @@
+---
+/* One turn of talk in an episode transcript.  <Line t="04:12" who="Host">What they said.</Line> */
+interface Props { t: string; who: string }
+const { t, who } = Astro.props;
+---
+<div class="line" data-t={t}>
+  <time>{t}</time>
+  <div><b>{who}</b><div class="said"><slot /></div></div>
+</div>

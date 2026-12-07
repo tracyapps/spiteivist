@@ -1,0 +1,10 @@
+name: Food
+blurb: Everyone eats. No forms, no means testing.
+colour: "#ffb627"
+order: 1
+items:
+  - name: Freedge
+    url: https://freedge.org
+    note: Find or start a community fridge near you.
+  - name: Seed libraries
+    note: Borrow seeds, grow food, return seeds. Local list to come.

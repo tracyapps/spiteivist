@@ -1,0 +1,27 @@
+---
+/*
+  Plain pages: every file in src/content/pages/ becomes a page at its own address.
+  src/content/pages/about.mdx -> /about/
+  A page that needs its own wild layout can skip this and be its own .astro file in src/pages/.
+*/
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import '../fonts/os.js';
+import '../styles/page.scss';
+
+export async function getStaticPaths() {
+  return (await getCollection('pages')).map(page => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+<Page title={page.data.title} description={page.data.description}>
+  <main>
+    <header class="hd" style={`--c:${page.data.colour}`}><h1>{page.data.title}</h1></header>
+    <div class="prose"><Content /></div>
+    <div class="foot">
+      <button class="b" type="button" data-ask="correction" data-about={page.data.title}>Suggest a change</button>
+      <button class="b alt" type="button" data-ask="help" data-about={page.data.title}>Offer to help</button>
+    </div>
+  </main>
+</Page>

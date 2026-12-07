@@ -1,0 +1,83 @@
+---
+/*
+  /podcast/<episode>/ : the show notes page that pops out of SpiteBox.
+  Everything here comes from src/content/episodes/<episode>/index.mdx.
+*/
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Line from '../../components/Line.astro';
+import { getEpisodes, pad, toSeconds, type Episode } from '../../lib/episodes';
+import '../../fonts/os.js';
+import '../../styles/episode.scss';
+
+export async function getStaticPaths() {
+  const eps = await getEpisodes();
+  return eps.map(ep => ({ params: { slug: ep.id }, props: { ep, eps } }));
+}
+interface Props { ep: Episode; eps: Episode[] }
+const { ep, eps } = Astro.props;
+const d = ep.data;
+const { Content } = await render(ep);
+const mins = Math.round(toSeconds(d.duration) / 60);
+const when = d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Page title={d.title} description={d.summary}>
+  <main style={`--field:${d.colour}`}>
+    <section class="card band" aria-labelledby="t">
+      <div class="wrap">
+        <div class="num" aria-hidden="true">{pad(d.number)}</div>
+        <div>
+          <p class="meta">Episode {d.number} · {mins} min · <time datetime={d.date.toISOString().slice(0, 10)}>{when}</time></p>
+          <h1 id="t">{d.title}</h1>
+          <p class="sum">{d.summary}</p>
+          <div class="row">
+            <button class="b" type="button" data-play={ep.id}><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4 L36 20 L8 36Z" fill="#111"/></svg>Play in SpiteBox</button>
+            <a class="b alt" href="#transcript">Read the transcript</a>
+            {d.audio && <a class="b alt" href={d.audio.url} download>Download the audio</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap cols">
+        <section aria-labelledby="tx-h" id="transcript" tabindex="-1">
+          <h2 id="tx-h">Transcript</h2>
+          <div class="tx"><Content components={{ Line }} /></div>
+        </section>
+        <aside class="side" aria-label="Episode details">
+          {d.chapters.length > 0 && (
+            <section class="box" aria-labelledby="ch-h"><h2 id="ch-h">Chapters</h2>
+              <ol class="chap" id="chap">
+                {d.chapters.map(c => <li><button type="button" data-t={c.t}><time>{c.t}</time><span>{c.title}</span></button></li>)}
+              </ol>
+            </section>
+          )}
+          {d.links.length > 0 && (
+            <section class="box" aria-labelledby="ln-h"><h2 id="ln-h">Links and reading</h2>
+              <ul class="links">
+                {d.links.map(l => <li>{l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}<span class="sr"> (opens in a new tab)</span></a> : <b>{l.name}</b>}{l.note && <span>{l.note}</span>}</li>)}
+              </ul>
+            </section>
+          )}
+          <section class="box" aria-labelledby="hp-h"><h2 id="hp-h">Make it better</h2>
+            <div class="other">
+              <button class="b alt" type="button" data-ask="correction" data-about={`Transcript: ${d.title}`}>Suggest a transcript fix</button>
+              <button class="b alt" type="button" data-ask="other" data-about={`Podcast pitch (from ${d.title})`}>Pitch a guest or topic</button>
+            </div>
+          </section>
+          {eps.length > 1 && (
+            <section class="box" aria-labelledby="mo-h"><h2 id="mo-h">More episodes</h2>
+              <div class="other">
+                {eps.filter(e => e.id !== ep.id).map(e => <a class="b" style={`background:${e.data.colour}`} href={`/podcast/${e.id}/`}>{pad(e.data.number)}. {e.data.title}</a>)}
+              </div>
+            </section>
+          )}
+        </aside>
+      </div>
+    </div>
+  </main>
+  <script>
+    import '../../scripts/episode.js';
+  </script>
+</Page>

@@ -1,0 +1,35 @@
+---
+/*
+  A SpiteOS window. Every window on the desktop is one of these.
+    id      unique, starts with "w-" (desktop icons and menu items open it by this id)
+    title   the title bar text
+    x, y    where it opens, as a fraction of the desktop (0 to 1)
+    colour  title bar colour
+    suggest show the "Suggest a change / Offer to help" footer (default true)
+*/
+interface Props {
+  id: string;
+  title: string;
+  x?: number;
+  y?: number;
+  colour?: string;
+  class?: string;
+  suggest?: boolean;
+}
+const { id, title, x = 0.3, y = 0.1, colour, class: cls, suggest = true } = Astro.props;
+---
+<section class:list={['win', cls]} id={id} role="dialog" aria-labelledby={`${id}-t`} hidden data-x={x} data-y={y} style={colour ? `--c:${colour}` : undefined}>
+  <header class="bar">
+    <h2 id={`${id}-t`}>{title}</h2>
+    <slot name="bar" />
+    <button class="x" type="button" aria-label={`Close ${title}`}>×</button>
+  </header>
+  <slot />
+  {suggest && (
+    <div class="suggest">
+      <span>Something missing or wrong?</span>
+      <button type="button" data-chair="correction" data-about={title}>Suggest a change</button>
+      <button type="button" data-chair="help" data-about={title}>Offer to help</button>
+    </div>
+  )}
+</section>

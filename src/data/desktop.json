@@ -1,0 +1,21 @@
+{
+  "icons": [
+    { "label": "Welcome", "icon": "welcome", "window": "w-welcome" },
+    { "label": "Toolkit", "icon": "toolkit", "page": "/toolkit/" },
+    { "label": "EXP[design]", "icon": "exp-design", "window": "w-exp" },
+    { "label": "*doku", "icon": "doku", "window": "w-doku" },
+    { "label": "grad[hue]ly", "icon": "gradhuely", "window": "w-grad" },
+    { "label": "manifesto.txt", "icon": "manifesto", "window": "w-man" },
+    { "label": "SpiteBox", "icon": "spitebox", "window": "w-player" },
+    { "label": "Network", "icon": "network", "page": "/network/" },
+    { "label": "Zine", "icon": "zine", "window": "w-zine" },
+    { "label": "Wallpaper", "icon": "wallpaper", "window": "w-paper" },
+    { "label": "Take action", "icon": "take-action", "window": "w-act" },
+    { "label": "Pull up a chair", "icon": "chair", "chair": "other" }
+  ],
+  "junk": [
+    { "label": "Capitalism.exe", "icon": "capitalism", "id": "cap", "message": "is not responding. It never responded to you either." },
+    { "label": "Patriarchy.exe", "icon": "patriarchy", "id": "pat", "message": "has stopped responding. It is asking to speak to your manager." },
+    { "label": "WhiteSupremacy.exe", "icon": "white-supremacy", "id": "ws", "message": "is legacy software with critical vulnerabilities. No patch exists. Uninstall." }
+  ]
+}

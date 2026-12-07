@@ -1,0 +1,102 @@
+/* VOICE  defiant joy. The toolkit page that opens inside SpiteOS's browser window.
+   IDEA   guerrilla gardening: stencil spray on concrete, seed bombs, tools as seed packets, resources as garden beds.
+   PICTURE the concrete slab: click it (or the button) and a seed bomb cracks it and something grows.
+   COLOUR concrete grey, deep soil; marigold accent, magenta bloom, leaf green for growing things only.
+   TYPE   Big Shoulders Stencil (sprayed), Big Shoulders (headings), Atkinson Hyperlegible Next (reading).
+   LAYOUT slab hero with headline top left and plants right; packets in 3 columns; resource beds in 2x2. Stacks under 900/600. */
+
+:root{
+  color-scheme:light;
+  --concrete:#9a958f;
+  --soil:#24160d;
+  --soil-2:#3a2618;
+  --marigold:#ffb627;
+  --bloom:#c9245c;
+  --leaf:#2f9e44;
+  --ink:#16110d;
+  --paper:#fffaf2;
+  --stencil:"Big Shoulders Stencil Display", Impact, sans-serif;
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--soil);color:var(--paper);font:17px/1.55 var(--text);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--marigold);outline-offset:3px;box-shadow:0 0 0 8px var(--ink)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--marigold);color:var(--ink);padding:10px 16px;z-index:50;font-weight:700}
+.skip:focus{top:12px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* hero slab */
+.hero{position:relative;background:var(--concrete);color:var(--ink);min-height:clamp(560px,80vh,780px);display:grid;overflow:hidden}
+.slab{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero-copy{position:relative;z-index:2;align-self:start;padding:clamp(28px,5vw,64px) max(5vw,16px) 0;max-width:860px;pointer-events:none}
+.hero-copy > *{pointer-events:auto}
+.crumb{display:inline-block;background:var(--ink);color:var(--paper);font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:16px;font-size:15px}
+h1{font:900 clamp(50px,7.2vw,108px)/.86 var(--stencil);margin:0;text-transform:uppercase;text-wrap:balance;text-shadow:2px 3px 0 rgba(22,17,13,.12)}
+h1 .paint{color:#5a0d26}
+.tape{display:inline-block;background:var(--paper);padding:14px 20px;margin-top:22px;transform:rotate(-1.2deg);max-width:46ch;font-size:clamp(17px,1.6vw,20px);font-weight:700;position:relative}
+.tape::before,.tape::after{content:"";position:absolute;top:-10px;width:56px;height:22px;background:rgba(255,182,39,.8)}
+.tape::before{left:-14px;transform:rotate(-30deg)}
+.tape::after{right:-14px;transform:rotate(25deg)}
+.controls{position:relative;z-index:2;align-self:end;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding:0 max(5vw,16px) clamp(24px,4vw,44px)}
+.btn{font:900 22px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;background:var(--marigold);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:16px 28px;min-height:56px;cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.tally{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:700;margin:0}
+.tally b{font:900 30px/1 var(--display);color:var(--marigold);font-variant-numeric:tabular-nums;margin-right:6px}
+.crack{fill:none;stroke:#2a2420;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:crack .5s ease-out forwards}
+@keyframes crack{to{stroke-dashoffset:0}}
+.plant{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.25,1.4,.5,1) both;animation-delay:var(--dl,0s)}
+@keyframes grow{from{transform:scale(0,0)}}
+.head{transform-box:fill-box;transform-origin:center;animation:sway 3.4s ease-in-out infinite alternate;animation-delay:var(--sw,0s)}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.dirt{animation:dirt .6s ease-out forwards}
+@keyframes dirt{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+/* seed packets */
+.packets-sec{background:var(--paper);color:var(--ink)}
+h2{font:900 clamp(40px,6vw,76px)/.92 var(--stencil);text-transform:uppercase;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;max-width:56ch;margin:0 0 36px}
+.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.packet{background:#fff;border:3px solid var(--ink);border-radius:6px 6px 14px 14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.6,.5,1);box-shadow:0 10px 0 -2px var(--ink)}
+.packet:hover,.packet:focus-within{transform:translateY(-8px) rotate(-1deg)}
+.crimp{height:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 8px);border-bottom:3px solid var(--ink)}
+.pic{height:190px;display:grid;place-items:end center;overflow:hidden;border-bottom:3px solid var(--ink)}
+.pic{background:var(--pic,#fff)}
+.pic svg{width:70%;height:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.packet:hover .pic svg{transform:scale(1.08)}
+.packet h3{font:900 36px/1 var(--display);margin:18px 20px 2px}
+.tag{margin:0 20px;font-weight:700;color:#5a0d26}
+.packet dl{margin:12px 20px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:16px}
+.packet dt{font-weight:700}
+.packet dd{margin:0}
+.packet .go{margin:auto 20px 20px;font-weight:700;font-size:18px}
+
+/* resource beds */
+.beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bed{background:var(--soil-2);border-radius:16px;padding:24px;border-top:10px solid var(--c)}
+.bed h3{font:900 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase}
+.bed > p{margin:0 0 14px;opacity:.92}
+.bed ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bed li{background:rgba(255,250,242,.07);border-radius:10px;padding:12px 14px}
+.bed li a{font-weight:700;font-size:18px}
+.bed li span{display:block;font-size:15px;opacity:.9}
+
+.note{font-size:14px;opacity:.85;margin-top:22px}
+footer{background:var(--ink);font-size:15px}
+.asks{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:0 6px 0 #000}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.calm *,.calm *::before,.calm *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
+.calm .dirt{display:none}
+@media (max-width:900px){.packets,.beds{grid-template-columns:minmax(0,1fr)}}
+
+/* added for the repo */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.packet .about{margin:8px 20px 0;font-size:16px}
+.packet .about p{margin:0}
+.bed li b{font-size:18px}

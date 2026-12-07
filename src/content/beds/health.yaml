@@ -1,0 +1,10 @@
+name: Health
+blurb: Healthcare is a birthright.
+colour: "#ff7aa8"
+order: 2
+items:
+  - name: Undue Medical Debt
+    url: https://unduemedicaldebt.org
+    note: Buys and abolishes medical debt.
+  - name: Free and sliding-scale clinics
+    note: A finder, by zip code. Coming soon.

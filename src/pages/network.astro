@@ -1,0 +1,122 @@
+---
+/*
+  /network/ : the Spiteivist Network, as a radio dial.
+  Each station is a file in src/content/network/. Shows with a `feed:` get their newest episodes listed here.
+*/
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { getEpisodes } from '../lib/episodes';
+import '../fonts/os.js';
+import '../fonts/lcd.js';
+import '../styles/network.scss';
+
+const stations = (await getCollection('network')).sort((a, b) => a.data.frequency - b.data.frequency);
+// only look for feed episodes when at least one show has a feed (avoids an "empty collection" warning)
+const feed = stations.some(s => s.data.feed) ? await getCollection('networkFeed') : [];
+const ours = (await getEpisodes()).at(-1);
+const pct = (f: number) => (f - 88) / 20;
+const pos = (f: number) => `left:calc(24px + (100% - 48px) * ${pct(f)})`;
+const statusText = { 'on-air': 'On air', 'coming-soon': 'Coming soon', 'open-seat': 'Open seat' } as const;
+const fm = (f: number) => f.toFixed(1);
+---
+<Page title="The Spiteivist Network" description="Shows with sharp edges and open doors. The empty frequencies are seats we're saving.">
+  <main>
+    <section class="band top" aria-labelledby="h1">
+      <div class="wrap">
+        <h1 id="h1">The Spiteivist Network</h1>
+        <p class="lede">Shows with sharp edges and open doors. Tune across the dial. The empty frequencies aren't empty: they're seats we're saving.</p>
+        <div class="dial-wrap">
+          <div class="dial" id="dial" role="group" aria-label="Stations on the dial">
+            <div class="ticks" aria-hidden="true"></div>
+            <div class="scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+            <div class="needle" id="needle" aria-hidden="true"></div>
+            {stations.map((s, i) => {
+              const open = s.data.status === 'open-seat';
+              return (
+                <button type="button" class:list={['stn', { open }]} style={pos(s.data.frequency)} data-i={i}
+                  aria-label={`${fm(s.data.frequency)}: ${open ? 'open seat' : s.data.name}`}
+                  data-now={open ? `${fm(s.data.frequency)} · open seat · could be your show` : `${fm(s.data.frequency)} · ${s.data.name} · ${statusText[s.data.status]}`}>
+                  {fm(s.data.frequency)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <p class="now" id="now" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="st-h">
+      <div class="wrap">
+        <h2 id="st-h">On the dial</h2>
+        <ul class="cards">
+          {stations.map((s, i) => {
+            const d = s.data;
+            const latest = feed.filter(f => f.data.station === s.id);
+            if (d.status === 'open-seat') return (
+              <li class="card empty" data-i={i} style="--c:#efe7da">
+                <div class="hd"><span class="freq">{fm(d.frequency)}</span><span class="pill">Open seat</span></div>
+                <div class="bd"><h3>{d.name}</h3><p>{d.blurb}</p>
+                  <div class="acts"><button class="b" type="button" data-ask="network" data-about={`Network: ${fm(d.frequency)}`}>This could be my show</button></div>
+                </div>
+              </li>
+            );
+            return (
+              <li class="card" data-i={i} style={`--c:${d.colour}`}>
+                <div class="hd"><span class="freq">{fm(d.frequency)}</span><span class="pill">{statusText[d.status]}</span></div>
+                <div class="bd">
+                  <h3>{d.name}</h3>
+                  {d.hosts && <p class="who">{d.hosts}</p>}
+                  <p>{d.blurb}</p>
+                  {latest.length > 0 && (
+                    <ul class="latest" aria-label={`Latest from ${d.name}`}>
+                      {latest.map(ep => <li><a href={ep.data.link} target="_blank" rel="noopener">{ep.data.title}<span class="sr"> (opens in a new tab)</span></a>{ep.data.date && <span>{new Date(ep.data.date).toLocaleDateString('en-US', { dateStyle: 'medium' })}</span>}</li>)}
+                    </ul>
+                  )}
+                  <div class="acts">
+                    {d.home && <button class="b" type="button" data-window="w-player">Open SpiteBox</button>}
+                    {d.home && ours && <a class="b alt" href={`/podcast/${ours.id}/`}>Latest episode notes</a>}
+                    {!d.home && d.url && <a class="b" href={d.url} target="_blank" rel="noopener">Listen<span class="sr"> to {d.name} (opens in a new tab)</span></a>}
+                    {d.status === 'coming-soon' && <button class="b alt" type="button" data-ask="other" data-about={`${d.name}: tell me when it launches`}>Tell me when it launches</button>}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band join" aria-labelledby="join-h">
+      <div class="wrap">
+        <h2 id="join-h">Pull up a chair on the network</h2>
+        <div class="grid">
+          <div>
+            <h3>Who we're looking for</h3>
+            <ul>
+              <li>Shows that are unapologetically leftist, and say so out loud.</li>
+              <li>Anti-racist, anti-capitalist, anti-patriarchal, pro-land-back.</li>
+              <li>Hosts who centre the people these systems hurt most.</li>
+              <li>No grifters. No "both sides". No billionaire worship.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What you get</h3>
+            <ul>
+              <li>A station on this dial and a page of your own.</li>
+              <li>Cross-promotion with the other shows.</li>
+              <li>A crew of people who build things out of spite and care.</li>
+            </ul>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+              <button class="b" type="button" data-ask="network" data-about="Spiteivist Network">Ask to join the network</button>
+              <button class="b alt" type="button" data-ask="correction" data-about="Network page">Suggest a change</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    import '../scripts/dial.js';
+  </script>
+</Page>

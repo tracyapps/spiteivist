@@ -1,0 +1,29 @@
+---
+title: Block party
+issue: Pattern catalog, test page
+date: 2026-12-07
+contributors: [tapps]
+summary: A test page that shows every zine block in one place. Stays a draft, so it never goes live.
+colour: "#ff86cc"
+draft: true
+---
+
+{/* This is a draft, so it only shows while you run `npm run dev`.
+    Every tag below is a block from src/components/zine/. No imports needed. */}
+
+<Ransom>Burn it down</Ransom>
+
+Plain Markdown works anywhere in a zine. **Bold**, _italic_, [links](https://spiteivist.com), lists, quotes.
+
+> Rage at injustice is not a lack of faith. It is faith with its eyes open.
+
+<Spread>
+  <Cutout tilt={-3}>
+    The left page. Glued down crooked on purpose.
+  </Cutout>
+  <Cutout tilt={2} colour="#5be3b5">
+    The right page. Different paper, different tilt.
+  </Cutout>
+</Spread>
+
+<Stamp>Denied</Stamp> <Stamp colour="#111" tilt={6}>Paid in full</Stamp>

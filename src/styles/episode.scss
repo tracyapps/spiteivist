@@ -1,0 +1,72 @@
+/* VOICE  warm, talky, sharp. The show notes page that pops out of the SpiteOS player.
+   IDEA   the liner notes inside a tape case: big title card, track list of chapters, the full words printed out.
+   PICTURE the title card: a giant episode number on a colour field with the tape's reels.
+   COLOUR paper ground; each episode has its own field colour (pink, mint, sun); black ink.
+   TYPE   Unbounded for titles and numbers; Atkinson Hyperlegible Next for the transcript.
+   LAYOUT title card full width; transcript left, chapters and links sticky right. Phone: card, chapters, transcript, links. */
+
+:root{
+  color-scheme:light;
+  --paper:#fffdf8;
+  --ink:#111;
+  --field:#ff86cc;
+  --display:"Unbounded", "Arial Black", sans-serif;
+  --text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px #ffd60a}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.card{background:var(--field);border-bottom:3px solid var(--ink)}
+.card .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:center}
+.num{font:900 clamp(90px,14vw,190px)/.8 var(--display);letter-spacing:-.06em;color:var(--ink);text-shadow:7px 7px 0 var(--paper)}
+.meta{font-weight:700;margin:0 0 8px}
+h1{font:900 clamp(32px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+.sum{font-size:19px;max-width:58ch;margin:0 0 18px}
+.b{font:700 16px/1 var(--display);border:3px solid var(--ink);border-radius:999px;padding:14px 22px;min-height:50px;background:#ffd60a;cursor:pointer;box-shadow:4px 4px 0 var(--ink);display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.b:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.b:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.b svg{width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+h2{font:900 26px/1.1 var(--display);margin:0 0 14px;letter-spacing:-.02em}
+.tx{display:grid;gap:18px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:6px 10px;border-radius:10px;scroll-margin-top:16px}
+.line.hit{background:color-mix(in srgb,var(--field) 30%,transparent)}
+.line time{font:700 14px/1.8 var(--display);font-variant-numeric:tabular-nums;color:#444}
+.line b{display:block;font:700 15px var(--display)}
+.line p{margin:2px 0 0;max-width:68ch}
+.side{position:sticky;top:16px;display:grid;gap:22px}
+.box{border:3px solid var(--ink);border-radius:14px;padding:18px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.box h2{font-size:20px}
+.chap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chap button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;text-align:left;font:inherit;font-size:16px;background:none;border:2px solid transparent;border-radius:8px;padding:8px;cursor:pointer;min-height:44px}
+.chap button:hover{border-color:var(--ink);background:color-mix(in srgb,var(--field) 25%,#fff)}
+.chap time{font:700 14px/1.6 var(--display);font-variant-numeric:tabular-nums}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.links a{font-weight:700}
+.links span{display:block;font-size:15px}
+.other{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:14px;margin:18px 0 0}
+.calm *{animation:none!important;transition:none!important}
+@media (max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;order:-1}
+}
+@media (max-width:600px){
+  .card .wrap{grid-template-columns:minmax(0,1fr)}
+  .num{font-size:84px}
+  .line{grid-template-columns:minmax(0,1fr)}
+}
+
+/* added for the repo */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.said p{margin:2px 0 0;max-width:68ch}
+.said p + p{margin-top:10px}
+.line:focus{outline:none}
+.line:focus-visible{outline:4px solid var(--ink)}
+.b.alt{background:var(--paper)}
