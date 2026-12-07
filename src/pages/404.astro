@@ -1,0 +1,18 @@
+---
+/* The "page not found" page. */
+import Page from '../layouts/Page.astro';
+import '../fonts/os.js';
+import '../styles/page.scss';
+---
+<Page title="Not found" description="This page doesn't exist. Yet.">
+  <main>
+    <header class="hd" style="--c:#ff5f1f"><h1>404: not here. Yet.</h1></header>
+    <div class="prose">
+      <p>Whatever was here got sent to the Dustbin of History, or it was never built. If something should be here, tell us.</p>
+    </div>
+    <div class="foot">
+      <a class="b" href="/">Back to SpiteOS</a>
+      <button class="b alt" type="button" data-ask="correction" data-about="Broken link">Report a broken link</button>
+    </div>
+  </main>
+</Page>

@@ -36,6 +36,8 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Plain pages (About…)               | `src/content/pages/<page>.mdx`              |
 | Wallpapers (image files)           | `public/wallpapers/` + `src/data/wallpapers.json` |
 | Colours, type, layout              | `src/styles/*.scss`                         |
+| Cloudflare settings                | `wrangler.jsonc`                            |
+| Form → email handler               | `worker/index.js`                           |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
 
@@ -84,11 +86,12 @@ Site pages (toolkit, network, episodes, zines) open inside SpiteOS's browser win
 
 The wiring is in `src/scripts/bridge.js`.
 
-## Not switched on yet
+## Hosting and what's switched on
 
-- **Pull up a chair submissions.** Set `formEndpoint` in `src/data/site.json` to a form service or a small function URL. It receives JSON. Until then, the form offers "Copy my message" instead of pretending it sent.
-- **Hosting.** Vercel or Cloudflare: undecided. Either one: connect this repo, build command `npm run build`, output folder `dist`.
-- **Nightly rebuild** (keeps network feeds fresh). Add a deploy hook URL as the `DEPLOY_HOOK_URL` secret. See `.github/workflows/nightly-rebuild.yml`.
+The site lives on **Cloudflare**. Every push to `main` rebuilds and publishes it. Click-by-click setup, including email for the form and audio storage for the podcast: **[docs/cloudflare-setup.md](docs/cloudflare-setup.md)**.
+
+- **Pull up a chair** posts to `/api/chair`, which `worker/index.js` turns into an email to you. Until the email steps in the setup guide are done, the form offers "Copy my message" instead of pretending it sent. (On `npm run dev` it can't send either, which is expected.)
+- **Nightly rebuild** (keeps network feeds fresh) needs the `DEPLOY_HOOK_URL` secret. See the setup guide.
 - **Podcast cover.** Add `public/podcast-cover.png`, 3000 × 3000.
 
 ## House rules

@@ -1,6 +1,7 @@
 # Rebuilds the live site every night, so the network page picks up new episodes from friends' RSS feeds.
-# Setup (once the host is picked): make a "deploy hook" URL in Vercel or Cloudflare Pages, then add it
-# to this repo under Settings > Secrets and variables > Actions as DEPLOY_HOOK_URL.
+# Setup: in Cloudflare, Workers & Pages > spiteivist > Settings > Builds > Deploy Hooks, make a hook for
+# the main branch. Add its URL to this repo under Settings > Secrets and variables > Actions as DEPLOY_HOOK_URL.
+# (Full steps: docs/cloudflare-setup.md)
 # Until that secret exists, this does nothing.
 name: Nightly rebuild
 on:

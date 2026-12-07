@@ -7,7 +7,7 @@
     "No trackers. No ads. No billionaires were consulted.",
     "Copy and episodes are draft samples."
   ],
-  "formEndpoint": "",
+  "formEndpoint": "/api/chair",
   "podcast": {
     "title": "The Spiteivist podcast",
     "author": "tapps",

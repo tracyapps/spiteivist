@@ -1,0 +1,104 @@
+# Putting spiteivist.com on Cloudflare
+
+Everything happens at [dash.cloudflare.com](https://dash.cloudflare.com). Cloudflare renames menus now and then, so if a name below doesn't match exactly, look for the closest one.
+
+**The pieces, in old-school terms**
+
+| What it does                         | Cloudflare calls it                    | Cost at our size |
+| ------------------------------------ | -------------------------------------- | ---------------- |
+| Where the site's files live          | a **Worker** with static assets        | Free             |
+| Runs the little form → email script  | the same Worker (`worker/index.js`)    | Free             |
+| Points spiteivist.com at the site    | **Domains & Routes** on the Worker     | Free             |
+| Emails you form messages             | **Email Service** (Routing + Sending)  | Free             |
+| Stores podcast audio                 | **R2** (a storage bucket)              | Free up to 10 GB |
+
+Do these in order. Steps 1 and 2 put the site online. The rest can wait.
+
+---
+
+## 1. Connect the repo (the site goes online)
+
+1. **Workers & Pages** → **Create application**.
+2. Choose **GitHub** (sometimes under "Import a repository"). Sign in to GitHub if asked, and allow Cloudflare to see `tracyapps/spiteivist`.
+3. Pick **spiteivist**.
+4. Fill in:
+   - **Project / Worker name:** `spiteivist` (it must match `name` in `wrangler.jsonc`, or the build fails)
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy` (usually filled in already)
+   - **Branch:** `main`
+5. **Save and Deploy**. Wait a minute or two.
+6. It gives you a preview address like `spiteivist.<your-account>.workers.dev`. Open it and click around.
+
+From now on, every push to `main` rebuilds and publishes the site by itself.
+
+## 2. Point spiteivist.com at it
+
+1. **Workers & Pages** → **spiteivist** → **Settings** → **Domains & Routes** → **Add** → **Custom domain**.
+2. Type `spiteivist.com` → **Add domain**.
+3. Do it again for `www.spiteivist.com`.
+
+Because you bought the domain at Cloudflare, it sets up the DNS records for you. Give it a few minutes.
+
+## 3. Turn on email for "Pull up a chair"
+
+On the free plan, Cloudflare only sends email to addresses you've verified. That's fine, since the form only ever emails you.
+
+**a. Verify where messages should go**
+1. **Email Service** (older menus: **Email**) → **Email Routing**. If asked, turn it on for spiteivist.com and let it add its DNS records.
+2. **Destination addresses** → **Add** → your email address.
+3. Click the link in the email Cloudflare sends you.
+
+**b. Let spiteivist.com send email**
+1. **Email Service** → **Email Sending** → **Onboard Domain** → choose `spiteivist.com` → **Add records and onboard**.
+2. DNS takes about 5 to 15 minutes.
+
+**c. Tell the site where to send**
+1. **Workers & Pages** → **spiteivist** → **Settings** → **Variables and Secrets** → **Add**.
+2. Type: **Secret**. Name: `CHAIR_TO`. Value: the email address you verified in step a.
+3. **Deploy**.
+
+It has to be a *Secret*, not plain text, so your address never shows up in this public repo, and so it survives every rebuild.
+
+**Test it:** open Pull up a chair on the live site and send yourself a message. Messages arrive from "Pull up a chair" `chair@spiteivist.com`. If the person left an email address, hitting Reply goes straight to them.
+
+## 4. Nightly rebuild (keeps friends' podcast feeds fresh)
+
+1. **Workers & Pages** → **spiteivist** → **Settings** → **Builds** → **Deploy Hooks** → name it `nightly`, branch `main` → **Create**. Copy the URL.
+2. On GitHub: **tracyapps/spiteivist** → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+3. Name: `DEPLOY_HOOK_URL`. Value: the URL you copied.
+
+Anyone with that URL can trigger a rebuild, so keep it in secrets only. If it ever leaks, delete the hook and make a new one.
+
+To test it: GitHub → **Actions** → **Nightly rebuild** → **Run workflow**.
+
+## 5. Podcast audio (when the first episode is ready)
+
+**Make a place for the audio (once)**
+1. **R2 object storage** → **Create bucket** → name it `spiteivist-audio`. Cloudflare may ask for a payment card to turn R2 on, even though you stay inside the free 10 GB.
+2. Open the bucket → **Settings** → **Custom Domains** → **Add** → `audio.spiteivist.com` → **Connect Domain**. Wait for it to say **Active**.
+
+Use your own domain rather than the `r2.dev` address. Cloudflare rate-limits `r2.dev`, and says it's for testing only.
+
+**For each episode**
+1. Open the bucket → **Upload** → drop in the MP3. Name files simply, e.g. `episode-04.mp3`.
+2. Its address is `https://audio.spiteivist.com/episode-04.mp3`.
+3. Find its exact size in bytes. On a Mac: right-click the file → **Get Info**. The "Size" line shows something like "50,123,456 bytes".
+4. In the episode's `index.mdx`, add:
+   ```yaml
+   audio:
+     url: https://audio.spiteivist.com/episode-04.mp3
+     bytes: 50123456
+   ```
+5. Push. The episode now plays in SpiteBox and shows up in the feed.
+
+**Get on Apple Podcasts, Spotify and the rest (once)**
+- Add the cover art first: `public/podcast-cover.png`, 3000 × 3000 pixels.
+- Submit `https://spiteivist.com/podcast/feed.xml` to [Apple Podcasts Connect](https://podcastsconnect.apple.com) and [Spotify for Creators](https://creators.spotify.com). New episodes show up there on their own after that.
+
+---
+
+## If something goes wrong
+
+- **The build failed:** Workers & Pages → spiteivist → **Deployments** (or **Builds**) → open the failed one → read the log. A content mistake names the file and the field (for example an episode `duration` written wrong). Fix that file and push again.
+- **The form says it didn't send:** check that step 3 is done and the `CHAIR_TO` secret is saved. The Worker's **Logs** tab shows the reason.
+- **Rolling back:** Workers & Pages → spiteivist → **Deployments** → pick an earlier one → **Rollback**.
