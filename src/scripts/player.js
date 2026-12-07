@@ -4,6 +4,7 @@
   An episode with an audio file really plays. Without one, the tape runs so the player still feels alive.
 */
 import { spite } from './spiteos.js';
+import { remember } from './remember.js';
 
 const $ = id => document.getElementById(id);
 const eps = JSON.parse($('episodes-data').textContent);
@@ -29,27 +30,38 @@ const draw = () => {
   seek.max = e.dur;
   seek.value = Math.floor(pos);
   seek.setAttribute('aria-valuetext', `${words(pos)} of ${words(e.dur)}`);
+  if (Math.abs(pos - lastKept) >= 10) { lastKept = pos; keep(); }
   timeEl.innerHTML = `${mmss(pos)} <small>/ ${mmss(e.dur)}</small>`;
   tray.textContent = playing ? '♪ ' + e.title : '';
 };
-const load = k => {
+// remember which episode and how far in, so SpiteBox picks up where the visitor left off.
+// "used" stays false until the visitor actually touches the player, so just visiting saves nothing.
+let used = false;
+const keep = () => { if (used && eps[cur]) remember.set('player', { slug: eps[cur].slug, pos: Math.floor(pos) }); };
+let lastKept = 0;
+
+const load = (k, at = 0, quiet = false) => {
   if (!eps.length) return;
   cur = (k + eps.length) % eps.length;
-  pos = 0;
+  pos = at;
   const e = eps[cur];
   tick.textContent = `${pad(e.n)}. ${e.title}  ·  Spiteivist podcast  ·  `;
-  if (e.audio) { audio.src = e.audio; } else { audio.removeAttribute('src'); audio.load(); }
+  if (e.audio) { audio.src = e.audio; if (at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = at; }, { once: true }); }
+  else { audio.removeAttribute('src'); audio.load(); }
   renderPl();
   draw();
+  if (!quiet) { used = true; keep(); }
   plLive.textContent = `Episode ${e.n}: ${e.title}`;
 };
 const setPlaying = on => {
   playing = on;
+  if (on) used = true;
   deck.classList.toggle('playing', on);
   playB.setAttribute('aria-pressed', on);
   playB.setAttribute('aria-label', on ? 'Pause' : 'Play');
   pi.setAttribute('d', on ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M6 3 L21 12 L6 21Z');
   clearInterval(timer);
+  if (!on) keep();
   const e = eps[cur];
   if (e?.audio) {
     if (on) audio.play().catch(() => setPlaying(false)); else audio.pause();
@@ -63,7 +75,7 @@ audio.addEventListener('loadedmetadata', () => { if (isFinite(audio.duration)) {
 audio.addEventListener('ended', () => { load(cur + 1); setPlaying(true); });
 
 playB.addEventListener('click', () => setPlaying(!playing));
-$('stop').addEventListener('click', () => { setPlaying(false); pos = 0; audio.currentTime = 0; draw(); });
+$('stop').addEventListener('click', () => { setPlaying(false); pos = 0; audio.currentTime = 0; draw(); keep(); });
 $('next').addEventListener('click', () => { const was = playing; load(cur + 1); setPlaying(was); });
 $('prev').addEventListener('click', () => {
   if (pos > 5) { pos = 0; audio.currentTime = 0; draw(); } else { const was = playing; load(cur - 1); setPlaying(was); }
@@ -99,4 +111,9 @@ window.addEventListener('message', e => {
   if (e.origin === location.origin && e.data?.spitePlay) playEpisode(e.data.spitePlay);
 });
 
-load(0);
+window.addEventListener('pagehide', keep);
+
+// start where they left off last time (or at the first episode)
+const saved = remember.get('player');
+const savedAt = saved ? eps.findIndex(e => e.slug === saved.slug) : -1;
+if (savedAt > -1) { used = true; load(savedAt, Math.min(saved.pos || 0, eps[savedAt].dur - 1), true); } else load(0, 0, true);

@@ -7,7 +7,7 @@ import actions from '../data/actions.json';
   <div class="body">
     <p>{actions.intro}</p>
     <ul class="checks">
-      {actions.items.map(item => <li><label><input type="checkbox"><span>{item}</span></label></li>)}
+      {actions.items.map(item => <li><label><input type="checkbox" data-remember={item}><span>{item}</span></label></li>)}
     </ul>
   </div>
 </Window>

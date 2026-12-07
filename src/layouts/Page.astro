@@ -27,7 +27,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <script is:inline>
     // runs before paint: inside SpiteOS, hide the standalone bar; follow the OS motion setting
     if (window.parent !== window) document.documentElement.classList.add('framed');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calm');
+    // motion: the visitor's Pause motion choice (remembered in SpiteOS) wins, otherwise the device setting
+    var calm = null; try { calm = (JSON.parse(localStorage.getItem('spiteos') || '{}') || {}).calm; } catch (e) {}
+    if (calm === true || (calm == null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('calm');
   </script>
   <slot name="head" />
 </head>

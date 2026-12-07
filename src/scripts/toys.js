@@ -1,4 +1,15 @@
 /* The little toys inside desktop windows. */
+import { remember } from './remember.js';
+
+/* ---------- Take action: ticked boxes stay ticked on the next visit ---------- */
+const boxes = [...document.querySelectorAll('#w-act input[data-remember]')];
+const ticked = new Set(remember.get('actions', []));
+boxes.forEach(b => {
+  b.checked = ticked.has(b.dataset.remember);
+  b.addEventListener('change', () => {
+    remember.set('actions', boxes.filter(x => x.checked).map(x => x.dataset.remember));
+  });
+});
 
 /* ---------- grad[hue]ly taster: pick a swatch, then pick where it goes ---------- */
 const swBox = document.getElementById('sw');

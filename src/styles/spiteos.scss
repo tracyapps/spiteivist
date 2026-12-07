@@ -260,3 +260,6 @@ textarea{min-height:120px;resize:vertical}
   #b-out{display:none}
 }
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.foot .memory{flex-basis:100%;margin:0;color:#ddd}
+.foot .memory button{background:none;border:0;padding:6px 2px;min-height:32px;color:#fff;font:700 14px var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot .memory button:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:none}

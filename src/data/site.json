@@ -7,6 +7,8 @@
     "No trackers. No ads. Gardening #protip: Compost the billionaires.",
     "all power to the people"
   ],
+  "memoryNote": "Your desktop remembers your wallpaper, your bin and your motion setting. That lives in this browser only: no cookies, nothing sent to us or anyone else.",
+  "forgetLabel": "Forget my desktop",
   "formEndpoint": "/api/chair",
   "podcast": {
     "title": "The Spiteivist podcast",

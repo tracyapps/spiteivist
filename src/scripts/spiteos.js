@@ -9,7 +9,12 @@
     data-open="w-player"                   open a window
     data-page="/toolkit/" data-title="…"   open a site page in the browser window
     data-chair="zine" data-about="…"       open Pull up a chair (see chair.js)
+
+  What a visitor changes (wallpaper, binned .exe files, Pause motion...) is remembered in their own
+  browser by remember.js.
 */
+import { remember } from './remember.js';
+
 const root = document.documentElement;
 const desk = document.getElementById('desk');
 const live = document.getElementById('live');
@@ -29,8 +34,9 @@ const setCalm = on => {
   calmBtn.textContent = on ? 'Play motion' : 'Pause motion';
   tellFrame();
 };
-setCalm(matchMedia('(prefers-reduced-motion: reduce)').matches);
-calmBtn.addEventListener('click', () => setCalm(!calm()));
+// a choice made with the button wins; otherwise follow the device's reduced-motion setting
+setCalm(remember.get('calm') ?? matchMedia('(prefers-reduced-motion: reduce)').matches);
+calmBtn.addEventListener('click', () => { setCalm(!calm()); remember.set('calm', calm()); });
 frame.addEventListener('load', tellFrame);
 
 /* ---------- clock ---------- */
@@ -174,20 +180,31 @@ const confetti = () => {
   document.body.appendChild(box);
   setTimeout(() => box.remove(), 3000);
 };
-const dump = key => {
-  if (dumped.includes(key)) return;
-  dumped.push(key);
+const restoreB = document.getElementById('restore-bin');
+const drawBin = () => {
+  binLabel.textContent = dumped.length ? `Dustbin of History (${dumped.length})` : 'Dustbin of History';
+  binBody.textContent = dumped.length
+    ? `Contains: ${dumped.map(nameOf).join(', ')}. Never emptying it.`
+    : 'Empty. For now. Drag a beige .exe in here, or open one and send it.';
+  restoreB.hidden = !dumped.length;
+};
+// quiet: put it straight in the bin with no animation or announcement (used when restoring a visitor's desktop)
+const dump = (key, { quiet = false } = {}) => {
   const icon = desk.querySelector(`[data-sys="${key}"]`);
+  if (!icon || dumped.includes(key)) return;
+  dumped.push(key);
+  remember.set('binned', dumped);
+  document.getElementById('w-' + key).hidden = true;
+  drawBin();
+  if (quiet) { icon.parentElement.hidden = true; return; }
   icon.classList.add('gone');
   setTimeout(() => { icon.parentElement.hidden = true; }, 450);
-  document.getElementById('w-' + key).hidden = true;
   bin.classList.remove('wobble'); void bin.offsetWidth; bin.classList.add('wobble');
-  binLabel.textContent = `Dustbin of History (${dumped.length})`;
-  binBody.textContent = `Contains: ${dumped.map(nameOf).join(', ')}. Never emptying it.`;
   const left = junk.length - dumped.length;
   say(`${nameOf(key)} sent to the dustbin of history. ${left} left.`);
   if (!left) setTimeout(() => { open('w-purged'); confetti(); }, 500); else bin.focus();
 };
+remember.get('binned', []).forEach(key => dump(key, { quiet: true }));
 document.addEventListener('click', e => { const d = e.target.closest('[data-dump]'); if (d) dump(d.dataset.dump); });
 
 // dragging an .exe onto the bin (a bonus: every .exe can also be opened and sent with a button)
@@ -217,15 +234,18 @@ junk.forEach(icon => {
     setTimeout(() => delete icon.dataset.dragged, 0);
   });
 });
-document.getElementById('restore').addEventListener('click', () => {
+const restore = () => {
   dumped.length = 0;
+  remember.set('binned', []);
   junk.forEach(i => { i.classList.remove('gone'); i.parentElement.hidden = false; });
-  binLabel.textContent = 'Dustbin of History';
-  binBody.textContent = 'Empty. For now. Drag a beige .exe in here, or open one and send it.';
+  drawBin();
   document.getElementById('w-purged').hidden = true;
-  say('Desktop reset. The systems are back. Go again.');
+  document.getElementById('w-bin').hidden = true;
+  say('The systems are back on the desktop. Go again.');
   junk[0]?.focus();
-});
+};
+document.getElementById('restore').addEventListener('click', restore);
+restoreB.addEventListener('click', restore);
 
 export const spite = {
   open, close, browse, say, calm, wide, desk, frame, dumped,

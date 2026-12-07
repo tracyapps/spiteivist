@@ -96,6 +96,7 @@ import '../styles/spiteos.scss';
 <footer class="foot">
   {site.footer.map(line => <span>{line}</span>)}
   <span><a href="/about/">About</a> · <a href="/podcast/feed.xml">Podcast RSS</a></span>
+  <p class="memory">{site.memoryNote} <button type="button" data-forget>{site.forgetLabel}</button></p>
 </footer>
 
 <script>

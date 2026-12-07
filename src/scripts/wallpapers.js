@@ -5,9 +5,10 @@
        so one design fills the desktop, its thumbnail, and phone/computer downloads.
     2. Image wallpapers: put the file in public/wallpapers/ and list it in src/data/wallpapers.json:
          { "id": "my-paper", "name": "My paper", "file": "/wallpapers/my-paper.png", "credit": "Made by …" }
-  The visitor's pick is remembered in their browser (localStorage), nowhere else.
+  The visitor's pick is remembered in their browser (see remember.js), nowhere else.
 */
 import { spite as S } from './spiteos.js';
+import { remember } from './remember.js';
 const desk = S.desk;
 const $ = id => document.getElementById(id);
 
@@ -91,7 +92,7 @@ const url = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 /* ---------- apply to the desktop and remember the choice ---------- */
 let current = 'blood-orange';
 try {
-  const saved = JSON.parse(localStorage.getItem('spite-wallpaper') || 'null');
+  const saved = remember.get('wallpaper');
   if (saved) {
     current = saved.id;
     if (saved.c) { $('wp-ground').value = saved.c.g; $('wp-accent').value = saved.c.a; $('wp-pattern').value = saved.c.p; $('wp-word').checked = saved.c.w; $('wp-text').value = saved.c.t || 'spite'; }
@@ -106,7 +107,7 @@ const paint = () => {
   desk.style.backgroundPosition = 'center';
 };
 const save = () => {
-  try { localStorage.setItem('spite-wallpaper', JSON.stringify({ id: current, c: { g: $('wp-ground').value, a: $('wp-accent').value, p: $('wp-pattern').value, w: $('wp-word').checked, t: $('wp-text').value } })); } catch (e) {}
+  remember.set('wallpaper', { id: current, c: { g: $('wp-ground').value, a: $('wp-accent').value, p: $('wp-pattern').value, w: $('wp-word').checked, t: $('wp-text').value } });
 };
 const use = id => {
   current = id; paint(); save(); renderPicks();
