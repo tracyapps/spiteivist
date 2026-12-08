@@ -28,32 +28,47 @@ import { lists, readListing, writeListing, mergeListings, slugify, listingFrom, 
 import { importPreview, importCommit } from './import.js';
 
 
-/* ---------- is this really tapps? (Cloudflare Access's signed pass) ---------- */
+/* ---------- is this really tapps? (Cloudflare Access's signed pass) ----------
+  Access hands the Worker a signed pass on every request it lets through: in a header, and in the CF_Authorization
+  cookie. We check the signature against Access's own public keys, that it's from your team (ACCESS_TEAM), for your
+  Access app (ACCESS_AUD), and not expired. Either answers { who } or { why } (why it said no, in plain words).
+  Forgiving on purpose: ACCESS_TEAM can be "therealtapps" or the whole team domain, and ACCESS_AUD can hold several
+  AUD tags separated by commas (if /admin and /api/admin ended up as two Access apps).
+*/
 let certs = null, certsAt = 0;
 const b64url = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const cookie = (request, name) => (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(`${name}=`))?.slice(name.length + 1);
+async function keys(iss, fresh) {
+  if (fresh || !certs || Date.now() - certsAt > 3600_000) {
+    certs = await (await fetch(`${iss}/cdn-cgi/access/certs`)).json();
+    certsAt = Date.now();
+  }
+  return certs.keys || [];
+}
 async function whoIsIt(request, env) {
-  if (!env.ACCESS_TEAM || !env.ACCESS_AUD) return null;
-  const token = request.headers.get('cf-access-jwt-assertion');
-  if (!token) return null;
+  const team = String(env.ACCESS_TEAM || '').trim().replace(/^https?:\/\//, '').replace(/\.cloudflareaccess\.com.*$/i, '').toLowerCase();
+  const auds = String(env.ACCESS_AUD || '').split(/[\s,]+/).filter(Boolean);
+  if (!team || !auds.length) return { why: 'The dashboard is not set up yet: ACCESS_TEAM or ACCESS_AUD is missing (docs/cloudflare-setup.md, step 9B).' };
+  const token = request.headers.get('cf-access-jwt-assertion') || cookie(request, 'CF_Authorization');
+  if (!token) return { why: 'No Cloudflare Access sign-in came with this page. Check that your Access app covers both spiteivist.com/admin and spiteivist.com/api/admin (step 9A), then reload.' };
   try {
     const [h, p, s] = token.split('.');
     const head = JSON.parse(new TextDecoder().decode(b64url(h)));
     const pass = JSON.parse(new TextDecoder().decode(b64url(p)));
-    const iss = `https://${env.ACCESS_TEAM}.cloudflareaccess.com`;
+    const iss = `https://${team}.cloudflareaccess.com`;
     const aud = Array.isArray(pass.aud) ? pass.aud : [pass.aud];
-    if (pass.iss !== iss || !aud.includes(env.ACCESS_AUD) || pass.exp * 1000 < Date.now()) return null;
-    if (!certs || Date.now() - certsAt > 3600_000) {
-      certs = await (await fetch(`${iss}/cdn-cgi/access/certs`)).json();
-      certsAt = Date.now();
-    }
-    const jwk = certs.keys.find(k => k.kid === head.kid);
-    if (!jwk) return null;
+    if (pass.iss !== iss) return { why: `You're signed in through ${String(pass.iss).replace(/^https:\/\//, '')}, but ACCESS_TEAM says ${team}. Set ACCESS_TEAM to the first part of that address.` };
+    if (!aud.some(a => auds.includes(a))) return { why: "You're signed in, but for a different Access app than ACCESS_AUD. Copy the AUD tag again: Zero Trust, Access controls, Applications, your app, Edit, Additional settings." };
+    if (pass.exp * 1000 < Date.now()) return { why: 'Your sign-in ran out. Reload the page to sign in again.' };
+    let jwk = (await keys(iss)).find(k => k.kid === head.kid);
+    if (!jwk) jwk = (await keys(iss, true)).find(k => k.kid === head.kid); // Access changes its keys now and then
+    if (!jwk) return { why: "Your sign-in pass couldn't be checked. Reload the page to sign in again." };
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64url(s), new TextEncoder().encode(`${h}.${p}`));
-    return ok ? (pass.email || 'someone with access') : null;
+    return ok ? { who: pass.email || 'someone with access' } : { why: "Your sign-in pass didn't check out. Reload the page to sign in again." };
   } catch (err) {
     console.error('access check failed', err?.message || err);
-    return null;
+    return { why: "Your sign-in pass couldn't be read. Reload the page to sign in again." };
   }
 }
 
@@ -62,8 +77,9 @@ const withWords = r => ({ ...r, data: JSON.parse(r.data), reason_label: REASONS[
 
 /* ---------- the routes ---------- */
 export async function admin(request, env, ctx) {
-  const who = await whoIsIt(request, env);
-  if (!who) return json({ ok: false, error: 'locked', why: env.ACCESS_TEAM ? 'Not signed in.' : 'The dashboard is not set up yet (docs/cloudflare-setup.md, step 9).' }, 401);
+  const pass = await whoIsIt(request, env);
+  if (!pass.who) return json({ ok: false, error: 'locked', why: pass.why }, 401);
+  const who = pass.who;
   if (!env.DB) return json({ ok: false, error: 'The inbox database is not connected.' }, 503);
   if (request.method === 'POST' && !sameSite(request)) return json({ ok: false, error: 'Wrong site' }, 403);
   await tables(env.DB);
