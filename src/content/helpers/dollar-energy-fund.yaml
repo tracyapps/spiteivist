@@ -1,0 +1,13 @@
+# checked: https://www.dollarenergy.org/ (page live 2026-12-08; "Utility assistance is now available"; 18-state map; gas, electric, water and wastewater) and https://www.dollarenergy.org/contact-us/ (Utility Assistance: 1-888-282-6816)
+# found via: batch seed (crisis funds for a shutoff)
+# languages: the site's own switcher offers Spanish, Mandarin and Vietnamese
+# the contact form lists Kentucky and not Hawaii, Massachusetts, New Mexico or Washington; the state map is used here
+name: Dollar Energy Fund
+url: https://www.dollarenergy.org/
+phone: "1-888-282-6816"
+what: Grants to help pay gas, electric, water and wastewater bills, through hardship programs run with utility companies in 18 states. Apply online with your documents, or through a local agency; the site has an eligibility tool, an income calculator and a status checker.
+categories: [utilities, money]
+places: [AR, CA, CT, HI, IL, IN, LA, MD, MA, NE, NM, OH, PA, TN, TX, VA, WV, WA]
+languages: [Spanish, Mandarin, Vietnamese]
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,9 @@
+# checked: https://communityactionpartnership.com/find-a-cap/ (page live 2026-12-08; search by ZIP, state, county, radius or service; "nearly one thousand agencies" on https://communityactionpartnership.com/) and the site's news dated 2026-10-01
+# found via: batch seed (CAPfinder). The old /capfinder/ URL is a 404 now; the finder lives at /find-a-cap/.
+name: Find your local Community Action Agency
+url: https://communityactionpartnership.com/find-a-cap/
+what: Search by ZIP code, county or state for the Community Action Agency that serves your area. These local agencies run energy assistance, weatherization and other anti-poverty programs, and the national partnership says its network has nearly 1,000 agencies.
+categories: [money, utilities]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

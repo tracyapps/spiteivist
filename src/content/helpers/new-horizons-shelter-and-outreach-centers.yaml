@@ -1,0 +1,16 @@
+# checked: https://www.nhagainstabuse.org/ (live 2026-12-08; news item dated 2026-04-25, crisis line and offices on the home page)
+# found via: task seed list; phone, text number and office towns from https://www.nhagainstabuse.org/
+# address_published: false -- shelter
+# access: wheelchair, childcare, interpreters (stated on their site)
+name: New Horizons Shelter and Outreach Centers
+url: https://www.nhagainstabuse.org/
+phone: "1-888-231-0066"
+text: "608-667-9944"
+what: "A 24-hour crisis line, emergency shelter and outreach for people who are being abused at home, with offices in La Crosse and Whitehall. Advocates help with safety planning, restraining orders, housing and support groups."
+categories: [dv-safety]
+places: ["La Crosse, WI", "Whitehall, WI"]
+languages: [Spanish]
+access: [wheelchair, childcare, interpreters]
+hours: "Crisis line answers 24 hours"
+added: 2026-12-08
+checked: 2026-12-08

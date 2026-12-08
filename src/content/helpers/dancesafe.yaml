@@ -1,0 +1,15 @@
+# checked: https://dancesafe.org/drug-checking/ (page live 2026-12-08; byline date 2026-06-11)
+# checked: https://dancesafe.org/shop/ (fentanyl strips $1.99 each, xylazine strips, reagent sets)
+# found via: seed list for this batch; site read directly
+# tags: none
+# tag: no-abstinence — "We’re not an abstinence-based organization, although we fully support abstinence as a positive choice for many people." https://dancesafe.org/about-us/
+
+name: DanceSafe
+url: https://dancesafe.org/
+what: Sells fentanyl and xylazine test strips, reagent kits and other drug-checking supplies by mail to all 50 states, with instructions. A nonprofit; it also offers drug checking at some events and publishes alerts about adulterated drugs.
+categories: [harm-reduction]
+places: [everywhere, online]
+tags: [no-abstinence]
+cost: paid
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,18 @@
+# checked: https://www.thetrevorproject.org/get-help/ (page live 2026-12-08; posts dated 2026-11-19 and 2026-12-03 per https://www.thetrevorproject.org/wp-json/wp/v2/posts)
+# found via: seed list
+# notes: `trans` left off on purpose. Their pages say LGBTQ+ throughout and they run Trans Day of Remembrance pieces, but I found no standalone sentence saying they are safe for trans people, and a tag is a promise.
+# tags: queer — "The Trevor Project's mission is to end suicide among LGBTQ+ young people." https://www.thetrevorproject.org/get-help/
+# tags: youth — "Crisis counselors are trained to answer calls, chats, or texts from LGBTQ+ young people" https://www.thetrevorproject.org/crisis-services/
+
+name: The Trevor Project
+url: https://www.thetrevorproject.org/get-help/
+phone: "1-866-488-7386"
+text: "678-678"
+what: Crisis counseling for LGBTQ+ young people by phone, text or chat, free, every day and night. Counselors take calls about coming out, family, bullying, depression and suicide. Deaf and hard of hearing callers can use TTY 1-866-803-3699.
+categories: [mental-health, youth]
+places: [everywhere, online]
+tags: [queer, youth]
+cost: free
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

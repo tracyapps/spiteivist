@@ -1,0 +1,9 @@
+# checked: https://rebuildingtogether.org/find-your-local-affiliate (page live 2026-12-08; ZIP/state search; "Information on how to apply for help can be found on each affiliate's website") and https://rebuildingtogether.org/about-us ("we make essential repairs to help our neighbors stay in their homes"); blog posts dated 2026-12-02 and 2026-12-01
+# found via: batch seed (home repair for low-income owners)
+name: Rebuilding Together
+url: https://rebuildingtogether.org/find-your-local-affiliate
+what: Home repairs for people who own and live in their house and cannot afford the work, done by local affiliates. Search by ZIP code or state to find the affiliate near you; each affiliate runs its own application and decides what work it can take on.
+categories: [housing]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

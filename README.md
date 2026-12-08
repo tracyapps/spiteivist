@@ -41,6 +41,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | The Receipt's look                 | `src/styles/receipt.scss`, `src/components/receipt/` |
 | The Helpers (resource directory)   | `src/content/helpers/<helper>.yaml`         |
 | The Helpers' categories, tags, places | `src/data/helpers.yaml`                  |
+| The Helpers' ZIP table (generated) | `src/data/places.json`                      |
 | The Helpers' tag and badge icons   | `src/icons/helpers/<name>.svg`              |
 | The Helpers' rules page            | `src/content/helpers-rules.mdx`             |
 | The Helpers' look                  | `src/styles/helpers.scss`, `src/components/helpers/` |

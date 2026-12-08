@@ -1,0 +1,9 @@
+# checked: https://www.energy.gov/scep/wap/how-apply-weatherization-assistance (page live 2026-12-08; 200% of poverty or SSI, renters eligible, state administrator map, energy audit) and https://www.energy.gov/scep/wap/weatherization-assistance-program (program news, "last updated December 1, 2026")
+# found via: batch seed (weatherization, utility help beyond LIHEAP)
+name: Weatherization Assistance Program (DOE)
+url: https://www.energy.gov/scep/wap/how-apply-weatherization-assistance
+what: Work that makes a home cheaper to heat and cool, chosen after an energy audit of the house. Households at or below 200% of the poverty line, or getting SSI, qualify, and renters can apply too. Each state runs its own program; the page has a map to your state administrator and local providers.
+categories: [utilities]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

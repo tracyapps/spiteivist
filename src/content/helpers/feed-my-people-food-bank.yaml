@@ -1,0 +1,15 @@
+# checked: https://www.fmpfoodbank.org/ (live 2026-12-08; news dated 2026-09-28 and 2026-09-03)
+# found via: task seed list; phone and address in the site footer, programs from https://www.fmpfoodbank.org/about_us/news.phtml
+# note: their old www.feedmypeople.org domain now redirects to a parked page; fmpfoodbank.org is the live site
+# access: no-id, walk-in (stated on their site)
+name: Feed My People Food Bank
+url: https://www.fmpfoodbank.org/
+phone: "715-835-9415"
+what: "A food bank in Eau Claire that sources food for community pantries, meal sites and schools, and runs pop-up pantries of its own. Its Food Locations and Pop-Up Pantry Schedule pages list where to pick up food."
+categories: [food]
+places: ["Eau Claire, WI"]
+access: [no-id, walk-in]
+cost: free
+address: 2610 Alpine Rd, Eau Claire, WI 54703
+added: 2026-12-08
+checked: 2026-12-08

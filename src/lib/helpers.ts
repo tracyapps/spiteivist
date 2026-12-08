@@ -4,6 +4,7 @@
 */
 import { parse } from 'yaml';
 import raw from '../data/helpers.yaml?raw';
+import placeZips from '../data/places.json';
 import states from '../data/states.json';
 
 type Item = { id: string; label: string; note?: string; icon?: string };
@@ -15,6 +16,19 @@ export const settings = parse(raw) as {
 };
 
 export const stateNames = states as Record<string, string>;
+
+/*
+  ZIP search needs a prefix list for every place a listing names: a state code, a city, a county.
+  The hand-written lists in helpers.yaml carry the nicknames and notes ("MKE", "Milwaukee County");
+  src/data/places.json carries the ZIP prefixes, generated from the public US ZIP dataset. Keeping them
+  apart means helpers.yaml stays something you can read and edit, and the ZIP table stays something you
+  never have to.
+*/
+const places: Record<string, PlaceInfo> = { ...settings.places };
+for (const [key, list] of Object.entries(placeZips as Record<string, string[]>)) {
+  places[key] = { ...(places[key] ?? {}), zips: list };
+}
+settings.places = places;
 const ids = (list: Item[]) => list.map(i => i.id) as [string, ...string[]];
 export const categoryIds = ids(settings.categories);
 export const tagIds = ids(settings.tags);

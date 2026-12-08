@@ -1,0 +1,15 @@
+# checked: https://www.oxfordhouse.org/ (page live 2026-12-08; "Watch the 2026 World Convention", 2026 house-count chart)
+# checked: https://www.oxfordhouse.org/ (FAQ: no specific sobriety needed before applying; drug- and alcohol-free rule; EES)
+# found via: seed list for this batch (recovery housing); site read directly
+# address_published: false — never publish an individual house address
+# tags: none — access sober records their own rule, not a judgement
+
+name: Oxford House
+url: https://www.oxfordhouse.org/
+what: Self-run, self-supporting sober houses around the US, with no limit on how long you can stay. Use the vacancy locator, interview with the house, and pay an equal share of rent and utilities. Members must stay drug- and alcohol-free.
+categories: [housing]
+places: [everywhere, online]
+access: [sober]
+cost: paid
+added: 2026-12-08
+checked: 2026-12-08

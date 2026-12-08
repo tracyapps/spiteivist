@@ -1,0 +1,12 @@
+# checked: https://www.dol.gov/agencies/whd/contact/complaints (live 2026-12-08) and https://www.dol.gov/newsroom/releases/whd (release dated 2026-08-10)
+# found via: seed list
+name: File a wage complaint (US Labor Department)
+url: https://www.dol.gov/agencies/whd/contact/complaints
+phone: "1-866-487-9243"
+what: Federal investigators take complaints about unpaid wages, overtime and minimum wage. Complaints are confidential, and an employer cannot retaliate against you for filing. Call or use the online form and they send you to the nearest office.
+categories: [work, money]
+places: [everywhere, online]
+tags: []
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

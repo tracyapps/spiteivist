@@ -1,0 +1,13 @@
+# checked: https://at3center.net/state-at-programs (state/territory directory live 2026-12-08; each entry lists device loan, demo, reuse and financing contacts)
+# activity: https://at3center.net/events/ (event listings for June–July 2026; page dated 2026-07-20)
+# found via: https://at3center.net/ homepage nav "Find an AT Act Program"
+# status note: curl gets 403 from this host (bot protection); page loaded and was read through the page reader on 2026-12-08
+# tags: none stated
+
+name: Find your state assistive technology program (AT3 Center)
+url: https://at3center.net/state-at-programs
+what: Every state and territory runs a federally funded AT Act program where you can try out assistive technology, borrow a device short-term, get refurbished equipment, and find help paying for something you need to buy. Pick your state to get the program's phone, email and its device loan, demo, reuse and financing contacts.
+categories: [disability]
+places: [everywhere]
+added: 2026-12-08
+checked: 2026-12-08

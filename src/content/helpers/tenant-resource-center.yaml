@@ -1,0 +1,16 @@
+# checked: https://www.tenantresourcecenter.org/ (live 2026-12-08; blog post dated 2026-10-02)
+# found via: task seed list; phone, hours, offices and the end of the statewide hotline all from their own pages
+# note: their site says the hotline was statewide before funding cuts, so places is Madison only
+name: Tenant Resource Center
+url: https://www.tenantresourcecenter.org/
+phone: "(608) 257-0006"
+what: "Free tenant counseling for renters in Madison and Dane County: eviction, repairs, security deposits, discrimination, and finding a place. The rental rights hotline also has a toll-free line, 877-238-7368, and Spanish. Their site says the hotline used to serve the whole state, but after funding cuts it answers Madison and Dane County only."
+categories: [housing, legal]
+places: ["Madison, WI"]
+languages: [Spanish, Hmong]
+access: [walk-in]
+cost: free
+hours: "Drop-in Mon 9am-6pm, Wed 1-6pm, Thu 1-4pm; other times by appointment"
+address: 2510 Winnebago St, Madison, WI 53704
+added: 2026-12-08
+checked: 2026-12-08

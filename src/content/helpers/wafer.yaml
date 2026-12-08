@@ -1,0 +1,14 @@
+# checked: https://www.waferlacrosse.org/ (live 2026-12-08; newsletter page lists Fall 2026 and a 40th anniversary edition)
+# found via: task seed list; phone and address on https://www.waferlacrosse.org/food-pantry/
+# access: walk-in (stated on their site)
+name: WAFER
+url: https://www.waferlacrosse.org/
+phone: "608-782-6003"
+what: "The largest food pantry in the La Crosse area. People shop with a volunteer for four to five days of food per person in the household, including fresh produce, meat, dairy, bread and personal care items. It also runs mobile pantries, senior food delivery and a weekend backpack program for kids."
+categories: [food]
+places: ["La Crosse, WI"]
+access: [walk-in]
+cost: free
+address: 1603 George St, La Crosse, WI 54603
+added: 2026-12-08
+checked: 2026-12-08

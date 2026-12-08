@@ -1,0 +1,11 @@
+# checked: https://www.consumerfinance.gov/find-a-housing-counselor/ (page live 2026-12-08; ZIP search "powered by HUD's official list of housing counselors")
+# found via: batch seed. hud.gov's own counselor pages render as empty JavaScript to a reader, so this is the CFPB front end to the same HUD list.
+# phone: 1-855-411-2372 — the same page says "consumerfinance.gov/mortgagehelp or by calling 1-855-411-CFPB (2372)"
+name: Find a HUD-approved housing counselor
+url: https://www.consumerfinance.gov/find-a-housing-counselor/
+phone: "1-855-411-2372"
+what: Search by ZIP code for HUD-approved counseling agencies near you. They advise on renting, defaults, foreclosure and credit, and most charge little or nothing. The list is HUD's; the search tool is the Consumer Financial Protection Bureau's.
+categories: [housing, money]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,16 @@
+# checked: https://www.thehotline.org/ (200, live 2026-12-08; /news/ has posts dated 2026-07-29 and 2026-10-21)
+# found via: batch seed list (dv-safety)
+# tags: deaf — "Helpline for individuals who are deaf and hard of hearing" https://www.thehotline.org/
+name: National Domestic Violence Hotline
+url: https://www.thehotline.org/
+phone: "1-800-799-7233"
+text: "88788 (text START)"
+what: "Advocates answer calls, chats and texts about abuse from a partner or family member, 24 hours a day, free and confidential. They do safety planning, explain options, and point people to shelters, legal help and counseling nearby; they do not hand out cash or hotel vouchers. The Hotline also runs a video phone line for Deaf callers at 855-812-1001."
+categories: [dv-safety]
+places: [everywhere]
+tags: [deaf]
+cost: free
+languages: [Spanish]
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

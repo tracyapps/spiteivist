@@ -1,0 +1,16 @@
+# checked: https://strongheartshelpline.org/ and /about (200, live 2026-12-08; /about page last modified 2026-06-11 per their sitemap, footer © 2026)
+# found via: batch seed list (dv-safety)
+#   (their About page also says StrongHearts became its own Native nonprofit in 2021, separate from NIWRC and The Hotline)
+# tags: indigenous — "a program concept for a Native hotline developed by and run by Native advocates to support tribal communities across the United States" https://strongheartshelpline.org/about
+name: StrongHearts Native Helpline
+url: https://strongheartshelpline.org/
+phone: "1-844-762-8483"
+text: "1-844-762-8483 (text START)"
+what: "A 24/7 domestic and sexual violence helpline for Native American and Alaska Native survivors, run by Native advocates. They do safety planning and crisis support, refer to Native-centered programs, and give basic information about tribal jurisdiction and legal help. Free and anonymous."
+categories: [dv-safety]
+places: [everywhere]
+tags: [indigenous]
+cost: free
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

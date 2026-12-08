@@ -1,0 +1,10 @@
+# checked: https://lsc.gov/find-legal-aid (page live 2026-12-08; "129 independent nonprofit legal aid organizations in every state, the District of Columbia, and U.S. Territories") and https://www.lsc.gov/about-lsc/what-legal-aid ("Preventing Homelessness: Representing individuals and families facing eviction or foreclosure")
+# found via: batch seed (Legal Services Corporation)
+# phone: none. 202-295-1500 is the LSC office, not a help line, so it is left out.
+name: Find legal aid near you (LSC)
+url: https://lsc.gov/find-legal-aid
+what: Enter a city or address to find the legal aid office that serves it. The Legal Services Corporation funds 129 nonprofit legal aid organizations, with offices in every state, DC and the territories, for people with low incomes. Its grantees represent people facing eviction or foreclosure, among other civil cases.
+categories: [legal, housing]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

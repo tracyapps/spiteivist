@@ -1,0 +1,12 @@
+# checked: https://gettested.cdc.gov/ (locator live 2026-12-08, HTTP 200; it is a federal tool page with no news or dated posts anywhere on it)
+# found via: coverage gap in this batch (HIV/STI testing) — no seed named them
+# notes: judgement call. There is no dated content to point at, so this one rests on the locator loading and working today. The owner may want to swap it for a dated local option.
+
+name: Find HIV and STI testing (CDC GetTested)
+url: https://gettested.cdc.gov/
+what: Enter a ZIP code to find clinics that test for HIV, chlamydia, gonorrhea, syphilis, herpes and hepatitis, and that give HPV and hepatitis vaccines. The clinics listed offer confidential testing, much of it free or low cost.
+categories: [health]
+places: [everywhere, online]
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

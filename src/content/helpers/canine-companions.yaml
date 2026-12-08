@@ -1,0 +1,16 @@
+# checked: https://canine.org/ and /contact-us/ (both live 2026-12-08; toll free 1-800-572-BARK)
+# activity: https://canine.org/ (news releases dated 2026-10-12, 2026-10-02, 2026-09-30; © 2026)
+# found via: brief seed on service animals
+# status note: curl gets 403 from this host; page loaded and was read through the page reader on 2026-12-08
+# cost: "Every service and facility dog is free to those we serve" (homepage)
+# tags: none stated
+
+name: Canine Companions
+url: https://canine.org/
+phone: "1-800-572-2275"
+what: Service dogs for children, adults and veterans with disabilities, plus hearing dogs and medical alert dogs — placed at no cost, with training and follow-up support for the life of the team. Apply online; matching happens at one of six regional training centers, and clients live in all 50 states.
+categories: [disability]
+places: [everywhere]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,11 @@
+# checked: https://www.signupwic.com/ (page live 2026-12-08); news page carries posts dated 2026-11-09
+# found via: batch seed list; read their own pages
+# tags: none
+name: Check if you qualify for WIC (SignUpWIC)
+url: https://www.signupwic.com/
+what: Answer a short set of questions to see if you qualify for WIC, the federal program that gives pregnant people, new parents and children under five food, nutrition help and breastfeeding support. The same site finds the nearest WIC clinic.
+categories: [food, pregnancy]
+places: [everywhere, online]
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

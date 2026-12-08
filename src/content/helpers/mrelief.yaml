@@ -1,0 +1,12 @@
+# checked: https://mrelief.com/ (screener live 2026-12-08; note: no dated posts anywhere on their site, the working screener is the evidence)
+# found via: batch seed list; read their own homepage
+# tags: none
+name: Check if you qualify for SNAP (mRelief)
+url: https://mrelief.com/
+text: "74544"
+what: A screener that says in about three minutes whether you likely qualify for SNAP (food stamps) and shows the best way to apply in your state. It works on the web or by text - send the word Food to 74544.
+categories: [food, money]
+places: [everywhere, online]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

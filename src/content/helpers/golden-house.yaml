@@ -1,0 +1,17 @@
+# checked: https://goldenhousegb.org/ (live 2026-12-08; home page carries "Our Impact In 2025" figures and a 2026 copyright)
+# found via: task seed list; help line, text number and service list from the site footer
+# address_published: false -- shelter
+# tags: queer -- "Golden House serves individuals and families of ALL ages, genders, races, sexual orientation, and gender expression" https://goldenhousegb.org/
+name: Golden House
+url: https://goldenhousegb.org/
+phone: "920-432-4244"
+text: "920-770-6415"
+what: "A 24-hour help line, emergency shelter and advocacy for people in Brown County who are being abused by a partner or family member. Advocates help with restraining and harassment orders, housing and support groups, and provide counseling and prevention education. Services are confidential."
+categories: [dv-safety]
+places: ["Green Bay, WI"]
+tags: [queer]
+cost: free
+languages: [Spanish]
+hours: "Help line answers 24 hours"
+added: 2026-12-08
+checked: 2026-12-08

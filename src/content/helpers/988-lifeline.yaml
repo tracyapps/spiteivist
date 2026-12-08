@@ -1,0 +1,20 @@
+# checked: https://988lifeline.org/what-to-expect/ and https://988lifeline.org/get-help/ (get-help page last modified 2026-11-12 per https://988lifeline.org/wp-json/wp/v2/pages)
+# found via: seed list
+# notes: sub-lines confirmed on /what-to-expect/ — Press 1 Veterans, Press 2 Spanish, Press 3 LGBTQ+ youth, text AYUDA / PRIDE, veterans text 838255.
+# tag: queer — "LGBTQ+ youth and young adults receive compassionate, culturally-competent support when reaching out to the 988 Lifeline via call, text, and chat 24 hours a day, 7 days a week." https://988lifeline.org/help-yourself/lgbtq/
+# tag: deaf — "You can reach out to 988 Videophone by calling 988 with a VP number." https://988lifeline.org/deaf-hard-of-hearing-hearing-loss/
+# access: interpreters (stated on their site)
+
+name: 988 Suicide & Crisis Lifeline
+url: https://988lifeline.org/
+phone: "988"
+what: Call or text 988, or chat on the website, at any hour of any day. Counselors answer for suicidal thoughts, drug and alcohol worries, or anything else on your mind; the call is free and confidential. Press 1 for the Veterans Crisis Line, 2 for Spanish, 3 for the LGBTQ+ youth line, and veterans can also text 838255.
+categories: [mental-health]
+places: [everywhere, online]
+tags: [queer, deaf]
+access: [interpreters]
+cost: free
+languages: [Spanish, Tagalog, French, Russian, Chinese, Cantonese]
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

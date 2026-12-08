@@ -8,3 +8,5 @@ dist/
 .dev.vars
 .wrangler/
 _design/
+# research staging (helpers batches, evidence, validator)
+.research/

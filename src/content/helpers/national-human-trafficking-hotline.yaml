@@ -1,0 +1,14 @@
+# checked: https://humantraffickinghotline.org/en (200, live 2026-12-08; /en/statistics reports 2025 signal totals)
+# found via: batch seed list (dv-safety)
+name: National Human Trafficking Hotline
+url: https://humantraffickinghotline.org/en
+phone: "1-888-373-7888"
+text: "233733"
+what: "A 24/7 line to report a trafficking situation or get help leaving one, for labor trafficking and sex trafficking. Advocates take tips, help with safety planning, and refer people to local services. TTY 711 for callers who are deaf or hard of hearing."
+categories: [dv-safety]
+places: [everywhere]
+cost: free
+languages: [Spanish]
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

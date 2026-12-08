@@ -1,0 +1,17 @@
+# checked: https://nextdistro.org/getnext (page live 2026-12-08; sitemap lastmod 2026-10-23)
+# checked: https://nextdistro.org/naloxone (free naloxone mailing, all states plus DC and Puerto Rico)
+# found via: https://harmreduction.org/resource-center/harm-reduction-near-you/ (NHRC links NEXT for mail naloxone)
+# tags: none — no public sentence promising no sobriety test or no abstinence
+# tag: no-abstinence — "We think everyone who uses drugs deserves to do so with dignity and autonomy." https://nextdistro.org/faq
+# access: delivery (stated on their site)
+
+name: NEXT Distro
+url: https://nextdistro.org/
+what: Mails free naloxone and safer injection supplies to people who use drugs anywhere in the US, including places with no syringe exchange nearby. You fill out a form online; they also point you to a local program if there is one.
+categories: [harm-reduction]
+places: [everywhere, online]
+tags: [no-abstinence]
+access: [delivery]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

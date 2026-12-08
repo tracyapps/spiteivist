@@ -1,0 +1,17 @@
+# checked: https://fireweedcollective.org/support-groups/ (page live 2026-12-08; four groups listed with weekly times and registration)
+# checked: https://fireweedcollective.org/2026-webinars/ (live 2026-12-08; 2026 webinar series)
+# found via: batch seed list (n11, "Fireweed Collective (mental health mutual aid)"); confirmed on their own site
+# tag: queer — "Our analysis, programs, and alliances put disabled people, black folks, people of color, immigrants, and queer and trans folks and their needs firmly at the core of our leadership, programming, and partnerships." https://fireweedcollective.org/our-history/
+# tag: trans — "Our analysis, programs, and alliances put disabled people, black folks, people of color, immigrants, and queer and trans folks and their needs firmly at the core of our leadership, programming, and partnerships." https://fireweedcollective.org/our-history/
+# tag: black-led — "Our analysis, programs, and alliances put disabled people, black folks, people of color, immigrants, and queer and trans folks and their needs firmly at the core of our leadership, programming, and partnerships." https://fireweedcollective.org/our-history/
+# tag: bipoc-led — "Our analysis, programs, and alliances put disabled people, black folks, people of color, immigrants, and queer and trans folks and their needs firmly at the core of our leadership, programming, and partnerships." https://fireweedcollective.org/our-history/
+# tag: disabled-led — "Our analysis, programs, and alliances put disabled people, black folks, people of color, immigrants, and queer and trans folks and their needs firmly at the core of our leadership, programming, and partnerships." https://fireweedcollective.org/our-history/
+name: Fireweed Collective
+url: https://fireweedcollective.org/
+what: "Runs online support groups and workshops on mental health, led by people with their own experience of the mental health system, through a healing justice and disability justice lens. Groups meet weekly for a month and are peer-led and sliding scale. They also publish a crisis toolkit."
+categories: [mental-health, mutual-aid]
+places: [online]
+tags: [queer, trans, bipoc-led, disabled-led, black-led]
+cost: sliding
+added: 2026-12-08
+checked: 2026-12-08

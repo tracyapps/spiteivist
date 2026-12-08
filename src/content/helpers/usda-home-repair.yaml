@@ -1,0 +1,11 @@
+# checked: https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-repair-loans-grants (page live 2026-12-08; "Application Window: Open"; $40,000 loan / $10,000 grant limits, 1% rate, age 62 for grants, rural areas only, state contact menu)
+# found via: batch seed (home repair for low-income owners)
+# curl gets a 403 from rd.usda.gov; the page loads through the fetch tool.
+name: Home repair loans and grants (USDA Section 504)
+url: https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-repair-loans-grants
+what: Loans of up to $40,000 at 1% interest for rural homeowners who cannot get credit elsewhere, to repair or modernize a house. Homeowners 62 and older with very low incomes can get grants of up to $10,000 to fix health and safety hazards. Apply through your local Rural Development office; the page has a state contact menu.
+categories: [housing, elders]
+places: [everywhere]
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

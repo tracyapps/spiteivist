@@ -1,0 +1,11 @@
+# checked: https://nafcclinics.org/find-clinic/ (page live 2026-12-08; their blog post dated 2026-12-01 — https://nafcclinics.org/how-winter-affects-healthcare-access-for-uninsured-communities/)
+# found via: seed list (National Association of Free & Charitable Clinics)
+# notes: curl gets 403 from their bot filter; the page itself loads and was read in full. The (703) 647-7427 number on the site is the association office, not a patient line, so it is left out.
+
+name: Find a free or charitable clinic (NAFC)
+url: https://nafcclinics.org/find-clinic/
+what: More than 1,400 free and charitable clinics and pharmacies, staffed by volunteer and nonprofit clinicians. Type a city or ZIP code to see what is nearby and what each clinic offers. For people without insurance, or with insurance that does not cover much.
+categories: [health]
+places: [everywhere]
+added: 2026-12-08
+checked: 2026-12-08

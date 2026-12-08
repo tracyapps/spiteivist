@@ -1,0 +1,11 @@
+# checked: https://eldercare.acl.gov/home (200, live 2026-12-08; page last modified 11/30/2026, current campaign is Home for the Holidays 2026)
+# found via: batch seed list (elders)
+name: Eldercare Locator
+url: https://eldercare.acl.gov/
+phone: "1-800-677-1116"
+what: "Connects older adults and their families to local services: meals, rides, home care, caregiver support and legal help. Call, text, chat or email, and they point you to your Area Agency on Aging. It is a public service of the federal Administration for Community Living."
+categories: [elders]
+places: [everywhere]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

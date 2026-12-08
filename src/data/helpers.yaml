@@ -9,42 +9,57 @@ badgeDays: 30
 
 # What a group does. A listing needs at least one.
 # The first eight ids also tie the Receipt's "Help near you" box to the right help (a receipt's `topics:`).
+# Do not change or reorder those eight ids. Labels can change; ids can't.
+# Order: what people need first, then care, then the systems that decide, then who it's for.
+# Five of these are finer than the national 211 taxonomy on purpose: dental, repro, gender-care,
+# harm-reduction and mutual-aid. Big directories file teeth under health and abortion under family
+# planning, which is exactly how both get lost. People type the words. Keep them.
 categories:
   - { id: food, label: "Food" }
   - { id: housing, label: "Housing and shelter" }
   - { id: utilities, label: "Utilities and bills" }
   - { id: health, label: "Health" }
   - { id: dental, label: "Teeth" }
-  - { id: childcare, label: "Child care and family" }
+  - { id: childcare, label: "Child care" }
   - { id: prison, label: "Prison, jail and reentry" }
   - { id: work, label: "Work and unions" }
   - { id: mental-health, label: "Mental health" }
-  - { id: repro, label: "Reproductive and abortion care" }
+  - { id: repro, label: "Abortion and reproductive care" }
   - { id: gender-care, label: "Gender-affirming care" }
   - { id: harm-reduction, label: "Harm reduction" }
-  - { id: legal, label: "Legal help and immigration" }
+  - { id: legal, label: "Legal help" }
+  - { id: immigration, label: "Immigration and detention" }
+  - { id: dv-safety, label: "Domestic violence and safety" }
   - { id: money, label: "Money and benefits" }
   - { id: disability, label: "Disability" }
   - { id: transport, label: "Getting around" }
   - { id: internet, label: "Phone and internet" }
   - { id: mutual-aid, label: "Mutual aid" }
   - { id: organizing, label: "Organizing and action" }
+  - { id: pregnancy, label: "Pregnancy, birth and babies" }
+  - { id: education, label: "School and learning" }
+  - { id: youth, label: "Youth on their own" }
+  - { id: elders, label: "Older people" }
+  - { id: veterans, label: "Veterans" }
 # Who a group is safe for, or led by. Each one is a promise: only add a tag you've checked.
 # The icon is src/icons/helpers/<icon>.svg. The label always shows next to it, so the icon is never the only clue.
 tags:
   - { id: queer, label: "Queer-affirming", icon: queer, note: "Welcomes lesbian, gay, bi and queer people, out loud." }
   - { id: trans, label: "Trans-affirming", icon: trans, note: "Safe for trans, nonbinary and two-spirit people. Checked separately from queer-affirming, on purpose." }
-  - { id: immigrant, label: "Immigrant-safe", icon: immigrant, note: "Doesn't ask about papers, and doesn't share what it knows with ICE." }
+  - { id: immigrant, label: "Immigrant-safe", icon: immigrant, note: "Says out loud that it serves people whatever their immigration status." }
+  - { id: no-ice, label: "Won't report to ICE", icon: no-cops, note: "Says it doesn't hand information to ICE, and isn't a mandatory reporter." }
   - { id: black-led, label: "Black-led", icon: black-led, note: "Run by Black people." }
   - { id: indigenous, label: "Indigenous-led", icon: indigenous, note: "Run by Native and Indigenous people." }
   - { id: bipoc-led, label: "BIPOC-led", icon: bipoc-led, note: "Run by Black, Indigenous and other people of colour." }
   - { id: disabled-led, label: "Disabled-led", icon: disabled-led, note: "Run by disabled people." }
   - { id: deaf, label: "Deaf-friendly / ASL", icon: deaf, note: "Signs, or brings in interpreters without a fight." }
   - { id: sex-work, label: "Sex-worker-friendly", icon: sex-work, note: "No judgment, no rescue missions." }
-  - { id: harm-reduction, label: "Harm reduction", icon: harm-reduction, note: "Meets people where they are. No sobriety test to get help." }
+  # Named for what it promises, not for a service: a syringe program is the `harm-reduction` category, but only
+  # a group that says so gets this tag. The two used to share a word, which is how tags get guessed wrong.
+  - { id: no-abstinence, label: "No sobriety test", icon: harm-reduction, note: "Meets people where they are. No drug test and no sobriety required to get help." }
   - { id: no-cops, label: "No cops", icon: no-cops, note: "Won't call the police on you." }
   - { id: no-preaching, label: "No preaching", icon: no-preaching, note: "No sermon, no prayer and no faith required to get help." }
-  - { id: youth, label: "Youth-friendly", icon: youth, note: "Welcomes young people, including ones on their own." }
+  - { id: youth, label: "Welcomes youth on their own", icon: youth, note: "Takes young people who show up alone, not just with a parent." }
 # Plain facts about getting in the door. These show as words, with no icons.
 access:
   - { id: no-id, label: "No ID needed" }
@@ -52,6 +67,9 @@ access:
   - { id: wheelchair, label: "Wheelchair access" }
   - { id: interpreters, label: "Interpreters available" }
   - { id: childcare, label: "Child care on site" }
+  - { id: kids-welcome, label: "Kids can come along" }
+  - { id: delivery, label: "Delivers to you" }
+  - { id: sober, label: "Sobriety required" }
 # What it costs. A listing picks one, or leaves it out if we don't know.
 cost:
   - { id: free, label: "Free" }
@@ -65,8 +83,11 @@ marks:
   - { id: lost-plot, label: "Lost the plot" }
   - { id: other, label: "Heads up" }
 # Places that need more than their name to be found.
-# A key is a state code ("WI") or "City, ST". `names` are other things people type, `zips` are ZIP codes or their first 3 digits.
-# A listing can use any place, listed here or not. Listing it here just lets people find it by ZIP or nickname.
+# A key is a state code ("WI") or "City, ST". `names` are other things people type, like MKE.
+# ZIP prefixes live in src/data/places.json, which is generated from the US ZIP dataset: every state, and
+# every city or county a listing names. You don't need to touch it, and a `zips:` line here still works for
+# one-off places. A listing can use any place, listed here or not; listing it here just makes it findable
+# by ZIP or by nickname.
 places:
   WI:
     zips: ["530", "531", "532", "534", "535", "537", "538", "539", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549"]

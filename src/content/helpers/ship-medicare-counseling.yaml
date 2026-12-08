@@ -1,0 +1,11 @@
+# checked: https://www.shiphelp.org/ (200, live 2026-12-08; homepage covers Medicare Open Enrollment for 2027) and /contact-us for the toll-free number
+# found via: batch seed list (SHIP / Medicare help)
+name: Find free Medicare counseling (SHIP)
+url: https://www.shiphelp.org/
+phone: "1-877-839-2675"
+what: "Every state runs a State Health Insurance Assistance Program that gives free, one-on-one Medicare counseling: plan choices, drug coverage, bills and appeals. Pick your state to get the local number, or call the national line and they will find it."
+categories: [elders, health, money]
+places: [everywhere]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

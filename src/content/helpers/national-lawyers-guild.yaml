@@ -1,0 +1,14 @@
+# checked: https://www.nlg.org/ (page live 2026-12-08; announcement dated December 7, 2026)
+# checked: https://www.nlg.org/mass-defense/ (live 2026-12-08; legal observer and know-your-rights resources)
+# checked: https://www.nlg.org/category/news/announcements/ (latest post December 7, 2026)
+# found via: batch seed list (n11); confirmed on their own site
+# languages: know-your-rights booklets are published in these languages — "Know Your Rights booklets are available online for in English, Spanish, Arabic, Bengali, and Urdu." https://www.nlg.org/mass-defense/
+name: National Lawyers Guild
+url: https://www.nlg.org/
+what: "A national organization of lawyers and legal workers that sends trained legal observers to protests, publishes know-your-rights booklets, and keeps a referral directory of lawyers. Local chapters run trainings and take referrals."
+categories: [legal, organizing]
+places: [everywhere]
+tags: []
+languages: [Spanish, Arabic, Bengali, Urdu]
+added: 2026-12-08
+checked: 2026-12-08

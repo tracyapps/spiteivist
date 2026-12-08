@@ -1,0 +1,13 @@
+# checked: https://www.riverfoodpantry.org/ (live 2026-12-08; press release dated 2026-11-30, distribution calendar for December 2026)
+# found via: task seed list; phone and address on https://www.riverfoodpantry.org/contact-us
+name: The River Food Pantry
+url: https://www.riverfoodpantry.org/
+phone: "(608) 442-8815"
+what: "Dane County's busiest food pantry. Free groceries to pick up or have delivered, to-go and community meals, mobile meals, online grocery orders, after-hours food lockers, and clothing. It serves about 4,000 people a week."
+categories: [food]
+places: ["Madison, WI"]
+access: [delivery]
+cost: free
+address: 3301 Packers Ave, Madison, WI 53704
+added: 2026-12-08
+checked: 2026-12-08

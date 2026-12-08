@@ -40,9 +40,9 @@ Groups, programs, clinics, pantries, unions, funds, and neighbors doing the work
 | `name` | Their own name for it. |
 | `url` | Must start with `https://`. A social media page is fine. If there's no site, give `phone` or `text`. One of the three is required. |
 | `what` | 1 to 3 plain sentences: what help, and who it's for. Use their own facts, but write in your own words. No marketing copy. |
-| `categories` | One or more of: `food housing utilities health dental childcare prison work mental-health repro gender-care harm-reduction legal money disability transport internet mutual-aid organizing` |
+| `categories` | One or more of: `food housing utilities health dental childcare prison work mental-health repro gender-care harm-reduction legal immigration dv-safety money disability transport internet mutual-aid organizing pregnancy education youth elders veterans` |
 | `places` | `everywhere` (anywhere in the US), `online` (by phone or web from anywhere), a state code like `WI`, or a city or county with its state like `"Milwaukee, WI"`. Put quotes around anything with a comma. |
-| `access` | Only what they state: `no-id walk-in wheelchair interpreters childcare` |
+| `access` | Only what they state: `no-id walk-in wheelchair interpreters childcare kids-welcome delivery sober` |
 | `cost` | `free`, `sliding`, `donation` (pay what you can) or `paid`. Leave it out if unknown. |
 | `languages` | Languages besides English that they actually serve in, like `[Spanish, Hmong]`. |
 | `hours` | Only if the group publishes them. |
@@ -52,9 +52,12 @@ Groups, programs, clinics, pantries, unions, funds, and neighbors doing the work
 
 Each tag tells someone it's safe to walk in. **Only add a tag if the group says it about itself, in public**, and put the link in a comment. Don't guess from a name, a photo or a vibe. Queer-affirming and trans-affirming are checked separately, on purpose.
 
-`queer trans immigrant black-led indigenous bipoc-led disabled-led deaf sex-work harm-reduction no-cops no-preaching youth`
+`no-abstinence` is not the same thing as the `harm-reduction` category. The category says what they do (naloxone, syringes, safer use). The tag says nobody will drug-test you or make sobriety a condition of getting help.
 
-- `immigrant`: they say they don't ask about status and don't share information with ICE.
+`queer trans immigrant no-ice black-led indigenous bipoc-led disabled-led deaf sex-work no-abstinence no-cops no-preaching youth`
+
+- `immigrant`: they say out loud that they serve people whatever their immigration status.
+- `no-ice`: they say they don't hand information to ICE, and aren't a mandatory reporter. Separate from `immigrant` on purpose: an org can serve undocumented people and still, in some states and some programs, be required to report. Only tag what they actually say.
 - `no-cops`: they say they don't call police, or they're part of a no-cops network.
 - `no-preaching`: no faith, prayer or sermon is required. Faith-run groups can qualify if they say so.
 - `*-led`: run by that community. Being for that community isn't enough.

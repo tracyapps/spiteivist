@@ -1,0 +1,13 @@
+# checked: https://whyhunger.org/find-food/ (page live 2026-12-08; site (c) 2026, post dated 2026-06 in the nav)
+# found via: batch seed list; read their own Find Food page
+# tags: none - no self-declaration of queer/trans/immigrant/led-by status on the pages I read
+name: WhyHunger hotline
+url: https://whyhunger.org/find-food/
+phone: "1-800-548-6479"
+what: A hotline and a searchable database that point people to food pantries, soup kitchens, summer meal sites and government food programs. Call, or text your ZIP code, and they look up what is near you.
+categories: [food]
+places: [everywhere, online]
+cost: free
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

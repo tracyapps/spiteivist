@@ -1,0 +1,10 @@
+# checked: https://www.blackdoulas.life/ (directory page loaded 2026-12-08; org site https://www.blackdoulas.org/ lists 2027 trainings)
+# found via: owner's seed list
+# note: blackdoulas.life returns 403 to command-line tools but loads in a browser fetch; verify the link before publishing
+name: Find a Black or BIPOC doula (NBDA)
+url: https://www.blackdoulas.life/
+what: A national directory of Black and BIPOC doulas, including birth, postpartum, abortion, bereavement and queer doulas, plus midwives and lactation counselors. Search by specialty and location.
+categories: [pregnancy]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

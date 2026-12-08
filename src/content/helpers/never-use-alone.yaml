@@ -1,0 +1,18 @@
+# checked: https://neverusealone.com/ (page live 2026-12-08; both numbers and 24/7 stated)
+# checked: https://neverusealone.com/faq/ (how the call works, what they tell EMS, no treatment push)
+# activity: https://neverusealone.com/resources/ (sitemap lastmod 2026-01-22)
+# found via: seed list for this batch; site read directly
+# tags: none — they say abstinence is not required to volunteer, not that it is not required to call
+# tag: no-abstinence — "We realize that you will only quit when you’re ready, not when we’re ready. We will NEVER try to push you to seek treatment." https://neverusealone.com/faq/
+
+name: Never Use Alone
+url: https://neverusealone.com/
+phone: (800) 484-3731
+what: A phone line to call before you use drugs alone. A volunteer stays on the line and, if you stop responding, calls EMS to the address you gave. It runs 24/7, calls are confidential, and they say they will never push you into treatment.
+categories: [harm-reduction]
+places: [everywhere, online]
+tags: [no-abstinence]
+cost: free
+hours: 24/7, 365 days a year
+added: 2026-12-08
+checked: 2026-12-08

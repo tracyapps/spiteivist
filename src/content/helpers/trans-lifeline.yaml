@@ -1,0 +1,22 @@
+# checked: https://translifeline.org/hotline/ (page live 2026-12-08; blog post dated 2026-10-28 — https://translifeline.org/trans-people-are-more-likely-to-get-long-covid/)
+# found via: seed list
+# notes: the holiday-closure list on /hotline/ still says 2025, so it is left out of `hours`. Hours for the US line are current.
+# tags: trans — "run by and for trans people" https://translifeline.org/
+# tags: no-cops — "No nonconsensual active rescue (calling 911, emergency services, or law enforcement)" https://translifeline.org/hotline/
+# tag: immigrant — "Everyone who contacts us is treated with respect, regardless of age, nationality, race/ethnicity, religion, orientation, socioeconomic status, immigration status, mental or physical ability, or body type, including intersex status." https://translifeline.org/hotline/
+# tag: no-abstinence — "We each have different coping mechanisms, and we do not blame or judge our trans peers for substance use, underground economy work, or self-injury." https://translifeline.org/about/
+# access: no-id (stated on their site)
+
+name: Trans Lifeline
+url: https://translifeline.org/
+phone: "(877) 565-8860"
+what: A peer hotline staffed by trans and nonbinary operators, for trans and questioning people; you do not have to be in a crisis to call, and they will not ask for your name. Operators do not call police or emergency services without your consent. In Canada the number is (877) 330-6366, and pressing 2 reaches a Spanish-speaking operator.
+categories: [mental-health]
+places: [everywhere, online]
+tags: [trans, no-cops, immigrant, no-abstinence]
+access: [no-id]
+cost: free
+languages: [Spanish]
+hours: "Mon–Fri, 10 am–6 pm Pacific (1–9 pm Eastern)"
+added: 2026-12-08
+checked: 2026-12-08

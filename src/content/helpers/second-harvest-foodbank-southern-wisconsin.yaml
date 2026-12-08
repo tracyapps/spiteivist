@@ -1,0 +1,13 @@
+# checked: https://www.secondharvestsw.org/ (live 2026-12-08; news posts dated 2026-09-30, 2026-09-23)
+# found via: task seed list; 16-county list on https://www.secondharvestsw.org/about/who-we-are/
+# note: they moved from secondharvestmadison.org to secondharvestsw.org
+name: Second Harvest Foodbank of Southern Wisconsin
+url: https://www.secondharvestsw.org/
+phone: "608-216-7200"
+what: "The food bank for 16 counties in southwestern Wisconsin, from Adams and Juneau across to Rock, Grant and Vernon. It supplies partner pantries and meal sites and runs mobile pantries; its Find Food Near You map shows the closest place to get food."
+categories: [food]
+places: ["Madison, WI"]
+cost: free
+address: 2802 Dairy Drive, Madison, WI 53718
+added: 2026-12-08
+checked: 2026-12-08
