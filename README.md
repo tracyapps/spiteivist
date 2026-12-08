@@ -89,6 +89,8 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 
 **Make a place findable by ZIP or nickname.** Add it under `places` in `src/data/helpers.yaml`, with `zips` (ZIP codes or their first 3 digits) and `names` (like `MKE`). Statewide help shows up for a ZIP only once its state's ZIP prefixes are listed there; Wisconsin's are in already.
 
+**Have helpers researched in bulk.** Give the researchers (people or agents) `docs/helpers-research-brief.md`. They send one YAML file per helper as a pull request, and merging it publishes them.
+
 **Use the dashboard.** Once setup step 9 is done, `spiteivist.com/admin/` is your inbox: open a suggestion, check the filled-in form, and press Publish. It writes the helper's `.yaml` file into this repo for you, and the site rebuilds by itself. Editing a listing there only changes the lines you changed, so your comments in the file stay. Hand-editing the files still works exactly the same.
 
 **Mark a helper.** Add a `marks:` entry to its file: `kind` (apartheid, unsafe, lost-plot or other), one or two sentences of `text`, a `source` link and a `date`. It shows as a public notice on the listing. To take a helper off the site but keep its file, add `hidden: true`.
