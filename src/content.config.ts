@@ -190,7 +190,10 @@ const helpers = defineCollection({
       date: z.coerce.date(),
     })).default([]),
     hidden: z.boolean().default(false),           // true: off the site, but kept in the repo
-  }).refine(d => d.url || d.phone || d.text, { message: 'Give a listing at least one way to reach them: url, phone or text' }),
+  }).refine(d => d.url || d.phone || d.text, { message: 'Give a listing at least one way to reach them: url, phone or text' })
+    .refine(d => !(d.access.includes('sober') && d.tags.includes('no-abstinence')), {
+      message: 'A listing cannot both require sobriety (access: sober) and promise no sobriety test (tag: no-abstinence). Pick the true one.',
+    }),
 });
 
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
