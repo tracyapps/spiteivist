@@ -1,0 +1,13 @@
+# checked: https://www.veteranscrisisline.net/ (200, live 2026-12-08; states 24/7 support, "you don't have to be enrolled in VA benefits or health care"). No article dates on the site.
+# found via: batch seed list (veterans)
+name: Veterans Crisis Line
+url: https://www.veteranscrisisline.net/
+phone: "988 (press 1)"
+text: "838255"
+what: "Crisis support for veterans, service members, National Guard and Reserve members, and the people who care about them, 24/7. Dial 988 and press 1, text 838255, or chat online. You do not have to be enrolled in VA care, and the call is free and confidential."
+categories: [veterans, mental-health]
+places: [everywhere]
+cost: free
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

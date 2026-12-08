@@ -1,0 +1,10 @@
+# checked: https://www.ampleharvest.org/find-food/ (page live 2026-12-08 with location + distance + day filters); press release dated 2026-08-12
+# found via: batch seed list; read their own Find Food page
+# tags: none
+name: Find a pantry with fresh produce (AmpleHarvest.org)
+url: https://www.ampleharvest.org/find-food/
+what: Search by location for food pantries that take in and give out fresh produce, with a distance filter and the days each one is open. It was built to connect gardeners with extra food to pantries, and the same search works for anyone looking for one.
+categories: [food]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

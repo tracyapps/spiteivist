@@ -1,0 +1,16 @@
+# checked: https://onpointnyc.org/ (page live 2026-12-08; Recent News images dated 2026-10, events November 2026)
+# found via: known NYC overdose prevention center; verified on their own site
+# tags: sex-work — "We combat stigma and embrace people who use drugs and engage in sex work instead of pushing them to the margin." https://onpointnyc.org/
+# tags: walk-in — "Our Washington Heights Drop-In Center is a no-barrier, walk-in space" https://onpointnyc.org/
+# tag: no-abstinence — "our work builds on a long legacy of meeting people where they are and strengthening communities through connection and care" https://onpointnyc.org/about-us/
+
+name: OnPoint NYC
+url: https://onpointnyc.org/
+what: Drop-in centers and overdose prevention centers in East Harlem and Washington Heights. Syringe services, naloxone, drug checking with FTIR and test strips, buprenorphine, wound care, showers, laundry, meals and case management.
+categories: [harm-reduction, health]
+places: ["New York, NY"]
+tags: [sex-work, no-abstinence]
+access: [walk-in]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

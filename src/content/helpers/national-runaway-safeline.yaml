@@ -1,0 +1,14 @@
+# checked: https://www.1800runaway.org/ and /about-us/ (200, live 2026-12-08; /youth-hope-month refers to the 2026 effort)
+# found via: batch seed list (youth)
+# tags: youth — "1-800-RUNAWAY | 24/7 Youth Support and Resources" https://www.1800runaway.org/
+name: National Runaway Safeline
+url: https://www.1800runaway.org/
+phone: "1-800-786-2929"
+what: "Phone, chat, text, email and a forum for young people who have run away or are thinking about it, and for the adults worried about them, 24/7 and free. They listen, help work out options, and help with IDs and birth certificates. Home Free gets people 12 to 21 a free bus ticket to a safe place."
+categories: [youth]
+places: [everywhere]
+tags: [youth]
+cost: free
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

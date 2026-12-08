@@ -1,0 +1,18 @@
+# checked: https://www.covenanthouse.org/get-help (page live 2026-12-08: ages 18-24, "shelters are open 24 hours a day", "You do not need to be referred", "available at no cost", location list) and https://www.covenanthouse.org/ (2026 site; "Shelter is Only the Beginning")
+# found via: batch seed (emergency shelter for youth)
+# phone: none published for crisis help. 1-800-388-3888 is donor care, so it is left out.
+# address: omitted on purpose. Shelters are listed by city only.
+# tags: queer, trans — "Our doors are open 24/7 to all young people who need housing and help, regardless of their race, religion, sexual orientation, or gender identity or expression." https://www.covenanthouse.org/
+# tag: youth — "Covenant House provides safe harbor and supportive services to young people ages 18 to 24 who are facing homelessness, disconnection, and exploitation." https://www.covenanthouse.org/get-help
+# tag taken off: trans — no page names trans youth as served; the national LGBTQ+ youth page says only 'LGBTQ+', and its one trans mention is a Canada homelessness statistic. The New York LGBTQ page is also LGBTQ-only.
+name: Covenant House
+url: https://www.covenanthouse.org/get-help
+what: Emergency shelter and crisis care for young people ages 18 to 24 who are homeless or unsafe at home, in more than 25 cities in the US, plus Canada and Latin America. Shelters are open 24 hours, you can walk in without a referral, and there is no charge. The page lists every location.
+categories: [housing, youth]
+places: [everywhere, online]
+tags: [queer, youth]
+access: [walk-in]
+cost: free
+hours: 24/7
+added: 2026-12-08
+checked: 2026-12-08

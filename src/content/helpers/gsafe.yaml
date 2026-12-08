@@ -1,0 +1,13 @@
+# checked: https://www.gsafe.org/ (live 2026-12-08; news dated 2026-11-17 and 2026-06-04)
+# found via: task seed list; phone and Madison address on https://www.gsafe.org/contact
+# tags: queer -- "GSAFE creates just schools for LGBTQ+ youth in Wisconsin" https://www.gsafe.org/about
+# tags: trans -- "Including and Affirming Trans and Nonbinary Youth in Schools" https://www.gsafe.org/
+name: GSAFE
+url: https://www.gsafe.org/
+phone: "608-661-4141"
+what: "Works with Wisconsin schools and students to make them safe for LGBTQ+ youth: support for gay-straight alliances, youth leadership programs, training for teachers and school staff, and scholarships for LGBTQ+ students going on to college."
+categories: [education, youth]
+places: [WI]
+tags: [queer, trans]
+added: 2026-12-08
+checked: 2026-12-08

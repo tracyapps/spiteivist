@@ -1,0 +1,13 @@
+# checked: https://www.mealsonwheelsamerica.org/find-meals (page live 2026-12-08); news page has posts dated 2026-11
+# found via: batch seed list; read their own Find Meals page
+# tags: none
+# access: delivery (stated on their site)
+name: Find a Meals on Wheels program
+url: https://www.mealsonwheelsamerica.org/find-meals
+what: Enter a ZIP code to find the local program that brings meals to people who have trouble shopping or cooking for themselves, usually adults 60 and over. Fees run on a sliding scale and no one is turned away for not being able to pay, though some areas have waitlists.
+categories: [food, elders]
+places: [everywhere, online]
+access: [delivery]
+cost: sliding
+added: 2026-12-08
+checked: 2026-12-08

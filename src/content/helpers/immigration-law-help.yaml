@@ -1,0 +1,12 @@
+# checked: https://www.immigrationlawhelp.org/ (page live 2026-12-08; no dated post found — live directory with a current detention-facility list)
+# found via: batch seed list (ImmigrationLawHelp.org)
+# tags: none — the directory does not make a status or ICE promise about itself
+
+name: Find immigration legal help (ImmigrationLawHelp.org)
+url: https://www.immigrationlawhelp.org/
+what: A searchable directory of more than 1,000 free and low-cost nonprofit immigration legal services in all 50 states. Search by state, ZIP code, or the detention facility where someone is held.
+categories: [immigration]
+places: [everywhere, online]
+languages: [Spanish, Chinese, Vietnamese, Korean, Arabic, Haitian Creole, Russian, French, Farsi, Burmese, Hmong, Khmer]
+added: 2026-12-08
+checked: 2026-12-08

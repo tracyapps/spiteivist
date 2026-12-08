@@ -1,0 +1,18 @@
+# checked: https://www.chicagosfoodbank.org/find-food/ (page live 2026-12-08; blog has a 2026-11 post)
+# found via: https://www.chicagosfoodbank.org/ (site menu: Find Food)
+# no-id: "Neighbors are NOT required to provide ID to receive service." https://www.chicagosfoodbank.org/find-food/
+# tags: immigrant — "The Food Depository and its network partners proudly serve all of our neighbors, regardless of race, religion, immigration status or any other factors." https://www.chicagosfoodbank.org/find-food/
+# tag: immigrant — "The Food Depository and its network partners proudly serve all of our neighbors, regardless of race, religion, immigration status or any other factors." https://www.chicagosfoodbank.org/find-food/
+# access: walk-in (stated on their site)
+
+name: Find a food pantry or hot meal (Greater Chicago Food Depository)
+url: https://www.chicagosfoodbank.org/find-food/
+phone: "773-247-3663"
+what: Search by address or ZIP for free groceries and hot meals at pantries, soup kitchens, shelters and mobile distributions in Chicago and Cook County. The map shows each site's hours, with filters for open today, diapers and delivery. No ID is required to get food.
+categories: [food]
+places: ["Chicago, IL"]
+tags: [immigrant]
+access: [no-id, walk-in]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

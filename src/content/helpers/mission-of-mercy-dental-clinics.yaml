@@ -1,0 +1,12 @@
+# checked: https://adcf.net/clinic-schedule (page live 2026-12-08; clinics listed from Aug 2026 through Oct 2027)
+# found via: seed list (Mission of Mercy). Careful: adcf.org is an unrelated French retirement site — the foundation is adcf.net.
+
+name: Find a free dental clinic (Mission of Mercy)
+url: https://adcf.net/clinic-schedule
+phone: "(316) 260-5056"
+what: Two-day free dental clinics in fairgrounds, churches and convention centers, run by state dental societies with equipment and setup from this foundation. The schedule lists dates, towns and a link for each clinic, through 2027; Wisconsin's next one is in Madison, July 30–31, 2027.
+categories: [dental]
+places: [everywhere]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,16 @@
+# checked: https://www.freedomforimmigrants.org/hotline (page live 2026-12-08; site © 2026, annual appeal 2026–27)
+# found via: batch seed list (Freedom for Immigrants detention hotline)
+# phone: 9233# is dialed from a detention facility phone. The page publishes no outside number; do not substitute one.
+# tags: none — "free and confidential" is not the same as a public no-status/no-ICE promise
+
+name: National Immigration Detention Hotline (Freedom for Immigrants)
+url: https://www.freedomforimmigrants.org/hotline
+phone: "9233#"
+what: A free, confidential hotline for people inside ICE detention. Dial 9233# from a facility phone; volunteers help find family, get legal referrals, report abuse, and ask about bond or commissary help.
+categories: [immigration, prison]
+places: [everywhere]
+cost: free
+languages: [Spanish, Haitian Creole, French]
+hours: Mon–Fri 8 am–8 pm PT / 11 am–11 pm ET
+added: 2026-12-08
+checked: 2026-12-08

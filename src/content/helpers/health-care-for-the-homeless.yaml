@@ -1,0 +1,12 @@
+# checked: https://nhchc.org/grantee-directory/ (page live 2026-12-08; Council news dated 2026-10-08 on https://nhchc.org/)
+# found via: seed list (National Health Care for the Homeless Council clinic directory)
+# notes: the directory lists grantees by state and city, not by ZIP — the `what` says so. Phone is the Council office in Nashville, the only contact they publish.
+
+name: Find health care for people without housing (HCH directory)
+url: https://nhchc.org/grantee-directory/
+phone: "(615) 226-2292"
+what: A directory of more than 200 federally funded Health Care for the Homeless programs, listed by state and city. These are clinics that see people who are homeless. Click a state to see every program in it.
+categories: [health]
+places: [everywhere]
+added: 2026-12-08
+checked: 2026-12-08

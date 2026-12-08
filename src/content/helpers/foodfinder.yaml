@@ -1,0 +1,12 @@
+# checked: https://foodfinder.us/about/ (page live 2026-12-08; page metadata says modified 2026-10-19, site (c) 2026)
+# found via: batch seed list; read their own About page
+# heads up: the site's copy reads like SEO filler and its structured data points "sameAs" at a bare IP address - see report
+# tags: none
+name: Find a food pantry (FoodFinder)
+url: https://foodfinder.us/
+what: Enter a ZIP code to see food pantries and free meal programs on a map, with addresses, hours and the times they give out food. It also comes as an app.
+categories: [food]
+places: [everywhere, online]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

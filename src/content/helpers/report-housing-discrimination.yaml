@@ -1,0 +1,9 @@
+# checked: https://nationalfairhousing.org/report-discrimination/ (page live 2026-12-08; the old /report-housing-discrimination/ path 404s as of 2026-12-08, so the address was corrected; local fair housing centers, NFHA intake form when there is none, HUD complaint route with the one-year deadline) and https://nationalfairhousing.org/ (press releases dated 2026-10)
+# found via: batch seed (fair-housing complaints). HUD's own complaint page renders as an empty shell, so this is the route that could be read.
+name: Report housing discrimination (NFHA)
+url: https://nationalfairhousing.org/report-discrimination/
+what: If a landlord, seller, lender or insurer treated you differently because of race, color, national origin, religion, sex, disability or having children, this page finds the local fair housing center that investigates complaints. Where there is no local center, you can send NFHA an intake form. It also explains the HUD complaint route, which has a one-year deadline.
+categories: [housing, legal]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

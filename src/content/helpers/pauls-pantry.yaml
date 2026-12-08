@@ -1,0 +1,13 @@
+# checked: https://www.paulspantry.org/ (live 2026-12-08; events page lists the 2026 Scouting for Food drive, October 17, 2026)
+# found via: task seed list; hours and interview rules on https://www.paulspantry.org/client-services/
+name: Paul's Pantry
+url: https://www.paulspantry.org/
+phone: "920-433-0343"
+what: "A large food pantry in Green Bay for households in Brown County. People go through a short interview and bring a photo ID, proof of a current Brown County address and proof of everyone's income; each visit gives fresh produce, dairy, meat, bread and staples."
+categories: [food]
+places: ["Green Bay, WI"]
+hours: "Mon, Tue, Wed, Fri 9am-1pm; Sat 9am-noon (interviews 9-noon weekdays, 9-11am Saturday)"
+address: 1513 Leo Frigo Way, Green Bay, WI 54302
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

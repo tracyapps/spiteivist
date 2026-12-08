@@ -1,0 +1,13 @@
+# checked: https://www.legalaction.org/ (live 2026-12-08; news posts dated 2026-01-01 and 2026-11-16)
+# found via: task seed list; merger confirmed on https://legalaction.org/merger-announcement/
+# note: Judicare Legal Aid merged into Legal Action on 2026-01-01, so Judicare is not listed separately
+name: Legal Action of Wisconsin
+url: https://www.legalaction.org/
+phone: "(855) 947-2529"
+what: "Free civil legal help for low-income people anywhere in Wisconsin: eviction and housing cases, family law, public benefits, consumer debt, clearing records, veterans' benefits and Tribal courts. Intake is by phone or an online form, and not every case is accepted. Judicare Legal Aid merged into it on January 1, 2026, so the northern counties are now covered from its Wausau office."
+categories: [legal, housing, money]
+places: [WI]
+languages: [Spanish, Hmong]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

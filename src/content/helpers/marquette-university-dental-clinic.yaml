@@ -1,0 +1,14 @@
+# checked: https://www.marquette.edu/dentistry/patients/index.php (414-288-6790, fee-for-service, screening first)
+# checked: https://www.marquette.edu/dentistry/patients/emergency.php (walk-in emergency, Wisconsin Medicaid accepted)
+# note: no dated news item on their site; the patient pages are current and live
+name: Marquette University School of Dentistry
+url: https://www.marquette.edu/dentistry/patients/
+phone: "(414) 288-6790"
+what: Dental school clinic where student dentists do cleanings, fillings, crowns and dentures at lower fees, with a walk-in emergency clinic on weekday mornings, first come. They take Wisconsin Medicaid, and walk-in emergency patients pay before being seen.
+categories: [dental]
+places: ["Milwaukee, WI"]
+cost: paid
+access: [walk-in]
+address: 1801 W. Wisconsin Ave, Milwaukee, WI 53233
+added: 2026-12-08
+checked: 2026-12-08

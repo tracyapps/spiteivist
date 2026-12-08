@@ -1,0 +1,12 @@
+# checked: https://www.nokidhungry.org/free-meal-finder (page live 2026-12-08; homepage posts and images dated 2026)
+# found via: batch seed list; their summer meals page links to this finder
+# tags: none
+name: Find free summer meals for kids (No Kid Hungry)
+url: https://www.nokidhungry.org/free-meal-finder
+what: Search by address or ZIP code for free summer meal sites where children can eat, usually at schools, parks and libraries. Sites are added as states send their lists, usually from May.
+categories: [food]
+places: [everywhere, online]
+cost: free
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

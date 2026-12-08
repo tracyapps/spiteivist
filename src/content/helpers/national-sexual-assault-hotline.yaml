@@ -1,0 +1,15 @@
+# checked: https://rainn.org/ and https://www.rainn.org/get-help (live 2026-12-08). NOTE: curl and node fetch get 403
+#   from this host; the pages themselves load in a browser and were read that way. Press releases page has an item dated 2026-10-06.
+# found via: batch seed list (dv-safety)
+name: National Sexual Assault Hotline (RAINN)
+url: https://rainn.org/
+phone: "800-656-4673"
+text: "64673 (text HOPE)"
+what: "The national sexual assault hotline, staffed 24/7: call or chat and you are routed to a local rape crisis center. Free and confidential, and the online chat does not log IP addresses or save transcripts. RAINN also runs the DoD Safe Helpline for people in the military community."
+categories: [dv-safety]
+places: [everywhere]
+cost: free
+languages: [Spanish]
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

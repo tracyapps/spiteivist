@@ -1,0 +1,9 @@
+# checked: https://www.va.gov/ (200, live 2026-12-08). Recent activity: VA's own newsroom https://news.va.gov/ had posts dated 2026-12-02 to 2026-12-08.
+# found via: batch seed list (veterans)
+name: VA benefits and health care (VA.gov)
+url: https://www.va.gov/
+what: "The federal site for veterans' benefits and health care: apply for VA health care, disability compensation, pension, education and home loan benefits, and check a claim. One account covers appointments, prescriptions and messages to a VA care team."
+categories: [veterans, health, money]
+places: [everywhere]
+added: 2026-12-08
+checked: 2026-12-08

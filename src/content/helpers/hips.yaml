@@ -1,0 +1,19 @@
+# checked: https://hips.org/ (page live 2026-12-08; "2026 Impact" section and © 2026)
+# checked: https://hips.org/get-support.html (hotline, drop-in and clinic hours, services)
+# checked: https://hips.org/about-us.html (who they serve, lived-experience staff)
+# found via: seed list for this batch; site read directly
+# tags: sex-work — "We serve the people no one else will — and no one else can — especially people who use drugs, do sex work or experience homelessness." https://hips.org/about-us.html
+# tags: no-abstinence — "You don't have to stop using drugs, stop doing sex work or stop having sex before you deserve tools that can help you stay safer." https://hips.org/get-support.html
+
+name: HIPS
+url: https://hips.org/
+phone: (800) 676-4477
+what: Harm reduction and health care in Washington, DC, for people who use drugs, do sex work or are homeless. A 24-hour line for supplies and support, a drop-in center with showers and mail pickup, syringe exchange, naloxone, test strips, HIV and hepatitis C testing, and medication for opioid use disorder.
+categories: [harm-reduction, health]
+places: ["Washington, DC"]
+tags: [sex-work, no-abstinence]
+access: [walk-in]
+hours: "Drop-in Mon–Fri 10am–4pm; clinic Mon–Wed 9am–1pm"
+address: "906 H St NE, Washington, DC"
+added: 2026-12-08
+checked: 2026-12-08

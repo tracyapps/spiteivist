@@ -1,0 +1,15 @@
+# checked: https://www.crisistextline.org/ (page live 2026-12-08; homepage carries a 2026/10 asset and a "2025 broke records" annual-trends section, blog at https://www.crisistextline.org/blog-listing/)
+# found via: seed list
+# notes: text line only — no voice number, so `text` is the contact and there is no `phone`.
+
+name: Crisis Text Line
+url: https://www.crisistextline.org/
+text: "741741"
+what: Text HOME to 741741 and a trained volunteer counselor answers, any time of day. Free and confidential, for panic, grief, abuse, self-harm, money stress or anything else that is too much to hold alone. Text HOLA to reach a Spanish-speaking counselor.
+categories: [mental-health]
+places: [everywhere, online]
+cost: free
+languages: [Spanish]
+hours: "24/7"
+added: 2026-12-08
+checked: 2026-12-08

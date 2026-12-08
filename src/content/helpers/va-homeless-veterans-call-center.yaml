@@ -1,0 +1,12 @@
+# checked: https://www.va.gov/homeless/nationalcallcenter.asp (page live 2026-12-08; "Last updated May 15, 2026"; phone, 24/7 chat and 988 press-1 all on the page)
+# found via: batch seed (emergency housing-crisis lines)
+name: National Call Center for Homeless Veterans (VA)
+url: https://www.va.gov/homeless/nationalcallcenter.asp
+phone: "1-877-424-3838"
+what: A 24-hour phone line and chat for veterans who are homeless or about to lose their housing. A VA counselor asks about your situation and connects you to VA housing help or local services. Family members and caseworkers can call for a veteran too.
+categories: [housing, veterans]
+places: [everywhere, online]
+cost: free
+hours: 24/7
+added: 2026-12-08
+checked: 2026-12-08

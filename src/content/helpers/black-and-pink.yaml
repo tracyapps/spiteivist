@@ -1,0 +1,18 @@
+# checked: https://www.blackandpink.org/penpal-newsletter/ (page live 2026-12-08; national penpal matching)
+# checked: https://www.blackandpink.org/programs/ (TRANSitions and REAP described)
+# checked: https://www.blackandpink.org/blog/ (posts dated 2026-08-27, 2026-06-02, 2026-05-14)
+# found via: seed list for this batch
+# address left out on purpose: the Omaha addresses are staff offices and the inside-member mail drop, not a place to visit
+# tags: queer — "For an incarcerated LGBTQIA2S+ person, corresponding with someone on a regular basis is itself a harm reduction strategy" https://www.blackandpink.org/penpal-newsletter/
+# tags: trans — "TRANSitions provides support, resources, and safe housing for transgender women" https://www.blackandpink.org/programs/
+# tag: sex-work — "The Sex Worker Liberation Project is a collaboration between Black and Pink National and a network of current and former sex workers across the country. This sex worker led group moves with the intention of building community, providing resources, and cultivating self advocacy tools that fill the gaps in other resources." https://www.blackandpink.org/sex-worker-liberation-project/
+
+name: Black & Pink National
+url: https://www.blackandpink.org/penpal-newsletter/
+what: Matches LGBTQ+ people in prison with penpals outside, and sends a newsletter in. They also run TRANSitions, housing for trans women coming home, and REAP, reentry help for queer and trans people leaving prison.
+categories: [prison]
+places: [everywhere]
+tags: [queer, trans, sex-work]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

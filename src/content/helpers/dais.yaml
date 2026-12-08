@@ -1,0 +1,14 @@
+# checked: https://abuseintervention.org/ (live 2026-12-08; events page lists "Mr. AXO Talent Show 2026")
+# found via: task seed list; help line, text line and interpreter note from https://abuseintervention.org/
+# address_published: false -- they list 2102 Fordem Ave themselves; left off here because it is a shelter
+name: DAIS (Domestic Abuse Intervention Services)
+url: https://abuseintervention.org/
+phone: "(608) 251-4445"
+text: "(608) 420-4638"
+what: "A 24-hour help line and shelter for people in Dane County who are being hurt or controlled by a partner or family member. Advocates do safety planning, support groups, legal advocacy and a parent, child and youth program, and help with housing. Interpreters are available."
+categories: [dv-safety]
+places: ["Madison, WI"]
+access: [interpreters]
+hours: "Help line and text line answer 24 hours"
+added: 2026-12-08
+checked: 2026-12-08

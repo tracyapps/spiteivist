@@ -1,0 +1,17 @@
+# checked: https://www.loc.gov/nls/ (page live 2026-12-08; phone 800-424-8567 and nlsref@loc.gov in the footer)
+# activity: https://www.loc.gov/nls/ (2026 posts — Alexa "My Talking Books" skill sign-up and America250 accessible maps)
+# found via: brief seed "blind and low-vision help"
+# cost: "free audiobook and braille library service"
+# tags: none stated
+# access: delivery (stated on their site)
+
+name: National Library Service for the Blind and Print Disabled (NLS)
+url: https://www.loc.gov/nls/
+phone: "800-424-8567"
+what: A free audiobook and braille library for people with low vision, blindness, or a physical, perceptual or reading disability that makes print hard to read. Books and magazines come by mail postage-free or download to your own device, and NLS lends players and braille equipment free through a network of local cooperating libraries.
+categories: [disability, education]
+places: [everywhere]
+access: [delivery]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

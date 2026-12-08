@@ -1,0 +1,12 @@
+# checked: https://findtreatment.gov/ (page live 2026-12-08; says facility data updated weekly, new facilities added monthly)
+# activity: no dated post on the page. Included as a live federal tool; see report.md
+# found via: seed list for this batch; site read directly
+# tags: none
+
+name: Find substance use treatment (FindTreatment.gov)
+url: https://findtreatment.gov/
+what: The federal locator for substance use and mental health treatment in the US and its territories. Search by ZIP code. The site says it is confidential and anonymous, and that facility records are updated weekly and new facilities added monthly.
+categories: [health, mental-health]
+places: [everywhere, online]
+added: 2026-12-08
+checked: 2026-12-08

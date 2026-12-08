@@ -1,0 +1,12 @@
+# checked: https://coveringwi.org/ (live 2026-12-08; 2026 Enrollment Conference page and 2025 impact report linked from home)
+# found via: task seed list; phone, interpreter line and navigator role from the home page
+name: Covering Wisconsin
+url: https://coveringwi.org/
+phone: "(877) 942-6837"
+what: "Free help choosing and signing up for health insurance in Wisconsin: BadgerCare, Medicaid, and Affordable Care Act plans on HealthCare.gov. It is a federally designated navigator program based at UW-Madison, with offices in Madison and Milwaukee and a statewide advisory council. It will arrange an interpreter at no cost."
+categories: [health, money]
+places: [WI]
+access: [interpreters]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

@@ -1,0 +1,26 @@
+# checked: https://www.standupforkids.org/get-help/ (page live 2026-12-08; "dial our toll-free number, 1-888-365-4543, you will be automatically directed to the program closest to you"; street outreach; locations list) and https://www.standupforkids.org/ (2026 site, 2025 annual report)
+# found via: batch seed (street outreach / young people on their own)
+# phone: 1-888-365-4543 — same page, and the footer writes it as 1.888.365.4KID
+# tag: youth — "Are you a young person looking for our help?" https://www.standupforkids.org/get-help/
+name: StandUp For Kids
+url: https://www.standupforkids.org/get-help/
+phone: "1-888-365-4543"
+what: Street outreach and drop-in help for young people who are homeless or on their own, in 14 metro areas. The toll-free number routes you to the program closest to your area code, and some sites also run outreach centers.
+categories: [youth, housing]
+places:
+  - "Atlanta, GA"
+  - "Chicago, IL"
+  - "Cleveland, OH"
+  - "Denver, CO"
+  - "Hampton Roads, VA"
+  - "Houston, TX"
+  - "Kitsap County, WA"
+  - "Orange County, CA"
+  - "San Antonio, TX"
+  - "San Diego, CA"
+  - "Silicon Valley, CA"
+  - "Tucson, AZ"
+  - "Washington, DC"
+tags: [youth]
+added: 2026-12-08
+checked: 2026-12-08

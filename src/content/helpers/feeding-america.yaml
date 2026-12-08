@@ -1,0 +1,11 @@
+# checked: https://www.feedingamerica.org/find-your-local-foodbank (page live 2026-12-08; site (c) 2026)
+# found via: batch seed list; read their own finder page
+# tags: none - nothing self-declared on the pages I read
+name: Find a food bank (Feeding America)
+url: https://www.feedingamerica.org/find-your-local-foodbank
+what: Enter a ZIP code or choose a state to find the food bank that covers your area. Its partner pantries and meal programs give out groceries and meals, and each food bank page lists hours and services.
+categories: [food]
+places: [everywhere, online]
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

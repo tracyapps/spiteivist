@@ -1,0 +1,11 @@
+# checked: https://nationaldiaperbanknetwork.org/member-directory/ (page live 2026-12-08; blog lists "The NDBN Diaper Check 2026")
+# found via: batch seed list; read their own member directory and Get Help page
+# tags: none
+name: Find a diaper bank (National Diaper Bank Network)
+url: https://nationaldiaperbanknetwork.org/member-directory/
+what: Lists the network's diaper banks state by state and city by city, so you can find the one that covers your area. The banks give free diapers to families through local programs.
+categories: [pregnancy]
+places: [everywhere, online]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

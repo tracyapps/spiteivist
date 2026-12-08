@@ -1,0 +1,11 @@
+# checked: https://www.benefits.gov/ (live 2026-12-08; benefits.gov now serves USAGov's benefits finder, no date stamp on the page)
+# found via: https://www.usa.gov/benefits (links to the same finder)
+name: Find government benefits you may qualify for (USAGov)
+url: https://www.benefits.gov/
+what: A federal finder for benefits you may qualify for. Pick what you need — food, health coverage, housing, cash help, help with utility bills — and it lists the programs and how to apply.
+categories: [money]
+places: [everywhere, online]
+tags: []
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

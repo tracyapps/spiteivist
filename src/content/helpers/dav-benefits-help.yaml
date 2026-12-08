@@ -1,0 +1,10 @@
+# checked: https://www.dav.org/get-help-now/va-benefits-help/ (200, live 2026-12-08; DAV news page carries 2026 posts, e.g. 2026-12 on benefit cuts)
+# found via: batch seed list (veterans)
+name: DAV benefits help
+url: https://www.dav.org/get-help-now/va-benefits-help/
+what: "Free help filing a VA disability claim or appeal, from DAV's benefits specialists in offices around the country. They explain how VA sets ratings and what evidence a claim needs, and stay with a veteran through an appeal."
+categories: [veterans, money]
+places: [everywhere]
+cost: free
+added: 2026-12-08
+checked: 2026-12-08

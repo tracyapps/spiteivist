@@ -1,0 +1,11 @@
+# checked: https://www.childcareaware.org/resources/ccrr-search/ and /about/child-care-resource-referral/ (200, live 2026-12-08; homepage links the 2026 report "An Uneven Start 2026")
+# found via: batch seed list (childcare)
+name: Find child care and help paying for it (Child Care Aware)
+url: https://www.childcareaware.org/resources/ccrr-search/
+what: "Enter a ZIP code to reach the local Child Care Resource & Referral agency, which lists child care openings nearby and knows which state subsidies help pay for them. The same agencies answer questions about licensing and about care for children with disabilities."
+categories: [childcare, money]
+places: [everywhere]
+cost: free
+languages: [Spanish]
+added: 2026-12-08
+checked: 2026-12-08

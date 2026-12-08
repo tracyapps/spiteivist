@@ -1,0 +1,11 @@
+# checked: https://www.dsausa.org/ (page live 2026-12-08 via fetch_content; statement dated November 4, 2026)
+# note: curl gets 403 from our IP; the page itself renders and was read in full.
+# found via: batch seed list (n11); confirmed on their own site
+name: Democratic Socialists of America (DSA)
+url: https://www.dsausa.org/
+what: "A socialist political organization with chapters in all 50 states, running local and national campaigns on housing, labor, climate and elections. People join a chapter and pick the work. It is not a service provider."
+categories: [organizing]
+places: [everywhere]
+tags: []
+added: 2026-12-08
+checked: 2026-12-08

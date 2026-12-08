@@ -1,0 +1,15 @@
+# checked: https://www.thercc.org/ (live 2026-12-08; event page dated 2026-11-08, Spanish helpline listed in the footer)
+# found via: task seed list (the old name was Rape Crisis Center); numbers from https://www.thercc.org/
+# address_published: false -- they moved offices and their own pages disagree on the current one, so no address
+# tag: trans — "Below you will find support material to view or download and links to resources for trans survivors" https://www.thercc.org/trans-survivor-resources
+name: "RCC: Sexual Violence Resource Center"
+url: https://www.thercc.org/
+phone: "608-251-7273"
+what: "Dane County's sexual violence center, formerly the Rape Crisis Center. A 24/7 helpline and textline, therapy, support groups, medical and legal advocacy, and school programs, plus a Spanish helpline and a page of resources for trans survivors."
+categories: [dv-safety, mental-health]
+places: ["Madison, WI"]
+tags: [trans]
+languages: [Spanish]
+hours: "Helpline and textline answer 24 hours"
+added: 2026-12-08
+checked: 2026-12-08

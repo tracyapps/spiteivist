@@ -1,0 +1,15 @@
+# checked: https://saferfoundation.org/ (live 2026-12-08; blog post with a 2026 image path under "The Latest From Safer"; site © 2026)
+# checked: https://saferfoundation.org/ (services: job placement, training + education, reentry support + wellness, including housing support and clothing)
+# found via: seed list for this batch
+# state-only: Illinois. Their offices are in Chicago and other Illinois cities.
+# subpages were behind a Cloudflare check for curl; homepage and footer read fine through the reader
+
+name: Safer Foundation
+url: https://saferfoundation.org/
+phone: "(312) 922-2200"
+what: Job training and placement, classes, and reentry support for people with records in Illinois, including help with housing, clothing and health services.
+categories: [work, prison, housing]
+places: [IL]
+address: 571 West Jackson Blvd, Chicago, IL 60661
+added: 2026-12-08
+checked: 2026-12-08

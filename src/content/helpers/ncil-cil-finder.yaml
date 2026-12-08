@@ -1,0 +1,17 @@
+# checked: https://ncil.org/about/find-your-center-for-independent-living/ (directory live 2026-12-08; lists CILs and SILCs with address, phone and counties served)
+# activity: https://ncil.org/ (news items uploaded 2026-10; events calendar current)
+# found via: https://ncil.org/ homepage "Find your Center for Independent Living"
+# what source: https://ncil.org/about/independent-living/what-cils-and-silc-do/
+# phone: NCIL's national office (voice 202.207.0334, toll free 1.844.778.7961) per the footer of ncil.org. It is a switchboard, not a hotline.
+# tags: none — no page read says CILs or NCIL are run by disabled people in those words
+# tag: disabled-led — "NCIL is the longest-running national cross-disability grassroots organization, driven by and dedicated to people with disabilities." https://ncil.org/
+
+name: Find a Center for Independent Living (NCIL)
+url: https://ncil.org/about/find-your-center-for-independent-living/
+phone: "(202) 207-0334"
+what: Centers for Independent Living are local nonprofits that help disabled people live outside institutions — peer support, individual and systems advocacy, independent living skills, information and referrals, and help moving out of a nursing home or into adult life. This directory lists them by state and by the counties each one covers.
+categories: [disability]
+places: [everywhere]
+tags: [disabled-led]
+added: 2026-12-08
+checked: 2026-12-08

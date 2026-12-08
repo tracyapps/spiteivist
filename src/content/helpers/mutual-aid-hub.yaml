@@ -1,0 +1,12 @@
+# checked: https://mutualaidhub.org/table-of-networks (page live 2026-12-08; ~700 networks across 70 pages, submit form open)
+# checked: https://mutualaidhub.org/about (live 2026-12-08; says Ground Game LA maintains it, built by Town Hall Project in March 2020)
+# found via: batch seed list (n11); confirmed on their own site
+# note: newest item on their press page is dated 3/3/21, so there is no dated news this year. The directory itself is live and takes submissions. Flagged in report.md.
+name: Find a mutual aid group near you (Mutual Aid Hub)
+url: https://mutualaidhub.org/
+what: "A map and a table of mutual aid networks around the US and Canada, searchable by city or ZIP. Each entry says what the group does and how to get involved, and anyone can submit a new one. It is a directory only: they say they cannot vouch for the groups listed."
+categories: [mutual-aid]
+places: [everywhere, online]
+tags: []
+added: 2026-12-08
+checked: 2026-12-08

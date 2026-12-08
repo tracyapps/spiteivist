@@ -1,0 +1,14 @@
+# checked: https://www.prisonsociety.org/services/transportation (live 2026-12-08: Philadelphia and Pittsburgh pickups, $20 round trip, children under 18 free, visiting slot guaranteed)
+# checked: https://www.prisonsociety.org/ (helpline 215.564.4775, family support groups)
+# checked: https://www.prisonsociety.org/news-and-resources-update (posts dated 2026-09-22 and 2026-03-27)
+# found via: seed list for this batch (families of incarcerated people)
+
+name: Pennsylvania Prison Society
+url: https://www.prisonsociety.org/services/transportation
+phone: "(215) 564-4775"
+what: Buses from Philadelphia and Pittsburgh to state prisons, with a visiting slot held for the day of the trip; tickets are $20 round trip and children under 18 ride free. Their helpline answers questions about visits and conditions inside, and they run free support groups for families.
+categories: [prison, transport]
+places: [PA]
+cost: paid
+added: 2026-12-08
+checked: 2026-12-08

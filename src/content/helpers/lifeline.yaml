@@ -1,0 +1,18 @@
+# checked: https://www.lifelinesupport.org/ and /how-to-apply/ (both live 2026-12-08; three ways to apply, support line hours published)
+# activity: https://www.lifelinesupport.org/how-to-apply/ (live federal application page in 2026 — online, by mail to the Lifeline Support Center, or through a phone/internet company). No dated news post exists on this site; none found.
+# found via: brief seed "Lifeline (USAC) — verify a person can still apply in 2026"
+# status note: curl fails TLS against this host; page loaded and was read through the page reader on 2026-12-08
+# categories note: per the batch brief, Lifeline is a bill discount, so it gets internet + utilities
+# cost: left out — it is a monthly discount, not a free service
+# tags: none stated
+
+name: Lifeline (USAC)
+url: https://www.lifelinesupport.org/
+phone: "(800) 234-9473"
+what: A monthly discount on phone, internet or bundled service — up to $9.25, or up to $34.25 on qualifying Tribal lands — for people on SNAP, Medicaid or certain other programs, or with a low income. Apply online, by mail, or through a phone or internet company; the support center can mail a paper application and there are extra privacy steps for domestic violence and trafficking survivors.
+categories: [internet, utilities]
+places: [everywhere, online]
+languages: [Spanish]
+hours: 7 days a week, 9 am–9 pm ET
+added: 2026-12-08
+checked: 2026-12-08
