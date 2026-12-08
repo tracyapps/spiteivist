@@ -345,3 +345,9 @@ textarea{min-height:120px;resize:vertical}
 #w-bin.charred::before{content:"";position:absolute;inset:auto 10px -3px 10px;height:16px;pointer-events:none;
   background:radial-gradient(circle at 8% 100%, #1a0f0a 0 9px, transparent 10px),radial-gradient(circle at 31% 100%, #1a0f0a 0 6px, transparent 7px),radial-gradient(circle at 57% 100%, #1a0f0a 0 11px, transparent 12px),radial-gradient(circle at 84% 100%, #1a0f0a 0 7px, transparent 8px)}
 #w-bin.charred .bar{position:relative}
+
+/* SpiteBox with no episodes yet */
+.soon{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:14px 16px}
+.soon p{margin:0 0 10px}
+.soon-t{font:800 18px/1.2 var(--chrome)}
+.soon p+.soon-t{margin-top:16px;padding-top:14px;border-top:2px dashed #b5afa5}
