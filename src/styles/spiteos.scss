@@ -43,14 +43,14 @@ button{font:inherit;color:inherit}
 /* ---------- menu bar ---------- */
 .menubar{position:sticky;top:0;z-index:500;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--ink);color:#fff;padding:4px max(2vw,12px);font:700 15px/1 var(--chrome);font-stretch:82%}
 .menubar :focus-visible{outline-color:var(--sun);box-shadow:none}
-/* the wordmark: bold wide "Spite" + thin narrow "Ivist", tiny tagline under it (words in site.json -> wordmark) */
+/* the wordmark: "Spite" in Unbounded Black + "Ivist" in Unbounded ExtraLight, tiny tagline under it (words in site.json -> wordmark) */
 .os{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 0;text-decoration:none}
 .os svg{width:28px;height:28px;flex:none}
 .wm{display:grid;gap:3px}
 .wm-name{font-size:19px;line-height:1;white-space:nowrap}
 .wm-name b{font:900 1em/1 var(--display);letter-spacing:-.02em}
-.wm-name span{font:250 1.12em/1 var(--chrome);font-stretch:62%;letter-spacing:.01em}
-.wm-tag{font:500 11px/1 var(--chrome);font-stretch:85%;letter-spacing:.06em;color:#d9d4cc;white-space:nowrap}
+.wm-name span{font:200 1em/1 var(--display);letter-spacing:-.02em}   /* same font as "Spite", only lighter */
+.wm-tag{font:500 11px/1 var(--chrome);letter-spacing:.04em;color:#d9d4cc;white-space:nowrap}
 .menubar ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:2px}
 .menubar ul button{background:none;border:0;padding:10px 11px;min-height:40px;cursor:pointer;border-radius:6px;font:inherit;font-stretch:inherit;letter-spacing:.01em}
 .menubar ul button:hover{background:#333}

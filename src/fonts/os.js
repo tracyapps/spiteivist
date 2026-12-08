@@ -1,6 +1,7 @@
-// SpiteOS look: Unbounded (big headlines, the bold "Spite"), Archivo Variable (narrower OS chrome:
+// SpiteOS look: Unbounded (big headlines, the wordmark: 900 "Spite" + 200 "Ivist"), Archivo Variable (narrower OS chrome:
 // menu bar, taskbar, title bars, and the thin "Ivist"), Atkinson Hyperlegible Next (reading).
 // Self-hosted, so no visitor's IP goes to a font company.
+import '@fontsource/unbounded/200';
 import '@fontsource/unbounded/500';
 import '@fontsource/unbounded/700';
 import '@fontsource/unbounded/900';
