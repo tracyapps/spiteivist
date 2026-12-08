@@ -7,4 +7,8 @@ export default defineConfig({
   site: 'https://spiteivist.com',
   trailingSlash: 'always',
   integrations: [mdx()],
+  // old addresses that moved. The Receipt's local help list grew into The Helpers.
+  redirects: {
+    '/toolkit/local/': '/helpers/',
+  },
 });

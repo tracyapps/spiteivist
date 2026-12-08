@@ -1,0 +1,31 @@
+---
+/*
+  /helpers/rules/ : how The Helpers works. The words are in src/content/helpers-rules.mdx.
+*/
+import Page from '../../layouts/Page.astro';
+import Rules from '../../content/helpers-rules.mdx';
+import site from '../../data/site.json';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+---
+<Page title="How The Helpers works" description="What gets listed, what the tags promise, how reports work, and what gets a helper taken off.">
+  <a class="skip" href="#rules">Skip to the rules</a>
+  <main>
+    <section class="r-hero small" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/helpers/">The Helpers</a> <span aria-hidden="true">/</span> <span aria-current="page">How it works</span></nav>
+        <h1 id="h1">How the list <span class="paint">works</span></h1>
+      </div>
+    </section>
+    <section class="band h-rules" id="rules" tabindex="-1">
+      <div class="wrap prose"><Rules /></div>
+      <div class="wrap asks">
+        <button class="btn" type="button" data-ask="link" data-about="The Helpers: new helper">Tell us about a helper</button>
+        <a class="btn ghost" href="/helpers/">Back to the helpers</a>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

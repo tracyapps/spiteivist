@@ -1,0 +1,129 @@
+---
+/*
+  /helpers/ : The Helpers. Groups and programs doing the work, place by place.
+  Listings: src/content/helpers/<name>.yaml. Lists they pick from: src/data/helpers.yaml. Look: src/styles/helpers.scss.
+  Without JavaScript the whole list shows, grouped by place. With it, the search box and filters appear
+  (src/scripts/helpers.js), and the searching happens in the visitor's browser. Nothing typed is stored or sent.
+*/
+import Page from '../../layouts/Page.astro';
+import HelperCard from '../../components/helpers/HelperCard.astro';
+import { getHelpers, groupHelpers, whereSuggestions } from '../../lib/helpers-list';
+import { settings, helperIcon, stateNames } from '../../lib/helpers';
+import site from '../../data/site.json';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+
+const helpers = await getHelpers();
+const groups = groupHelpers(helpers);
+const suggestions = whereSuggestions(helpers);
+const used = (list: string[]) => new Set(list);
+const usedCats = used(helpers.flatMap(h => h.data.categories));
+const data = { states: stateNames };
+---
+<Page title="The Helpers" description="Look for the helpers. Groups and programs doing the work, place by place, checked by people.">
+  <a class="skip" href="#find">Skip to finding help</a>
+  <main>
+    <section class="r-hero h-hero" aria-labelledby="h1">
+      <div class="wrap">
+        <h1 id="h1">The <span class="paint">Helpers</span></h1>
+        <figure class="rogers">
+          <blockquote><p>“Look for the helpers. You will always find people who are helping.”</p></blockquote>
+          <figcaption>Fred Rogers</figcaption>
+        </figure>
+        <p class="tape">So we made a list. Groups and programs doing the work, place by place, checked by people, not algorithms. It grows every time someone tells us who's showing up where they live.</p>
+      </div>
+    </section>
+
+    <section class="band h-find" id="find" tabindex="-1" aria-labelledby="find-h">
+      <div class="wrap">
+        <h2 id="find-h" class="sr">Find helpers</h2>
+        <form class="h-form" data-helpers-form hidden>
+          <div class="h-fields">
+            <div class="field">
+              <label for="h-q">Looking for</label>
+              <input id="h-q" name="h-words" type="search" autocomplete="off" spellcheck="false" placeholder="Food, rent, a clinic…">
+            </div>
+            <div class="field">
+              <label for="h-where">Where</label>
+              <input id="h-where" name="h-place" type="text" autocomplete="off" spellcheck="false" list="h-places" aria-describedby="h-where-hint">
+              <datalist id="h-places">{suggestions.map(s => <option value={s} />)}</datalist>
+            </div>
+            <div class="field">
+              <label for="h-cat">Kind of help</label>
+              <select id="h-cat" name="h-cat">
+                <option value="">Any kind</option>
+                {settings.categories.filter(c => usedCats.has(c.id)).map(c => <option value={c.id}>{c.label}</option>)}
+              </select>
+            </div>
+          </div>
+          <p class="hint" id="h-where-hint">City, state or ZIP. Everything you type here stays in your browser. We don't store it or send it anywhere.</p>
+
+          <details class="more">
+            <summary>Safe for, led by, and getting in the door</summary>
+            <fieldset>
+              <legend>Safe for, or led by</legend>
+              <div class="checks">
+                {settings.tags.map(t => (
+                  <label class="check"><input type="checkbox" name="h-tag" value={t.id}><Fragment set:html={helperIcon(t.icon!)} />{t.label}</label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Getting in the door</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="h-access" value="free">Free</label>
+                {settings.access.map(a => <label class="check"><input type="checkbox" name="h-access" value={a.id}>{a.label}</label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Fresh</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="h-fresh" value="1"><Fragment set:html={helperIcon('new')} />Only new or updated</label>
+              </div>
+            </fieldset>
+          </details>
+
+          <div class="h-actions">
+            <button class="btn" type="submit">Show helpers</button>
+            <button class="btn ghost" type="reset">Clear</button>
+          </div>
+          <p class="h-status" role="status" aria-live="polite" aria-atomic="true" data-helpers-status></p>
+        </form>
+
+        <nav class="jump" aria-label="Jump to a place">
+          <span>Jump to:</span>
+          {groups.map(g => <a href={`#g-${g.key}`}>{g.label}</a>)}
+        </nav>
+
+        <p class="h-none" data-helpers-none hidden>
+          Nobody's listed for that yet. Know a helper there? <button class="link-btn" type="button" data-ask="link" data-about="The Helpers: someone missing">Tell us about them.</button>
+        </p>
+
+        {groups.map(g => (
+          <section class="h-group" id={`g-${g.key}`} data-group={g.key} data-state={g.state ?? '*'} aria-labelledby={`gh-${g.key}`} tabindex="-1">
+            <h2 id={`gh-${g.key}`}>{g.label}</h2>
+            <ul class="h-list">
+              {g.entries.map(e => <HelperCard entry={e} group={g.key} />)}
+            </ul>
+          </section>
+        ))}
+
+        <div class="h-foot">
+          <p><b>Know a helper we're missing?</b> Groups, programs, clinics, pantries, unions, mutual aid. If they're public about the work, we want them here.</p>
+          <div class="asks">
+            <button class="btn" type="button" data-ask="link" data-about="The Helpers: new helper">Tell us about a helper</button>
+            <button class="btn ghost" type="button" data-ask="correction" data-about="The Helpers">Something's wrong on the list</button>
+          </div>
+          <p><a href="/helpers/rules/">How the list works</a>: what gets listed, what the tags promise, and what gets someone taken off.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+  <script type="application/json" id="helpers-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+  <script>
+    import '../../scripts/helpers.js';
+  </script>
+</Page>

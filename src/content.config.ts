@@ -7,6 +7,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { networkEpisodes } from './lib/network-feeds';
+import { categoryIds, tagIds, accessIds, costIds, markIds, parsePlace, PLACE_HELP } from './lib/helpers';
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex colour, like "#ff86cc"');
 const link = z.object({
@@ -120,9 +121,9 @@ const receiptLine = z.object({
   source: z.string().optional(), // id of a source below
   math: z.string().optional(),   // for worked-out numbers: show the sum, like "$34.73 × 40 ÷ $7.25"
 });
-/* Topics tie receipts to local help: a receipt about rent shows help tagged "housing" for wherever you type in.
-   Add a topic here first, then use it in receipts and in src/content/local/. */
-const topic = z.enum(['housing', 'utilities', 'health', 'dental', 'childcare', 'prison', 'food', 'work']);
+/* Topics tie receipts to The Helpers: a receipt about rent shows helpers listed under "housing" for wherever you type in.
+   A topic is any category id from src/data/helpers.yaml. */
+const topic = z.enum(categoryIds);
 
 const receipts = defineCollection({
   loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/receipts' }),
@@ -159,24 +160,37 @@ const receipts = defineCollection({
   }),
 });
 
-/* Local help: one .yaml file per place in src/content/local/ (a city, a county, a whole state, or "everywhere").
-   People type a city, state or ZIP on a receipt and see the help listed here for that place.
-   Nothing they type leaves their browser: the matching happens on the page. */
-const local = defineCollection({
-  loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/local' }),
+/* The Helpers (/helpers/): one .yaml file per group or program, in src/content/helpers/.
+   The file name becomes the address: power-to-the-people-mke.yaml -> /helpers/power-to-the-people-mke/
+   The lists it picks from (categories, tags, access, cost, marks) live in src/data/helpers.yaml.
+   Search on the page happens in the visitor's browser. Nothing they type is stored or sent. */
+const helpers = defineCollection({
+  loader: glob({ pattern: '[!_]*.{yaml,yml}', base: './src/content/helpers' }), // files starting with _ (the template) are skipped
   schema: z.object({
-    place: z.string(),                         // shown as the heading, like "Milwaukee"
-    state: z.string().regex(/^[A-Z]{2}$/, 'Use the two-letter state code, like "WI"').optional(), // leave out for "everywhere"
-    everywhere: z.boolean().default(false),    // true: shown to everyone, whatever they type
-    names: z.array(z.string()).default([]),    // other things people might type: "MKE", "Milwaukee County"
-    zips: z.array(z.string().regex(/^\d{3,5}$/, 'A ZIP code or its first 3 digits, like "532"')).default([]),
-    resources: z.array(z.object({
-      name: z.string(),
-      url: z.url(),
-      topics: z.array(topic).min(1),
-      note: z.string(),
-    })).min(1),
-  }),
+    name: z.string(),
+    url: z.url().optional(),                      // their website
+    phone: z.string().optional(),                 // as people should dial it, like "211" or "(414) 555-0100"
+    text: z.string().optional(),                  // a number people can text, if it's different
+    what: z.string(),                             // what they do, in plain words. 1 to 3 sentences.
+    categories: z.array(z.enum(categoryIds)).min(1),
+    places: z.array(z.string().refine(p => parsePlace(p) !== null, { message: PLACE_HELP })).min(1),
+    tags: z.array(z.enum(tagIds)).default([]),    // only tags you've checked: each one is a promise
+    access: z.array(z.enum(accessIds)).default([]),
+    cost: z.enum(costIds).optional(),
+    languages: z.array(z.string()).default([]),   // besides English, like [Spanish, Hmong]
+    hours: z.string().optional(),
+    address: z.string().optional(),               // ONLY if it's safe to publish. Never for shelters or safe houses.
+    added: z.coerce.date(),                       // when it went on the list (New badge)
+    updated: z.coerce.date().optional(),          // set this when something worth a badge changed (Updated badge)
+    checked: z.coerce.date(),                     // when someone last made sure it's still true
+    marks: z.array(z.object({                     // public notices. Every one needs a source.
+      kind: z.enum(markIds),
+      text: z.string(),
+      source: z.url(),
+      date: z.coerce.date(),
+    })).default([]),
+    hidden: z.boolean().default(false),           // true: off the site, but kept in the repo
+  }).refine(d => d.url || d.phone || d.text, { message: 'Give a listing at least one way to reach them: url, phone or text' }),
 });
 
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
@@ -189,4 +203,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, local };
+export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, helpers };

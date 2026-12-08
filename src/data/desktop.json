@@ -3,6 +3,7 @@
     { "label": "Welcome", "icon": "welcome", "window": "w-welcome" },
     { "label": "Toolkit", "icon": "toolkit", "page": "/toolkit/" },
     { "label": "The Receipt", "icon": "receipt", "page": "/toolkit/receipt/" },
+    { "label": "The Helpers", "icon": "helpers", "page": "/helpers/" },
     { "label": "EXP[design]", "icon": "exp-design", "window": "w-exp", "site": "https://expdesign.app" },
     { "label": "*doku", "icon": "doku", "window": "w-doku", "site": "https://stardoku.app" },
     { "label": "grad[hue]ly", "icon": "gradhuely", "window": "w-grad", "site": "https://gradhuely.com" },

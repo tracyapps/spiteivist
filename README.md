@@ -39,7 +39,11 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Toolkit resource beds              | `src/content/beds/<bed>.yaml`               |
 | The Receipt (what should this cost?) | `src/content/receipts/<thing>.yaml`       |
 | The Receipt's look                 | `src/styles/receipt.scss`, `src/components/receipt/` |
-| Help near you (local resources)    | `src/content/local/<place>.yaml`            |
+| The Helpers (resource directory)   | `src/content/helpers/<helper>.yaml`         |
+| The Helpers' categories, tags, places | `src/data/helpers.yaml`                  |
+| The Helpers' tag and badge icons   | `src/icons/helpers/<name>.svg`              |
+| The Helpers' rules page            | `src/content/helpers-rules.mdx`             |
+| The Helpers' look                  | `src/styles/helpers.scss`, `src/components/helpers/` |
 | Network stations                   | `src/content/network/<show>.yaml`           |
 | Zines                              | `src/content/zines/<zine>/index.mdx`        |
 | Zine blocks (pattern catalog)      | `src/components/zine/<Block>.astro`         |
@@ -78,7 +82,11 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 
 **Add a receipt.** Copy a file in `src/content/receipts/` and rename it. The file name becomes the address (`/toolkit/receipt/file-name/`). Every number gets a `source:` that matches the `id` of one of the file's `sources`; the build stops if one doesn't. For a number you worked out yourself, leave out `source:` and add `math:` with the sum, so readers can check it. Update `checked:` whenever you re-check the figures.
 
-**Add local help.** Copy `src/content/local/milwaukee.yaml` and rename it for the place. Give it the place's name, its two-letter `state`, anything else people might type under `names`, and its ZIP codes (or their first 3 digits) under `zips`. Each resource needs `topics` (housing, utilities, health, dental, childcare, prison, food, work). A receipt with matching `topics` shows it when someone types that place. A file named after a whole state (like `wisconsin.yaml`) is that state's statewide help. `everywhere.yaml` is help for anyone in the US. Every place shows up on `/toolkit/local/` too.
+**Add a helper.** Copy `src/content/helpers/_template.yaml`, rename it for the group (`tenant-union-federation.yaml`), and fill it in. The file name becomes its address (`/helpers/tenant-union-federation/`). `places` can be `everywhere`, `online`, a state code like `WI`, or a city with its state like `Milwaukee, WI` (put quotes around a city inside `[ ]`). Categories, tags, access facts and costs come from the lists in `src/data/helpers.yaml`. Only add a tag you've checked: each one is a promise. Set `added` and `checked` to today, and `updated` when something worth an Updated badge changes. A receipt shows a helper in its "Help near you" box when the receipt's `topics` match one of the helper's `categories`.
+
+**Make a place findable by ZIP or nickname.** Add it under `places` in `src/data/helpers.yaml`, with `zips` (ZIP codes or their first 3 digits) and `names` (like `MKE`). Statewide help shows up for a ZIP only once its state's ZIP prefixes are listed there; Wisconsin's are in already.
+
+**Mark a helper.** Add a `marks:` entry to its file: `kind` (apartheid, unsafe, lost-plot or other), one or two sentences of `text`, a `source` link and a `date`. It shows as a public notice on the listing. To take a helper off the site but keep its file, add `hidden: true`.
 
 **Add a network show.** Copy a file in `src/content/network/`. Give it a `frequency` between 88 and 108. Add `feed:` with the show's RSS link, and its newest episodes appear on the network page every time the site builds.
 
