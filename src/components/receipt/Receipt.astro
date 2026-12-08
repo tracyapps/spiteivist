@@ -36,7 +36,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
     <div class="should">
       <h3>{r.should.label}</h3>
-      <p class="big">{r.should.value}{num(r.should.source) && <a class="cite" href={`#${slug}-src-${num(r.should.source)}`}><span class="sr">Source </span>{num(r.should.source)}</a>}</p>
+      <p class:list={['big', { long: r.should.value.length > 12 }]}>{r.should.value}{num(r.should.source) && <a class="cite" href={`#${slug}-src-${num(r.should.source)}`}><span class="sr">Source </span>{num(r.should.source)}</a>}</p>
       <p class="note">{r.should.note}</p>
     </div>
 

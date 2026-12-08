@@ -120,14 +120,22 @@ const receiptLine = z.object({
   source: z.string().optional(), // id of a source below
   math: z.string().optional(),   // for worked-out numbers: show the sum, like "$34.73 × 40 ÷ $7.25"
 });
+/* Topics tie receipts to local help: a receipt about rent shows help tagged "housing" for wherever you type in.
+   Add a topic here first, then use it in receipts and in src/content/local/. */
+const topic = z.enum(['housing', 'utilities', 'health', 'dental', 'childcare', 'prison', 'food', 'work']);
+
 const receipts = defineCollection({
   loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/receipts' }),
   schema: z.object({
     title: z.string(),                 // short name on the price tag, like "Insulin"
+    what: z.string().optional(),       // for the headline "What should ___ actually cost?" (defaults to the title)
     item: z.string(),                  // exactly what's on the receipt
     tag: z.string(),                   // one line on the price tag
     colour: hex.default('#ffb627'),
+    // which shelf of price tags it hangs on: your body, your home, your people, or junk fees
+    shelf: z.enum(['body', 'home', 'people', 'fees']),
     order: z.number().default(100),
+    topics: z.array(topic).default([]), // leave out for no "help near you" box
     checked: z.coerce.date(),          // when the figures were last checked
     lines: z.array(receiptLine).min(1),   // the breakdown
     charged: z.array(receiptLine).min(1), // what people actually get charged (the big lines)
@@ -151,6 +159,26 @@ const receipts = defineCollection({
   }),
 });
 
+/* Local help: one .yaml file per place in src/content/local/ (a city, a county, a whole state, or "everywhere").
+   People type a city, state or ZIP on a receipt and see the help listed here for that place.
+   Nothing they type leaves their browser: the matching happens on the page. */
+const local = defineCollection({
+  loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/local' }),
+  schema: z.object({
+    place: z.string(),                         // shown as the heading, like "Milwaukee"
+    state: z.string().regex(/^[A-Z]{2}$/, 'Use the two-letter state code, like "WI"').optional(), // leave out for "everywhere"
+    everywhere: z.boolean().default(false),    // true: shown to everyone, whatever they type
+    names: z.array(z.string()).default([]),    // other things people might type: "MKE", "Milwaukee County"
+    zips: z.array(z.string().regex(/^\d{3,5}$/, 'A ZIP code or its first 3 digits, like "532"')).default([]),
+    resources: z.array(z.object({
+      name: z.string(),
+      url: z.url(),
+      topics: z.array(topic).min(1),
+      note: z.string(),
+    })).min(1),
+  }),
+});
+
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
 const pages = defineCollection({
   loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
@@ -161,4 +189,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts };
+export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, local };

@@ -1,0 +1,47 @@
+---
+/*
+  "Help near you" on a receipt: type a city, state or ZIP and see local help for this receipt's topics.
+  The help lives in src/content/local/ (one .yaml per place). It's all printed into the page as data,
+  and src/scripts/local.js does the matching right here in the browser. Nothing typed is stored or sent.
+  Without JavaScript, people still get the help that works anywhere, plus a link to the full list.
+*/
+import { getCollection } from 'astro:content';
+import states from '../../data/states.json';
+
+interface Props { topics: string[]; about: string }
+const { topics, about } = Astro.props;
+const all = await getCollection('local');
+const everywhere = all.filter(p => p.data.everywhere);
+const places = all.filter(p => !p.data.everywhere).map(p => p.data);
+const fits = (r: { topics: string[] }) => r.topics.some(t => topics.includes(t));
+const anywhere = everywhere.flatMap(p => p.data.resources).filter(fits);
+// names to suggest while typing
+const suggestions = [...new Set([...places.map(p => p.state ? `${p.place}, ${p.state}` : p.place), ...Object.values(states)])].sort();
+const data = { topics, places, states };
+---
+<section class="near" aria-labelledby="near-h">
+  <h2 id="near-h">Help near you</h2>
+  <form class="near-form" data-near hidden>
+    <label for="near-q">Your city, state or ZIP code</label>
+    <p class="hint" id="near-hint">This stays in your browser. We don't store it or send it anywhere.</p>
+    <div class="near-row">
+      <input id="near-q" name="q" type="text" list="near-places" aria-describedby="near-hint" spellcheck="false">
+      <button class="btn" type="submit">Find help</button>
+    </div>
+    <datalist id="near-places">{suggestions.map(s => <option value={s} />)}</datalist>
+  </form>
+  <div class="near-results" data-near-results aria-live="polite"></div>
+
+  {anywhere.length > 0 && (
+    <>
+      <h3>Anywhere in the US</h3>
+      <ul class="help-list">
+        {anywhere.map(r => (
+          <li><a href={r.url} target="_blank" rel="noopener">{r.name}<span class="sr"> (opens in a new tab)</span></a><span>{r.note}</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p class="near-more"><a href="/toolkit/local/">Every place we have help listed</a>. Know a group doing the work where you live? <button class="link-btn" type="button" data-ask="link" data-about={`Local help: ${about}`}>Tell us about it.</button></p>
+  <script type="application/json" id="near-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+</section>

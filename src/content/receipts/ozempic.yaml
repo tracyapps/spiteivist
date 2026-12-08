@@ -1,9 +1,12 @@
 # The Receipt: Ozempic. Every number has a source id (bottom of this file).
 title: Ozempic
+what: Ozempic
 item: Semaglutide (Ozempic), one month's supply
 tag: Under $5 a month to make, with profit. Sold for hundreds.
 colour: "#ffd9e6"
+shelf: body
 order: 2
+topics: [health]
 checked: 2026-12-08
 
 lines:

@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import Receipt from '../../../components/receipt/Receipt.astro';
 import Picker from '../../../components/receipt/Picker.astro';
+import LocalHelp from '../../../components/receipt/LocalHelp.astro';
 import site from '../../../data/site.json';
 import '../../../fonts/receipt.js';
 import '../../../styles/toolkit.scss';
@@ -19,15 +20,16 @@ export async function getStaticPaths() {
 }
 const { receipt } = Astro.props;
 const r = receipt.data;
+const what = r.what ?? r.title.toLowerCase();
 const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
-<Page title={`The Receipt: ${r.title}`} description={`What should ${r.title.toLowerCase()} actually cost? ${r.tag}`}>
+<Page title={`The Receipt: ${r.title}`} description={`What should ${what} actually cost? ${r.tag}`}>
   <a class="skip" href={`#${receipt.id}-item`}>Skip to the receipt</a>
   <main>
     <section class="r-hero small" aria-labelledby="h1">
       <div class="wrap">
         <nav class="crumbs" aria-label="You are here"><a href="/toolkit/">Toolkit</a> <span aria-hidden="true">/</span> <a href="/toolkit/receipt/">The Receipt</a> <span aria-hidden="true">/</span> <span aria-current="page">{r.title}</span></nav>
-        <h1 id="h1">What should {r.title.toLowerCase()} <span class="paint">actually cost?</span></h1>
+        <h1 id="h1">What should {what} <span class="paint">actually cost?</span></h1>
       </div>
     </section>
 
@@ -51,6 +53,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
             </div>
             <p class="status" role="status" aria-live="polite"></p>
           </div>
+          {r.topics.length > 0 && <LocalHelp topics={r.topics} about={r.title} />}
           <p class="fix">Spot a number that's wrong or out of date? <button class="link-btn" type="button" data-ask="correction" data-about={`The Receipt: ${r.title}`}>Tell us.</button></p>
         </aside>
       </div>
@@ -63,5 +66,6 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
   <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
   <script>
     import '../../../scripts/receipt.js';
+    import '../../../scripts/local.js';
   </script>
 </Page>

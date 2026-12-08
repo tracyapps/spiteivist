@@ -1,0 +1,40 @@
+# The Receipt: an inhaler. Every number has a source id (bottom of this file).
+title: Inhaler
+what: an inhaler
+item: Combivent Respimat inhaler, from Boehringer Ingelheim
+tag: Same inhaler, same company. $7 in France. $489 here.
+colour: "#d7f5f5"
+shelf: body
+order: 3
+topics: [health]
+checked: 2026-12-08
+
+lines:
+  - label: Price in France
+    value: "$7"
+    source: politifact
+
+charged:
+  - label: US list price
+    value: "$489"
+    source: politifact
+  - label: US markup over France, on the same inhaler
+    value: "70×"
+    math: "$489 ÷ $7 = 69.9"
+
+should:
+  label: What it should cost you
+  value: "$7"
+  note: Same inhaler. Same company. Same lungs. The only difference is what they're allowed to get away with charging here.
+
+action:
+  text: Community health centers adjust what they charge to what you earn, and they have to serve everyone, even people who can't pay. Find one near you.
+  name: Find a health center (HRSA)
+  url: https://findahealthcenter.hrsa.gov/
+
+sources:
+  - id: politifact
+    title: Yes, the price of an inhaler in the US is massively higher than overseas
+    publisher: PolitiFact (checking a US Senate HELP Committee release)
+    date: February 2024
+    url: https://www.politifact.com/factchecks/2024/feb/23/tammy-baldwin/yes-the-price-of-an-inhaler-in-the-us-is-massively/

@@ -1,0 +1,64 @@
+# The Receipt: an ambulance ride. Every number has a source id (bottom of this file).
+title: Ambulance
+what: an ambulance ride
+item: An emergency ground ambulance ride, with private insurance
+tag: The most expensive taxi in the world, and you don't get to pick it.
+colour: "#ffd2c2"
+shelf: body
+order: 6
+topics: [health]
+checked: 2026-12-08
+
+lines:
+  - label: Emergency ambulance rides that include an out-of-network charge
+    value: "51%"
+    source: kff
+  - label: Ambulance patients at risk of a surprise bill
+    value: "79%"
+    source: chhabra
+  - label: Federal surprise-bill protection for ground ambulances
+    value: "none"
+    source: kff
+  - label: States protecting people anyway (state-regulated plans), 2024
+    value: "18"
+    source: cwf
+
+charged:
+  - label: What a surprise ambulance bill can run
+    value: "thousands"
+    source: pbs
+  - label: Most you'd pay under a federal panel's 2023 advice, which Congress hasn't passed
+    value: "$100"
+    source: pbs
+
+should:
+  label: What it should cost you
+  value: "$0"
+  note: Nobody shops around while they're bleeding. Pay for ambulances the way we pay for fire trucks, all of us, for all of us.
+
+action:
+  text: Got an ambulance bill? Don't pay it yet. Ask for an itemized bill, appeal to your insurer, and find out whether your state is one of the ones that bans surprise ambulance billing.
+  name: Ambulance bill protections, explained (Commonwealth Fund)
+  url: https://www.commonwealthfund.org/blog/2024/states-forge-ahead-protect-consumers-advisory-committee-recommends-federal-action
+
+sources:
+  - id: kff
+    title: Ground ambulance rides and potential for surprise billing
+    publisher: Peterson-KFF Health System Tracker
+    date: June 2021
+    url: https://www.healthsystemtracker.org/brief/ground-ambulance-rides-and-potential-for-surprise-billing/
+  - id: chhabra
+    title: Most patients undergoing ground and air ambulance transportation receive sizable out-of-network bills
+    publisher: Chhabra and others, Health Affairs (reported by ScienceDaily)
+    date: May 2020
+    url: https://www.sciencedaily.com/releases/2020/05/200504114105.htm
+  - id: cwf
+    title: States forge ahead to protect consumers from surprise ambulance bills
+    publisher: Commonwealth Fund
+    date: September 2024
+    url: https://www.commonwealthfund.org/blog/2024/states-forge-ahead-protect-consumers-advisory-committee-recommends-federal-action
+  - id: pbs
+    title: New recommendations outline how Congress could lower ground ambulance costs
+    publisher: PBS NewsHour
+    date: November 2023
+    url: https://www.pbs.org/newshour/health/new-recommendations-outline-how-congress-could-lower-ground-ambulance-costs

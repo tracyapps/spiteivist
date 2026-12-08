@@ -1,0 +1,57 @@
+# The Receipt: the power bill. Every number has a source id (bottom of this file).
+title: Power bill
+what: your power bill
+item: Electricity from a privately owned "public" utility
+tag: You can't shop for a different power line. They know that.
+colour: "#fff3a3"
+shelf: home
+order: 11
+topics: [utilities]
+checked: 2026-12-08
+
+lines:
+  - label: US electricity customers served by investor-owned utilities
+    value: "72%"
+    source: eia
+  - label: Profit investor-owned electric utilities made, 2021–2025
+    value: "$200 billion+"
+    source: epi
+  - label: Publicly owned utilities already running in the US
+    value: "1,958"
+    source: eia
+  - label: How much more We Energies charges than Wisconsin's public utilities, says Power to the People MKE
+    value: "30–40%"
+    source: ptp
+
+charged:
+  - label: Who your utility answers to
+    value: "its shareholders"
+  - label: Other power lines you can choose from
+    value: "0"
+
+should:
+  label: What it should cost you
+  value: "what it costs to make"
+  note: Power is a public good. Run it publicly, at cost, with no shareholders skimming off the top and no shutoffs for being poor.
+
+action:
+  text: Public power is possible, and people are fighting for it. In Milwaukee, Power to the People MKE is campaigning to replace We Energies with a city-owned utility. Behind on a bill right now? Look below for help near you.
+  name: Power to the People MKE
+  url: https://powertothepeoplemke.org/
+
+sources:
+  - id: eia
+    title: Investor-owned utilities served 72% of U.S. electricity customers in 2017
+    publisher: US Energy Information Administration
+    date: August 2019
+    url: https://www.eia.gov/todayinenergy/detail.php?id=40913
+  - id: epi
+    title: Utilities have made $200B+ in profit since 2021, new report says (Energy and Policy Institute report)
+    publisher: Yahoo Finance
+    date: March 2026
+    url: https://finance.yahoo.com/news/utilities-made-200b-profit-since-104559278.html
+  - id: ptp
+    title: Power to the People MKE
+    publisher: Milwaukee DSA
+    date: "2026"
+    url: https://powertothepeoplemke.org/

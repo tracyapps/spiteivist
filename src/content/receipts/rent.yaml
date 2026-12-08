@@ -1,9 +1,12 @@
 # The Receipt: rent. Every number has a source id (bottom of this file).
 title: Rent
+what: rent
 item: A modest two-bedroom home, US average, with utilities
 tag: You'd need a 192-hour week at minimum wage. A week has 168.
 colour: "#c9f2d6"
-order: 4
+shelf: home
+order: 10
+topics: [housing]
 checked: 2026-12-08
 
 lines:
