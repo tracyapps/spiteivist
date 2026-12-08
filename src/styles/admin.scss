@@ -1,0 +1,106 @@
+/* THE HELPERS DASHBOARD  /admin/ (private, behind Cloudflare Access)
+   Loads after toolkit.scss, receipt.scss and helpers.scss, so the form bits (.h-form, .field, .check, .btn) are shared.
+   IDEA    the back room of the noticeboard: same soil and paper, plainer, built for getting through a pile fast.
+   COLOUR  marigold = needs you, bloom (magenta) = urgent, leaf = done.
+   MOTION  none.
+   Contrast checked: paper on soil 17:1, ink on marigold 11:1, paper on bloom 5.4:1, #e8dfd3 on soil-2 11:1. */
+
+/* ---------- top bar ---------- */
+.a-top{padding-block:14px;background:var(--ink);border-bottom:6px solid var(--marigold)}
+.a-top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.a-name{margin:0;font:900 22px/1 var(--display);text-transform:uppercase}
+.a-name a{color:var(--paper);text-decoration:none}
+.a-name span{color:var(--marigold)}
+.a-top ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.a-top nav a{display:inline-block;padding:8px 16px;min-height:44px;border-radius:999px;color:var(--paper);font-weight:700;text-underline-offset:3px}
+.a-top nav a[aria-current=page]{background:var(--paper);color:var(--ink);text-decoration:none}
+.a-who{margin:0 0 0 auto;font:400 14px/1.3 var(--mono);color:#e8dfd3}
+
+.a-main{padding-block:clamp(28px,4vw,48px)}
+.a-main:focus{outline:none}
+.a-main h1{font-size:clamp(40px,6vw,72px);margin:0 0 18px}
+.a-status{margin:0 0 18px;font-weight:700}
+.a-status:empty{display:none}
+.a-locked{background:var(--bloom);color:var(--paper);border-radius:16px;padding:20px 24px;margin-bottom:24px;max-width:70ch}
+.a-locked h2{margin:0 0 8px;font-size:32px}
+.a-locked p{margin:0 0 8px}
+.a-locked code,.a-main code{font-family:var(--mono);font-size:.9em}
+
+/* ---------- inbox: folders, then one row per item ---------- */
+.a-tabs ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.a-tabs a{display:inline-block;padding:8px 16px;min-height:44px;border-radius:999px;border:2px solid var(--paper);color:var(--paper);font-weight:700;text-decoration:none}
+.a-tabs a[aria-current=page]{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+.a-tabs a:hover{text-decoration:underline;text-underline-offset:3px}
+.a-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.a-row{position:relative;background:var(--soil-2);border-radius:12px;padding:14px 18px;border-left:8px solid var(--marigold)}
+.a-row.is-urgent{border-left-color:var(--bloom)}
+.a-row h2{margin:2px 0 4px;font:900 24px/1.1 var(--display);text-transform:uppercase}
+.a-row h2 a{color:var(--paper);text-underline-offset:4px}
+.a-kind{margin:0;font:700 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#e8dfd3}
+.a-urgent{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--bloom);color:var(--paper)}
+.a-meta{margin:0;font-size:15px;color:#e8dfd3}
+.a-meta a{color:var(--paper)}
+.a-snip{margin:6px 0 0}
+.a-snip:empty{display:none}
+.a-empty{font-weight:700;font-size:19px}
+.a-foot{margin-top:28px;font-size:15px;color:#e8dfd3}
+
+/* ---------- one item ---------- */
+.a-item{background:var(--paper);color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,28px);max-width:900px}
+.a-item h2{margin:6px 0 12px;font-size:clamp(32px,4vw,48px)}
+.a-item .a-kind{color:#4d453e}
+.a-item a:not(.btn){color:var(--ink)}
+.a-item dd{white-space:pre-line;overflow-wrap:anywhere}
+.a-item h3{margin:24px 0 8px;font:900 22px/1.1 var(--display);text-transform:uppercase}
+.a-item .btn.ghost{color:var(--ink);border-color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.a-item .link-btn{color:var(--ink);min-height:44px}
+.a-dupe{background:var(--marigold);border-radius:10px;padding:10px 14px;font-weight:700}
+.a-who-sent,.a-report-next,.a-moves{border-top:2px dashed #b8b0a6;margin-top:20px;padding-top:4px}
+.a-moves p{margin:16px 0 0;font-weight:700}
+.a-moves .h-actions{margin-top:12px}
+.a-moves .btn{font-size:18px;padding:12px 20px;min-height:48px}
+.a-publish{margin-top:clamp(28px,4vw,44px)}
+.a-publish h2{font-size:clamp(32px,4vw,48px);margin:0 0 6px}
+.a-publish > p{margin:0 0 18px;max-width:70ch}
+
+/* ---------- the listing form ---------- */
+.a-editor .h-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.a-editor .h-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.a-editor .a-span2{grid-column:span 2}
+.a-editor > .hint{margin-top:8px}
+.a-editor > .h-fields,.a-editor > fieldset{margin-top:24px}
+.a-editor.is-edit .only-new,.a-editor:not(.is-edit) .only-edit{display:none}
+.a-suggested{font-weight:400;font-size:14px;font-style:italic}
+.a-typed{font-style:italic}
+.a-stack{flex-direction:column;align-items:flex-start}
+.a-marks-now{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.a-marks-now:empty{display:none}
+.a-marks-now a{color:inherit}
+.a-problems{background:var(--bloom);color:var(--paper);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.a-problems:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
+.a-problems h3{margin:0 0 6px;font:900 22px/1.1 var(--display);text-transform:uppercase}
+.a-problems ul{margin:0;padding-left:1.2em}
+.a-done{background:var(--soil-2);border-radius:16px;padding:clamp(18px,3vw,28px);border-top:10px solid var(--leaf);max-width:900px}
+.a-done:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
+.a-done h2{margin:0 0 10px;font-size:clamp(36px,5vw,56px)}
+.a-done a:not(.btn){color:var(--paper)}
+.a-done h3{margin:22px 0 8px;font:900 22px/1.1 var(--display);text-transform:uppercase}
+.a-from{background:var(--marigold);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;max-width:900px}
+.a-from a{color:var(--ink)}
+.a-main > .wrap > p a:not(.btn){color:var(--paper)}
+
+/* ---------- log ---------- */
+.a-log{width:100%;border-collapse:collapse;background:var(--soil-2);border-radius:12px;overflow:hidden}
+.a-log caption{text-align:left;padding:0 0 10px;color:#e8dfd3;font-size:15px}
+.a-log th,.a-log td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid rgba(255,250,242,.18)}
+.a-log th{font:700 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--ink)}
+.a-log td:first-child{white-space:nowrap;font:400 14px/1.4 var(--mono)}
+.a-log a{color:var(--paper)}
+
+@media (max-width:900px){
+  .a-editor .h-fields,.a-editor .h-fields.two{grid-template-columns:minmax(0,1fr)}
+  .a-editor .a-span2{grid-column:auto}
+  .a-who{margin-left:0}
+  .a-log td:first-child{white-space:normal}
+}
+.a-editor > .hint + .field{margin-top:18px}

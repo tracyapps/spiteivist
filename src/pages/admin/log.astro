@@ -1,0 +1,17 @@
+---
+/*
+  /admin/log/ : everything that happened, newest first (the last 300). Fetched from /api/admin/log.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+---
+<AdminShell title="Log" page="log">
+  <noscript><p class="a-status">The dashboard needs JavaScript switched on.</p></noscript>
+  <table class="a-log">
+    <caption>Newest first. Times are your computer's time.</caption>
+    <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Details</th><th scope="col">Links</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+  <template id="log-row">
+    <tr><td data-f="when"></td><td data-f="action"></td><td data-f="detail"></td><td><a data-f="item" href="/admin/item/" hidden>inbox</a> <a data-f="helper" href="/helpers/" hidden>listing</a></td></tr>
+  </template>
+</AdminShell>

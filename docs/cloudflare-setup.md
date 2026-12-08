@@ -130,9 +130,43 @@ The free plan includes one rule like this. Cloudflare counts addresses only to a
 
 ---
 
+## 9. Your Helpers dashboard (/admin/)
+
+The dashboard lets you read the inbox, publish suggestions, edit listings and add marks, all from the browser. It has three locks: Cloudflare Access only lets your email in, the Worker checks Access's signed pass again on every request, and Publish uses a GitHub key that can only touch this one repo.
+
+**A. Lock /admin/ with Cloudflare Access (free for up to 50 people)**
+1. Cloudflare dashboard → **Zero Trust**. If it's your first time, pick a team name (any word, like `spiteivist`) and the **Free** plan.
+2. **Access controls** → **Applications** → **Create new application** → **Self-hosted and private**.
+3. **Add public hostname**: Domain `spiteivist.com`, Path `admin`. Then **Add public hostname** again: Domain `spiteivist.com`, Path `api/admin`. Both need to be in the same application.
+4. **Access policies** → create a policy. Name: `just me`. Action: **Allow**. Include → **Emails** → your email. Save.
+5. Login method: **One-time PIN** is fine (Access emails you a code). Session duration: 24 hours or a week, your call. **Create**.
+
+**B. Tell the Worker which Access to trust**
+1. Still in Zero Trust: **Access controls** → **Applications** → your app → **Edit** → **Additional settings**. Copy the **Application Audience (AUD) Tag**.
+2. Your team name is the first part of your team domain (`<team>.cloudflareaccess.com`), shown under **Settings**.
+3. **Workers & Pages** → **spiteivist** → **Settings** → **Variables and Secrets** → **Add**, type **Secret**, for each:
+   - `ACCESS_TEAM`: just the team name, like `spiteivist`
+   - `ACCESS_AUD`: the long AUD tag
+
+   (These two aren't really secret. They're saved as Secrets because each push re-deploys from `wrangler.jsonc`, which clears plain variables set in the dashboard. Secrets stay.)
+
+**C. Let Publish write to the repo**
+1. GitHub → your picture → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Name: `spiteivist helpers dashboard`. Expiration: 1 year (put a reminder in your calendar to make a new one).
+3. **Repository access** → **Only select repositories** → `tracyapps/spiteivist`.
+4. **Permissions** → **Repository permissions** → **Contents** → **Read and write**. Nothing else.
+5. **Generate**, copy it, and add it in Cloudflare as a Secret named `GITHUB_TOKEN` (same place as step B3). GitHub only shows it once.
+
+**D. Try it.** Open `https://spiteivist.com/admin/`. Access asks for your email, then the inbox opens. If it says **Locked**, step B isn't saved yet, or the AUD tag has a typo.
+
+**The thank-you email.** On the free plan the Worker can only email you, so after you publish a suggestion from someone who asked to hear back, the dashboard shows **Send the thank-you**: it opens your own mail app with the note written. Then press **Sent. Forget their email**. If you ever move to Workers Paid, add a Secret `THANK_YOU_AUTO` = `on` and it sends by itself.
+
+---
+
 ## If something goes wrong
 
 - **The build failed:** Workers & Pages → spiteivist → **Deployments** (or **Builds**) → open the failed one → read the log. A content mistake names the file and the field (for example an episode `duration` written wrong). Fix that file and push again.
 - **The form says it didn't send:** check that step 3 is done and the `CHAIR_TO` secret is saved. The Worker's **Logs** tab shows the reason.
 - **A Helpers form says it didn't go through:** usually the spam check. Check that both halves of step 7 are done. The Worker's **Logs** tab shows the reason.
+- **The dashboard says Locked:** step 9B. **It says Publishing is not set up:** step 9C. **Publish says GitHub said 403 or 404:** the GitHub key expired or can't see the repo, so make a new one (9C). **GitHub said 409 or 422:** someone changed that file at the same moment, or `main` only accepts pull requests (repo **Settings** → **Rules**): reload and try again, or allow the key to push to `main`.
 - **Rolling back:** Workers & Pages → spiteivist → **Deployments** → pick an earlier one → **Rollback**.

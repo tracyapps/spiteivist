@@ -1,0 +1,54 @@
+---
+/*
+  /admin/item/?id=12 : one suggestion or report.
+  A suggestion comes with the listing form filled in from what they sent, ready to check and publish.
+  A report shows what they said, with a link to edit that listing.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+import ListingEditor from '../../components/admin/ListingEditor.astro';
+---
+<AdminShell title="Inbox item" page="item">
+  <noscript><p class="a-status">The dashboard needs JavaScript switched on.</p></noscript>
+  <article class="a-item" id="item" hidden>
+    <p class="a-kind"><span data-f="kind"></span> <span class="a-urgent" data-f="urgent" hidden>Urgent</span> <span class="a-state" data-f="status"></span></p>
+    <h2 data-f="name"></h2>
+    <p class="a-dupe" id="dupe" hidden>Might already be listed: <a href="/admin/listings/"></a></p>
+    <dl class="facts-list a-sent" id="sent"></dl>
+
+    <div class="a-who-sent" id="contact" hidden>
+      <h3>Who sent it</h3>
+      <p data-f="email"></p>
+      <p><a class="btn ghost" id="ask" href="mailto:" hidden>Email them a question</a></p>
+      <form method="post" action="/api/admin/item" id="forget">
+        <input type="hidden" name="id" value="">
+        <input type="hidden" name="action" value="forget-email">
+        <input type="hidden" name="back" value="">
+        <button class="link-btn" type="submit">Delete their email now</button>
+      </form>
+    </div>
+
+    <div class="a-report-next" id="report-next" hidden>
+      <h3>What now?</h3>
+      <p>To fix the listing or put a mark on it, edit it. Saving the edit closes this report.</p>
+      <p><a class="btn" id="edit-it" href="/admin/listing/">Edit the listing</a> <a class="btn ghost" id="see-it" href="/helpers/">See it on the site</a></p>
+    </div>
+
+    <form class="a-moves" method="post" action="/api/admin/item" id="moves">
+      <input type="hidden" name="id" value="">
+      <input type="hidden" name="back" value="/admin/">
+      <p>Or close it without publishing anything:</p>
+      <div class="h-actions">
+        <button class="btn ghost" name="action" value="done" data-for="report">Done, nothing to change</button>
+        <button class="btn ghost" name="action" value="rejected">Turn it down</button>
+        <button class="btn ghost" name="action" value="spam">Spam</button>
+        <button class="btn ghost" name="action" value="open" data-for="closed">Put it back in To do</button>
+      </div>
+    </form>
+  </article>
+
+  <section class="a-publish" id="publish" hidden aria-labelledby="publish-h">
+    <h2 id="publish-h">Check it, then publish</h2>
+    <p>Filled in from what they sent. Fix anything that's off. Nothing is public until you press Publish.</p>
+    <ListingEditor />
+  </section>
+</AdminShell>
