@@ -6,6 +6,7 @@
 import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import { getZines } from '../../lib/zines';
+import ArtReader from '../../components/zine-art/ArtReader.astro';
 import { zineBlocks } from '../../lib/zine-blocks';
 import '../../fonts/os.js';
 import '../../styles/zine.scss';
@@ -19,13 +20,16 @@ const { Content } = await render(zine);
 ---
 <Page title={d.title} description={d.summary}>
   <style slot="head" set:html={`body{--zine:${d.colour}}`} />
-  <main class="zine">
+  <main class:list={['zine', { 'zine-art-edition': d.artPages.length }]}>
+    {d.artPages.length > 0 && <ArtReader zine={zine} />}
+    {!d.artPages.length && (
     <header class="zine-head">
       {d.draft && <p class="draft-flag">Draft: only visible while you run npm run dev</p>}
       <p class="meta">{d.issue ? `${d.issue} · ` : ''}{d.contributors.join(', ')}</p>
       <h1>{d.title}</h1>
       <p>{d.summary}</p>
     </header>
+    )}
     <div class="zine-body"><Content components={zineBlocks} /></div>
     <footer class="zine-foot">
       <button class="b" type="button" data-ask="zine" data-about={`Zine: responding to ${d.title}`}>Make something back</button>

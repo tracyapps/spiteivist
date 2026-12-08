@@ -1,0 +1,19 @@
+[data-zine-art="be-ungovernable/cover"] .exp-node {
+  --depth: 0;
+  --scroll-depth: 0;
+}
+[data-zine-art="be-ungovernable/cover"] :is([data-exp-name="element40"], [data-exp-name="SPACE (2)"], [data-exp-name="Botanicals 99"]) {
+  --depth: -.48;
+  --scroll-depth: -.6;
+}
+[data-zine-art="be-ungovernable/cover"] :is([data-exp-name="Random Stuff 158"], [data-exp-name="Oil Paintings  353"], [data-exp-name="Botanicals 39"]) {
+  --depth: .32;
+  --scroll-depth: .42;
+}
+[data-zine-art="be-ungovernable/cover"] :is([data-exp-name="Vintage Toy Figures  2"], [data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  636"], [data-exp-name="Outer Space Cliparts  142"], [data-exp-name="element27"]) {
+  --depth: .8;
+  --scroll-depth: .82;
+}
+[data-zine-art="be-ungovernable/cover"] [data-exp-id="056bae58-a7a8-4bff-a9ee-edcce841f4b6"] {
+  white-space: nowrap;
+}

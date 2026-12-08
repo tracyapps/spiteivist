@@ -110,7 +110,7 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 
 **Add a network show.** Copy a file in `src/content/network/`. Give it a `frequency` between 88 and 108. Add `feed:` with the show's RSS link, and its newest episodes appear on the network page every time the site builds.
 
-**Make a zine.** Make a folder in `src/content/zines/`, add `index.mdx`, and put the zine's images in the same folder. Use any block from `src/components/zine/` as a tag, with no import needed. See `src/content/zines/block-party/` for every block in one place.
+**Make a zine.** Make a folder in `src/content/zines/`, add `index.mdx`, and put the zine's images in the same folder. Use any block from `src/components/zine/` as a tag, with no import needed. See `src/content/zines/block-party/` for every block in one place. For layered EXP[design] pages, see [the zine import and print workflow](docs/zine-workflow.md).
 
 **Add a zine block.** Make `src/components/zine/MyBlock.astro`. Every zine can then use `<MyBlock>`. More in `src/components/zine/README.md`.
 

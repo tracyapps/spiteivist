@@ -18,6 +18,167 @@ a{color:inherit}
 .b.alt{background:var(--paper)}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .draft-flag{background:#111;color:#ffd60a;font:700 14px/1 Unbounded,sans-serif;padding:8px 12px;display:inline-block;margin-bottom:12px}
-.shelf{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.shelf a{display:block;border:3px solid var(--ink);background:var(--c);padding:18px;box-shadow:6px 6px 0 var(--ink);text-decoration:none;min-height:180px}
-.shelf h2{font:900 24px/1.05 Unbounded,sans-serif;margin:0 0 8px}
+
+/* The checker sits behind the paper, including inside the SpiteOS window. */
+body:has(.zine-shelf, .zine-art-edition) {
+  background: repeating-conic-gradient(#e8e7e3 0% 25%, #f8f7f4 0% 50%) 0 0 / 24px 24px fixed;
+}
+.zine-shelf { max-width: 1240px; }
+.shelf-head {
+  margin-bottom: clamp(28px, 5vw, 70px);
+  border-bottom: 5px solid var(--ink);
+}
+.shelf-head h1 {
+  margin: 0;
+  font: 900 clamp(2.8rem, 9vw, 7.1rem)/.92 Unbounded, sans-serif;
+  letter-spacing: -.085em;
+  text-wrap: balance;
+}
+.shelf-head p { max-width: 46ch; margin: .7rem 0 1.25rem; font-weight: 700; }
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.shelf a { display: grid; gap: 16px; color: inherit; text-decoration: none; }
+.shelf-paper {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  margin: 6px 9px 8px 5px;
+  aspect-ratio: 5 / 6;
+  background: #262325;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 #fffdf8, 6px 6px 0 var(--ink), 8px 8px 0 #fffdf8, 10px 10px 0 var(--ink);
+  --paper-tilt: -1.5deg;
+  rotate: var(--paper-tilt);
+  transition: rotate 180ms, translate 180ms;
+}
+.shelf li:nth-child(even) .shelf-paper { --paper-tilt: 1.4deg; }
+.shelf a:is(:hover, :focus-visible) .shelf-paper { translate: 0 -4px; rotate: 0deg; }
+.shelf-paper img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shelf-type {
+  display: grid;
+  align-content: center;
+  padding: 12%;
+  background: var(--c);
+  color: var(--ink);
+  font: 900 clamp(2rem, 4vw, 3.1rem)/.95 Unbounded, sans-serif;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+}
+.shelf-caption { border-top: 2px solid var(--ink); padding: .75rem 0; }
+.shelf-caption h2 { font: 900 clamp(1.2rem, 2.6vw, 1.6rem)/1.05 Unbounded, sans-serif; margin: 0; }
+.shelf-caption p { margin: .4rem 0 0; }
+.shelf-caption .shelf-issue {
+  width: fit-content;
+  margin: 0 0 .7rem;
+  padding: .16rem .45rem;
+  background: var(--c);
+  box-shadow: 2px 2px 0 var(--ink);
+  border: 1px solid var(--ink);
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.zine-art-edition { max-width: 1200px; padding-top: clamp(16px, 3vw, 36px); }
+.zine-art-edition > .zine-body:empty { display: none; }
+.reader-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-bottom: clamp(24px, 4vw, 45px);
+  padding-bottom: .65rem;
+  border-bottom: 2px solid var(--ink);
+}
+.reader-title { flex: 1 1 190px; }
+.reader-title p { margin: 0; font-size: .8rem; font-weight: 800; }
+.reader-title h1 { font: 900 clamp(1rem, 2.5vw, 1.65rem)/1.1 Unbounded, sans-serif; margin: 0; }
+.reader-back, .reader-pdf, .reader-top button { font: 800 .9rem/1.25 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+.reader-back, .reader-pdf { display: inline-flex; align-items: center; min-height: 44px; }
+.reader-top button {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  min-height: 44px;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+.reader-top button[aria-pressed="true"] { background: #ffd60a; }
+.reader-pages { display: grid; gap: clamp(36px, 8vw, 100px); }
+.reader-sheet { width: min(100%, 900px); margin-inline: auto; }
+.reader-sheet .zine-art { filter: drop-shadow(0 14px 18px #16121138); }
+.reader-sheet [data-zine-art] .exp-artboard { overflow: clip; overflow-clip-margin: clamp(6px, 2vw, 23px); }
+.reader-sheet .exp-artboard > .exp-node { transition: translate 180ms ease-out; }
+.zine-still .reader-sheet [data-zine-art] .exp-artboard > .exp-node,
+.calm .reader-sheet [data-zine-art] .exp-artboard > .exp-node { translate: none; transition: none; }
+.reader-downloads {
+  margin-top: clamp(48px, 10vw, 120px);
+  border-top: 4px solid var(--ink);
+  padding-top: 1rem;
+}
+.reader-downloads h2 { margin: 0 0 1rem; font: 900 clamp(1.5rem, 4vw, 2.6rem)/1.1 Unbounded, sans-serif; }
+.reader-downloads ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.reader-downloads li { border: 2px solid var(--ink); background: var(--paper); padding: 1rem; }
+.reader-downloads li h3, .reader-downloads li p { margin: 0 0 .55rem; }
+.reader-downloads li div { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.zine-hotspots { position: absolute; inset: 0; pointer-events: none; }
+.zine-hotspot {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+  width: max(44px, var(--w, 0px));
+  height: max(44px, var(--h, 0px));
+  display: grid;
+  place-items: center;
+  color: #111;
+  background: #ffd60a;
+  border: 2px solid #111;
+  border-radius: 50%;
+  font: 800 1rem/1 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.zine-hotspot-wrap {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+}
+.zine-hotspot-wrap .zine-hotspot { position: static; }
+.zine-hint {
+  visibility: hidden;
+  position: absolute;
+  inset: 100% 0 auto auto;
+  width: max-content;
+  max-width: min(14rem, 64vw);
+  background: #111;
+  color: white;
+  padding: .3rem .6rem;
+}
+.zine-hotspot-wrap:not([data-zine-dismissed]):is(:hover, :focus-within) .zine-hint { visibility: visible; pointer-events: auto; }
+.zine-hotspots [popover] {
+  max-width: min(90vw, 26rem);
+  padding: 1.2rem;
+  border: 3px solid #111;
+  background: #fffdf8;
+  color: #111;
+  pointer-events: auto;
+}
+.zine-hotspots [popover] button { min-height: 44px; }
+.calm .shelf a:is(:hover, :focus-visible) .shelf-paper { translate: none; rotate: var(--paper-tilt); }
+@media (prefers-reduced-motion: reduce) {
+  .reader-top [data-zine-pause] { display: none; }
+  .shelf-paper { transition: none; }
+  .shelf a:is(:hover, :focus-visible) .shelf-paper { translate: none; rotate: var(--paper-tilt); }
+  .reader-sheet [data-zine-art] .exp-artboard > .exp-node { translate: none; transition: none; }
+}

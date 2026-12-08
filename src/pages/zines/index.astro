@@ -1,19 +1,37 @@
 ---
-/* /zines/ : the zine shelf. */
+import { Image } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import { getZines } from '../../lib/zines';
+import { artUrl, hasZineFile } from '../../lib/zine-art';
 import '../../fonts/os.js';
 import '../../styles/zine.scss';
 const zines = await getZines();
 ---
 <Page title="Zines" description="No templates, no house style, no gatekeepers.">
-  <main class="zine">
-    <header class="zine-head">
+  <main class="zine zine-shelf">
+    <header class="shelf-head">
       <h1>The zine shelf</h1>
-      <p>No templates, no house style, no gatekeepers. If it's furious, tender, funny or true, it belongs.</p>
+      <p>No templates, no house style, no gatekeepers.</p>
     </header>
     {zines.length
-      ? <ul class="shelf">{zines.map(z => <li><a href={`/zines/${z.id}/`} style={`--c:${z.data.colour}`}><h2>{z.data.title}</h2><p>{z.data.summary}</p></a></li>)}</ul>
+      ? <ul class="shelf">{zines.map((z, index) => (
+        <li>
+          <a href={`/zines/${z.id}/`} style={`--c:${z.data.colour}`}>
+            <div class="shelf-paper">
+              {z.data.artPages.length && hasZineFile(z.id, 'cover.webp')
+                ? <img src={artUrl(z.id, 'cover.webp')} alt="" decoding="async" loading={index > 1 ? "lazy" : "eager"} />
+                : z.data.cover
+                  ? <Image src={z.data.cover} alt="" widths={[320, 480, 720]} sizes="(max-width: 500px) 85vw, 380px" />
+                  : <div class="shelf-type" aria-hidden="true">{z.data.title}</div>}
+            </div>
+            <div class="shelf-caption">
+              {(z.data.issue || z.data.draft) && <p class="shelf-issue">{z.data.issue}{z.data.issue && z.data.draft ? ' · ' : ''}{z.data.draft ? 'Draft' : ''}</p>}
+              <h2>{z.data.title}</h2>
+              <p>{z.data.summary}</p>
+            </div>
+          </a>
+        </li>
+      ))}</ul>
       : <p>The first issue is being cut and pasted right now.</p>}
     <footer class="zine-foot">
       <button class="b" type="button" data-ask="zine" data-about="Zine">Pitch something</button>

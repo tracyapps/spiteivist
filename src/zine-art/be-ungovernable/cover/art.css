@@ -1,0 +1,424 @@
+[data-zine-art="be-ungovernable/cover"] { position: relative; container-type: inline-size; width: 100%; }
+[data-zine-art="be-ungovernable/cover"] > .exp-artboard { width: 100%; aspect-ratio: 900 / 1000; }
+[data-zine-art="be-ungovernable/cover"] > .exp-artboard > .exp-node { translate: calc(var(--zine-x, 0px) * var(--depth, 0)) calc(var(--zine-y, 0px) * var(--depth, 0) + var(--zine-scroll, 0px) * var(--scroll-depth, 0)); }
+[data-zine-art="be-ungovernable/cover"] > .exp-artboard > .exp-node:focus-within { translate: none; }
+[data-zine-art="be-ungovernable/cover"] > svg[width="0"] { position: absolute; }
+
+/* EXP semantic HTML/CSS format 1.
+   Free-positioned nodes retain absolute geometry; managed stacks use
+   flexbox. Exact Design Language matches keep reusable token identity. */
+
+[data-zine-art="be-ungovernable/cover"] *, [data-zine-art="be-ungovernable/cover"] *::before, [data-zine-art="be-ungovernable/cover"] *::after {
+  box-sizing: border-box;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-artboard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-node {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  transform-origin: center;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-group,
+[data-zine-art="be-ungovernable/cover"] .exp-instance {
+  background: transparent;
+}
+
+[data-zine-art="be-ungovernable/cover"] button.exp-instance {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+[data-zine-art="be-ungovernable/cover"] [role="list"].exp-instance {
+  list-style: none;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-instance:focus-visible {
+  outline: 0.333333cqw solid currentColor;
+  outline-offset: 0.222222cqw;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-text {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+[data-zine-art="be-ungovernable/cover"] .exp-path-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+[data-zine-art="be-ungovernable/cover"] [hidden] {
+  display: none !important;
+}
+
+@media (prefers-contrast: more) {
+  [data-zine-art="be-ungovernable/cover"] .exp-artboard {
+    outline: 0.222222cqw solid currentColor;
+    outline-offset: -0.222222cqw;
+  }
+
+  [data-zine-art="be-ungovernable/cover"] .exp-instance:focus-visible {
+    outline-width: 0.444444cqw;
+  }
+}
+
+[data-zine-art="be-ungovernable/cover"] {
+}
+
+#be-ungovernable--cover--exp-artboard-4615529c-800b-47b8-b60c-5ed57904da89 {
+  background: rgb(33 33 33 / 1);
+}
+
+#be-ungovernable--cover--exp-578376eb-3b67-42e3-b571-ce6b8d382b8b {
+  left: -5.656411%;
+  top: -2.12678%;
+  width: 108.111111%;
+  height: 104.3%;
+  z-index: 29;
+  background: rgb(0 0 0 / 0);
+}
+
+#be-ungovernable--cover--exp-ebcc27f5-ae48-46f8-b38e-b0b9de064616 {
+  left: 25.542033%;
+  top: -2.22938%;
+  width: 77.996478%;
+  height: 70.19683%;
+  z-index: 63;
+  transform: rotate(304.4918deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-f490cf60-0161-4516-a016-8825f252e57e {
+  left: 48.242389%;
+  top: 0%;
+  width: 53.006311%;
+  height: 63.33341%;
+  z-index: 64;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-cb5c84a9-e2bd-4b47-b348-4f85df8fe1b4 {
+  left: 27.612244%;
+  top: 34.34732%;
+  width: 85.313933%;
+  height: 76.78254%;
+  z-index: 66;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-32c15dcf-b0a1-4062-965a-7b28e5643af6 {
+  left: 55.681267%;
+  top: 35.15236%;
+  width: 40.941911%;
+  height: 28.11764%;
+  z-index: 79;
+  transform: rotate(348.1427deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-bfb59c62-36ab-4399-8310-62ccec8e9bee {
+  left: -28.4015%;
+  top: 31.42443%;
+  width: 103.015267%;
+  height: 66.25104%;
+  z-index: 81;
+  transform: rotate(184.7308deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-bcd2b192-fd67-40c7-ad70-4cdbd3c7f1fa {
+  left: 55.0612%;
+  top: 28.95566%;
+  width: 43.156533%;
+  height: 58.26132%;
+  z-index: 83;
+  transform: rotate(149.7845deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-faee681a-0096-4f68-9cdd-701395ad9a00 {
+  left: -1.679356%;
+  top: -0.76126%;
+  width: 26.1453%;
+  height: 23.90124%;
+  z-index: 84;
+  transform: rotate(359.3372deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-7013dd62-0f11-4af9-8a59-79bf5f5543f8 {
+  left: 12.409333%;
+  top: 2.9595%;
+  width: 22.860722%;
+  height: 16.45972%;
+  z-index: 91;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-6a1c5bbc-d8eb-463d-837d-f45784f29ed4 {
+  left: 7.786689%;
+  top: 9.86188%;
+  width: 59.043033%;
+  height: 35.42228%;
+  z-index: 93;
+  transform: rotate(352.1508deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-934b6df4-a95a-4261-a116-541b29339c6e {
+  left: 4.597356%;
+  top: 18.67322%;
+  width: 66.666667%;
+  height: 74.5%;
+  z-index: 107;
+  mix-blend-mode: difference;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-95b472e5-2c4b-45f8-8b30-3bbf2b8c90ae {
+  left: 23.106133%;
+  top: 3.58679%;
+  width: 37.195422%;
+  height: 23.98623%;
+  z-index: 109;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-1fd453f9-628a-4761-ad3a-1452781890d9 {
+  left: 42.0364%;
+  top: 15.81837%;
+  width: 33.0348%;
+  height: 29.73132%;
+  z-index: 117;
+  transform: rotate(22.9768deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-d38740b6-50d3-4783-bd49-f955d9996e84 {
+  left: 6.9821%;
+  top: 12.34816%;
+  width: 41.260289%;
+  height: 50.98525%;
+  z-index: 126;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-8b405f5f-0d69-4b3a-877c-e295a1e22b0e {
+  left: 37.930689%;
+  top: 45.56739%;
+  width: 37.188578%;
+  height: 40.47724%;
+  z-index: 147;
+  transform: rotate(358.0917deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-b43fa7e7-0dad-4d4f-88d4-537cb5ea7416 {
+  left: 0.889544%;
+  top: 29.44114%;
+  width: 23.229722%;
+  height: 23.57904%;
+  z-index: 148;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-bb8bf2c2-2cd9-4177-810d-7ef2f9d5a4db {
+  left: -27.1819%;
+  top: 35.43886%;
+  width: 76.786378%;
+  height: 19.46873%;
+  z-index: 149;
+  transform: rotate(89.4092deg);
+  mix-blend-mode: overlay;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-74770d99-5071-412d-a0a8-321649b1c1f0 {
+  left: 3.721367%;
+  top: 44.28712%;
+  width: 47.781744%;
+  height: 40.52567%;
+  z-index: 151;
+  mix-blend-mode: difference;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-3984200d-a0ab-4596-a863-9d2940fec0b1 {
+  left: 35.836456%;
+  top: 30.17322%;
+  width: 15.666667%;
+  height: 42%;
+  z-index: 152;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-6bed882e-ef26-469a-a812-bdbc322dbbce {
+  left: 3.010256%;
+  top: 57.37322%;
+  width: 92.111111%;
+  height: 7.8%;
+  z-index: 182;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+#be-ungovernable--cover--exp-6bed882e-ef26-469a-a812-bdbc322dbbce > .exp-text-run-0 {
+  font-size: 8cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "PeckhamPress-Trial";
+}
+
+#be-ungovernable--cover--exp-3341dd33-7d2a-44ed-9de9-9b1ceecf46cd {
+  left: 71.661378%;
+  top: 39.7183%;
+  width: 31.2988%;
+  height: 28.16892%;
+  z-index: 201;
+  transform: rotate(353.3092deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-2bf4977f-22ce-4db7-b212-a975971547c9 {
+  left: 59.0585%;
+  top: 70.61665%;
+  width: 21.444444%;
+  height: 19.3%;
+  z-index: 206;
+  transform: rotate(50.086deg);
+  mix-blend-mode: difference;
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-a8d3a453-9c52-4bd4-ac59-f50d4cf9e4e6 {
+  left: -2.226378%;
+  top: 24.06765%;
+  width: 103.160111%;
+  height: 63.2267%;
+  z-index: 207;
+  transform: rotate(11.3384deg);
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  clip-path: url(#be-ungovernable--cover--exp-clip-4615529c-800b-47b8-b60c-5ed57904da89-0-scaled-0);
+}
+
+#be-ungovernable--cover--exp-1295bee2-c169-4f9e-b5f4-0cc745abe3b8 {
+  left: 0;
+  top: 0;
+  width: 103.160111cqw;
+  height: 70.251889cqw;
+  z-index: 1;
+}
+
+#be-ungovernable--cover--exp-32b057a3-8465-4291-80a1-43767a6d1f09 {
+  left: 0;
+  top: 28.8731cqw;
+  width: 58.297067cqw;
+  height: 41.378789cqw;
+  z-index: 1;
+  transform: rotate(351.6031deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-5d4ad637-4489-409c-9302-cc189168cba9 {
+  left: 34.995078cqw;
+  top: 0;
+  width: 68.165033cqw;
+  height: 48.957833cqw;
+  z-index: 2;
+  transform: rotate(3.9175deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-3667f303-e11e-4c7a-906f-70d353693cea {
+  left: 14.052744%;
+  top: 54.12322%;
+  width: 37.444444%;
+  height: 46.1%;
+  z-index: 208;
+  transform: rotate(355.3972deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--cover--exp-f1e6005a-6238-4b21-a4b0-ee427f5a21f6 {
+  left: 3.721367%;
+  top: 56.34995%;
+  width: 16.777778%;
+  height: 8.2%;
+  z-index: 209;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+#be-ungovernable--cover--exp-f1e6005a-6238-4b21-a4b0-ee427f5a21f6 > .exp-text-run-0 {
+  font-size: 8.444444cqw;
+  color: rgb(255 0 111 / 1);
+  font-family: "PeckhamPress-Trial";
+}
+
+#be-ungovernable--cover--exp-1514336d-ddee-4659-8046-eccd13b2fb80 {
+  left: 2.4547%;
+  top: 57.57322%;
+  width: 16.333333%;
+  height: 8.1%;
+  z-index: 212;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+#be-ungovernable--cover--exp-1514336d-ddee-4659-8046-eccd13b2fb80 > .exp-text-run-0 {
+  font-size: 8.222222cqw;
+  color: rgb(255 0 109 / 1);
+  font-family: "PeckhamPress-Trial";
+}
+
+#be-ungovernable--cover--exp-6f2e75de-0227-46b6-88bf-6d21f5c27cd5 {
+  left: 12.4547%;
+  top: 50.97322%;
+  width: 25.333333%;
+  height: 8.2%;
+  z-index: 213;
+  mix-blend-mode: difference;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+#be-ungovernable--cover--exp-6f2e75de-0227-46b6-88bf-6d21f5c27cd5 > .exp-text-run-0 {
+  font-size: 8.444444cqw;
+  color: rgb(166 255 28 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--cover--exp-056bae58-a7a8-4bff-a9ee-edcce841f4b6 {
+  left: 42.065811%;
+  top: 63.77322%;
+  width: 49.666667%;
+  height: 6.8%;
+  z-index: 214;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--cover--exp-056bae58-a7a8-4bff-a9ee-edcce841f4b6 > .exp-text-run-0 {
+  font-size: 5.222222cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "Autography";
+}

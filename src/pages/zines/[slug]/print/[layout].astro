@@ -1,0 +1,55 @@
+---
+import { getZines } from '../../../../lib/zines';
+import { artUrl, bookletSides, getArtPages } from '../../../../lib/zine-art';
+import ArtPage from '../../../../components/zine-art/ArtPage.astro';
+import '../../../../styles/zine-print.css';
+
+export async function getStaticPaths() {
+  return (await getZines()).flatMap(zine => {
+    const count = zine.data.artPages.length;
+    if (!count) return [];
+    return (count > 1 ? ['reading', 'booklet'] : ['reading']).map(layout => ({
+      params: { slug: zine.id, layout }, props: { zine, layout },
+    }));
+  });
+}
+
+const { zine, layout } = Astro.props;
+const pages = getArtPages(zine);
+const booklet = layout === 'booklet';
+const sides = booklet ? bookletSides(pages) : pages.map(page => [page]);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{zine.data.title} · {booklet ? 'Folded booklet' : 'Reading order'}</title>
+    <link rel="stylesheet" href={artUrl(zine.id, 'fonts.css')} />
+    <style is:inline set:html={`@page { size: letter ${booklet ? 'landscape' : 'portrait'}; margin: 0; }`} />
+  </head>
+  <body data-zine-print={layout}>
+    <header class="print-controls">
+      <a href={`/zines/${zine.id}/`}>← Back to the zine</a>
+      <h1>{booklet ? 'Folded booklet' : 'Reading order'}</h1>
+      {booklet && <p>Print on both sides of US Letter, flip on the short edge, then fold the sheets down the middle.</p>}
+      <button type="button" data-print>Print or save as PDF</button>
+    </header>
+    <main class="print-edition" aria-label={zine.data.title}>
+      {sides.map(side => (
+        <div class="print-side">
+          {side.map(page => page
+            ? <div class="print-slot" style={`--art-ratio:${page.width / page.height}`}><ArtPage issue={zine.id} page={page} mode="print" /></div>
+            : <div class="print-slot" aria-hidden="true" />)}
+        </div>
+      ))}
+    </main>
+    <script>
+      document.querySelector('[data-print]')?.addEventListener('click', async () => {
+        await document.fonts.ready;
+        await Promise.allSettled(Array.from(document.images, image => image.decode()));
+        window.print();
+      });
+    </script>
+  </body>
+</html>
