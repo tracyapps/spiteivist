@@ -54,6 +54,7 @@ const load = (k, at = 0, quiet = false) => {
   plLive.textContent = `Episode ${e.n}: ${e.title}`;
 };
 const setPlaying = on => {
+  if (!eps.length) return;   // no episodes yet: SpiteBox shows "coming soon" instead
   playing = on;
   if (on) used = true;
   deck.classList.toggle('playing', on);

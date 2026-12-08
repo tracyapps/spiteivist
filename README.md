@@ -32,6 +32,8 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Take action checklist              | `src/data/actions.json`                     |
 | What a desktop window says         | `src/windows/<Window>.astro`                |
 | Podcast episodes                   | `src/content/episodes/<episode>/index.mdx`  |
+| New episode: copy the template    | `src/content/episodes/_template/` (steps inside) |
+| SpiteBox "coming soon" words      | `src/data/site.json` → `podcast.comingSoon` |
 | Podcast show details (RSS)         | `src/data/site.json` → `podcast`            |
 | Toolkit seed packets               | `src/content/tools/<tool>.md` (+ `.svg` art) |
 | Toolkit resource beds              | `src/content/beds/<bed>.yaml`               |

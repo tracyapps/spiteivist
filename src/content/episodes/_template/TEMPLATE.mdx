@@ -1,14 +1,15 @@
 ---
-number: 3
-title: "Holy rage"
-date: 2026-12-01
+number: 1
+title: "Episode title"
+date: 2027-01-01
 duration: "1:04:05"
 colour: "#ffd60a"
 summary: >-
-  Womanist theology and the sacredness of being furious about injustice. With a preacher and a scholar.
+  One or two sentences about the episode. Shows in SpiteBox, on the episode page and in podcast apps.
+draft: true
 # audio:
-#   url: https://example.com/episode.mp3
-#   bytes: 50123456
+#   url: https://audio.spiteivist.com/episode-1.mp3
+#   bytes: 50123456   # the file size in bytes (Finder > Get Info)
 chapters:
   - { t: "00:00", title: "Is anger allowed in church?" }
   - { t: "15:30", title: "What womanist means" }
@@ -20,6 +21,19 @@ links:
   - name: "Sisters in the Wilderness"
     note: "Delores S. Williams, a founding text of womanist theology."
 ---
+
+{/*
+  EPISODE TEMPLATE. This file is never published (only files named index.mdx are).
+  To add an episode:
+    1. Copy this _template folder and rename the copy to the episode's address, e.g. holy-rage
+       (src/content/episodes/holy-rage/ becomes spiteivist.com/podcast/holy-rage/).
+    2. Rename TEMPLATE.mdx inside it to index.mdx.
+    3. Fill in the details below. Leave `draft: true` while you work: drafts only show in `npm run dev`.
+    4. Upload the audio to the R2 bucket (docs/cloudflare-setup.md, step 5), fill in `audio:`,
+       delete `draft: true`, and push. The episode then shows in SpiteBox, gets its own page,
+       and goes out in the RSS feed.
+*/}
+
 
 {/* The transcript. Each <Line> is one turn of talk. t is the timestamp, who is the speaker. */}
 

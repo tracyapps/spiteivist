@@ -29,6 +29,14 @@
     "language": "en-us",
     "category": "Society & Culture",
     "explicit": true,
-    "cover": "/podcast-cover.png"
+    "cover": "/podcast-cover.png",
+    "comingSoon": {
+      "ticker": "Coming soon  ·  The Spiteivist podcast  ·  Long talks about short fuses  ·  ",
+      "title": "First episode coming soon.",
+      "body": "Grab the RSS feed now and it shows up in your podcast app the moment it drops.",
+      "featureTitle": "Want your podcast featured here?",
+      "featureBody": "The Spiteivist Network has open seats for shows that refuse to play nice.",
+      "featureButton": "Pitch your show"
+    }
   }
 }
