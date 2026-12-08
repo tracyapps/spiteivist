@@ -6,6 +6,7 @@
     x, y    where it opens, as a fraction of the desktop (0 to 1)
     colour  title bar colour
     suggest show the "Suggest a change / Offer to help" footer (default true)
+  Every window has a status bubble (bottom left) that shows where a pointed-at link goes (taskbar.js).
 */
 interface Props {
   id: string;
@@ -25,6 +26,7 @@ const { id, title, x = 0.3, y = 0.1, colour, class: cls, suggest = true } = Astr
     <button class="x" type="button" aria-label={`Close ${title}`}>×</button>
   </header>
   <slot />
+  <p class="statusline" aria-hidden="true" hidden></p>
   {suggest && (
     <div class="suggest">
       <span>Something missing or wrong?</span>

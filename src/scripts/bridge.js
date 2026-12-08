@@ -5,6 +5,7 @@
     spitePlay   -> "play this episode in SpiteBox"
     spiteOpen   -> "open this desktop window"
     spiteSubmit -> "open the Pull up a chair form"
+    spiteHover  -> "this link is being pointed at or tabbed to" (SpiteOS shows where it goes, like a status bar)
   and listens for spiteCalm (the Pause motion button).
   Opened on its own, the same buttons send people to SpiteOS with the right thing open.
 */
@@ -18,6 +19,18 @@ window.addEventListener('message', e => {
 });
 
 tell({ spitePage: location.pathname, title: document.title.split(' · ')[0] });
+
+// tell SpiteOS which link is being pointed at or tabbed to, so it can show the address (no mystery links)
+if (framed) {
+  let hovered = null, focused = null, last;
+  const linkOf = el => el?.closest?.('a[href]')?.href || null;
+  const send = () => { const h = hovered || focused; if (h !== last) { last = h; tell({ spiteHover: h }); } };
+  document.addEventListener('pointerover', e => { hovered = linkOf(e.target); send(); });
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) { hovered = null; send(); } });
+  document.addEventListener('focusin', e => { focused = linkOf(e.target); send(); });
+  document.addEventListener('focusout', () => { focused = null; send(); });
+  window.addEventListener('pagehide', () => tell({ spiteHover: null }));
+}
 
 // Buttons anywhere on a page:
 //   data-ask="link" data-about="Toolkit"   -> opens Pull up a chair

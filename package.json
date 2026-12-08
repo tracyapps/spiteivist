@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/big-shoulders-display": "^5.3.1",
     "@fontsource/big-shoulders-stencil-display": "^5.3.1",

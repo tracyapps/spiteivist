@@ -1,9 +1,13 @@
 ---
 import { icon } from '../../lib/icons';
 import { actionAttrs, type Action } from '../../lib/actions';
-interface Props { item: Action & { label: string; icon: string } }
+// "site" (optional, in desktop.json): the outside website this app is about. The icon gets a tooltip
+// with the address and "External site", so there are no mystery links.
+interface Props { item: Action & { label: string; icon: string; site?: string } }
 const { item } = Astro.props;
+const host = item.site ? new URL(item.site).host.replace(/^www\./, '') : null;
+const tipId = host ? `tip-${host.replace(/[^a-z0-9]/gi, '-')}` : undefined;
 // "manifesto.txt" can break before ".txt" on narrow screens
 const label = item.label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\./g, '<wbr>.');
 ---
-<div role="listitem"><button class="ico" type="button" {...actionAttrs(item)}><Fragment set:html={icon(item.icon)} /><span set:html={label} /></button></div>
+<div role="listitem" class="ico-wrap"><button class:list={['ico', { 'has-tip': host }]} type="button" {...actionAttrs(item)} data-site={item.site} aria-describedby={tipId}><Fragment set:html={icon(item.icon)} /><span set:html={label} /></button>{host && <span class="tip" id={tipId} role="tooltip"><b>{host}</b> External site. Opens a window about it first.</span>}</div>

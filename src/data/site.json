@@ -3,12 +3,24 @@
   "domain": "spiteivist.com",
   "url": "https://spiteivist.com",
   "description": "An operating system for people who are done asking nicely. Tools, zines and a podcast network, built out of spite and care.",
+  "wordmark": {
+    "bold": "Spite",
+    "thin": "Ivist",
+    "tagline": "spite + activist = spiteivist"
+  },
   "footer": [
     "No trackers. No ads. Gardening #protip: Compost the billionaires.",
     "all power to the people"
   ],
-  "memoryNote": "Your desktop remembers your wallpaper, your bin and your motion setting. That lives in this browser only: no cookies, nothing sent to us or anyone else.",
-  "forgetLabel": "Forget my desktop",
+  "memory": {
+    "title": "Want your desktop to stick around?",
+    "body": "SpiteOS can remember your wallpaper, your bin, your motion setting and where you were in the podcast. It stays in this browser only: no cookies, no tracking, nothing sent to us or anyone else.",
+    "yes": "That's fine",
+    "no": "Nope, forget it",
+    "after": "You can change your mind any time with the Remember switch down here.",
+    "switch": "Remember"
+  },
+  "motionSwitch": "Motion",
   "formEndpoint": "/api/chair",
   "podcast": {
     "title": "The Spiteivist podcast",

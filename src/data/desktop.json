@@ -2,9 +2,9 @@
   "icons": [
     { "label": "Welcome", "icon": "welcome", "window": "w-welcome" },
     { "label": "Toolkit", "icon": "toolkit", "page": "/toolkit/" },
-    { "label": "EXP[design]", "icon": "exp-design", "window": "w-exp" },
-    { "label": "*doku", "icon": "doku", "window": "w-doku" },
-    { "label": "grad[hue]ly", "icon": "gradhuely", "window": "w-grad" },
+    { "label": "EXP[design]", "icon": "exp-design", "window": "w-exp", "site": "https://expdesign.app" },
+    { "label": "*doku", "icon": "doku", "window": "w-doku", "site": "https://stardoku.app" },
+    { "label": "grad[hue]ly", "icon": "gradhuely", "window": "w-grad", "site": "https://gradhuely.com" },
     { "label": "manifesto.txt", "icon": "manifesto", "window": "w-man" },
     { "label": "SpiteBox", "icon": "spitebox", "window": "w-player" },
     { "label": "Network", "icon": "network", "page": "/network/" },

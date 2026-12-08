@@ -1,7 +1,7 @@
 /*
   SpiteOS: the desktop.
   Opens, closes, focuses and drags windows; runs the browser window that shows site pages;
-  the Pause motion button; the clock; and the Dustbin of History.
+  the Motion switch (in the taskbar); the clock; and the Dustbin of History.
 
   The other scripts (player, toys, wallpapers, chair, start) import `spite` from here.
 
@@ -25,16 +25,16 @@ const DOMAIN = 'spiteivist.com';
 const say = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 30); };
 const calm = () => root.classList.contains('calm');
 
-/* ---------- Pause motion (also tells the page inside the browser window) ---------- */
+/* ---------- the Motion switch in the taskbar (also tells the page inside the browser window) ---------- */
+// "calm" means motion is paused. The switch reads "Motion: on/off", so it's checked when calm is off.
 const calmBtn = document.getElementById('calm');
 const tellFrame = () => { try { frame.contentWindow.postMessage({ spiteCalm: calm() }, location.origin); } catch { /* not loaded yet */ } };
 const setCalm = on => {
   root.classList.toggle('calm', on);
-  calmBtn.setAttribute('aria-pressed', on);
-  calmBtn.textContent = on ? 'Play motion' : 'Pause motion';
+  calmBtn.setAttribute('aria-checked', !on);
   tellFrame();
 };
-// a choice made with the button wins; otherwise follow the device's reduced-motion setting
+// a choice made with the switch wins; otherwise follow the device's reduced-motion setting
 setCalm(remember.get('calm') ?? matchMedia('(prefers-reduced-motion: reduce)').matches);
 calmBtn.addEventListener('click', () => { setCalm(!calm()); remember.set('calm', calm()); });
 frame.addEventListener('load', tellFrame);
@@ -49,12 +49,24 @@ setInterval(tickClock, 20000);
 let z = 20;
 const opener = {};
 const front = w => { w.style.zIndex = ++z; };
+const icons = desk.querySelector('.icons');
+// new windows open to the right of the desktop icons (however many columns the screen height gives them)
 const place = w => {
   if (!wide.matches || w.classList.contains('max')) return;
   const W = desk.clientWidth, H = desk.clientHeight;
-  w.style.left = Math.max(300, Math.min(parseFloat(w.dataset.x) * W, W - w.offsetWidth - 16)) + 'px';
+  const clear = icons.offsetLeft + icons.offsetWidth + 16;
+  w.style.left = Math.max(clear, Math.min(parseFloat(w.dataset.x) * W, W - w.offsetWidth - 16)) + 'px';
   w.style.top = Math.max(12, Math.min(parseFloat(w.dataset.y) * H, H - w.offsetHeight - 16)) + 'px';
 };
+// when the screen is resized, pull open windows back inside the desktop (without moving them otherwise)
+const keepIn = w => {
+  if (!wide.matches || w.classList.contains('max')) return;
+  const W = desk.clientWidth, H = desk.clientHeight;
+  w.style.left = Math.max(0, Math.min(w.offsetLeft, W - w.offsetWidth - 8)) + 'px';
+  w.style.top = Math.max(0, Math.min(w.offsetTop, H - w.offsetHeight - 8)) + 'px';
+};
+let resizing;
+window.addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => desk.querySelectorAll('.win:not([hidden])').forEach(keepIn), 120); });
 const open = (id, { focus = true, from = null } = {}) => {
   const w = document.getElementById(id);
   if (!w) return;

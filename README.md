@@ -22,7 +22,12 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Desktop icons                      | `src/data/desktop.json`                     |
 | The beige .exe files               | `src/data/desktop.json` → `junk`            |
 | Icon art                           | `src/icons/<name>.svg`                      |
-| Footer text, site description      | `src/data/site.json`                        |
+| Footer/taskbar text, site description | `src/data/site.json`                     |
+| Logo wordmark and tagline          | `src/data/site.json` → `wordmark`           |
+| Logo icon (the lit bottle)         | `src/icons/spite-bottle.svg`, tab icon `public/favicon.svg` |
+| "Want your desktop to stick around?" toast | `src/data/site.json` → `memory`     |
+| Taskbar, link status line, tooltips | `src/scripts/taskbar.js`                   |
+| Outside site shown on a desktop icon's tooltip | `src/data/desktop.json` → `site` |
 | Manifesto                          | `src/data/manifesto.txt`                    |
 | Take action checklist              | `src/data/actions.json`                     |
 | What a desktop window says         | `src/windows/<Window>.astro`                |
@@ -96,6 +101,6 @@ The site lives on **Cloudflare**. Every push to `main` rebuilds and publishes it
 
 ## House rules
 
-- Accessibility is not optional. WCAG 2.2 AA: 4.5:1 text contrast, everything works by keyboard (drag is always a bonus, never the only way), visible focus, real labels, and every animation stops with Pause motion (the `.calm` class) and `prefers-reduced-motion`.
+- Accessibility is not optional. WCAG 2.2 AA: 4.5:1 text contrast, everything works by keyboard (drag is always a bonus, never the only way), visible focus, real labels, and every animation stops with the Motion switch (the `.calm` class) and `prefers-reduced-motion`.
 - No trackers, no ads, no third-party scripts. Fonts are self-hosted.
 - Never water down the copy.
