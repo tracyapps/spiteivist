@@ -51,8 +51,10 @@ Thinnest at the top, deepest at the bottom:
 
 ## Where it is, honestly
 
-116 listings work from anywhere in the US and 73 work by phone or online, so **every ZIP in the country
-now returns something**. That is the main thing this week bought.
+119 of the 191 show up for any ZIP in the country — 116 name `everywhere`, 73 name `online`, and plenty
+do both — so **every ZIP in the country now returns something**. Type 99501 in Anchorage and the page
+says so plainly: "Nothing listed for 99501 yet. These 119 work from anywhere." That is the main thing
+this week bought.
 
 Local coverage is three places, not fifty: **Milwaukee (23), Chicago (15), Madison (8)**, plus La Crosse,
 Green Bay, Eau Claire, Whitehall and 12 statewide Wisconsin organizations. Every other city in the
