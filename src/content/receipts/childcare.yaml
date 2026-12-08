@@ -1,0 +1,48 @@
+# The Receipt: child care. Every number has a source id (bottom of this file).
+title: Child care
+what: child care
+item: A year of child care for one kid, US average
+tag: Parents can't afford it. The people doing it can't live on it.
+colour: "#f3e1ff"
+shelf: people
+order: 20
+topics: [childcare]
+checked: 2026-12-08
+
+lines:
+  - label: Average price of a year of child care, 2025
+    value: "$13,184"
+    source: cca
+  - label: What a childcare worker earns an hour (median)
+    value: "$16.82"
+    source: bls
+  - label: What a childcare worker earns a year (median)
+    value: "$34,980"
+    source: bls
+
+charged:
+  - label: Share of a childcare worker's whole year's pay, for one kid's care
+    value: "38%"
+    math: "$13,184 ÷ $34,980 = 0.377"
+
+should:
+  label: What it should cost you
+  value: "free"
+  note: Free for families, with a living wage for the people raising our kids. Care is work, and it's the work every other job depends on.
+
+action:
+  text: Every state has money to help pay for child care, and most families who qualify never hear about it. Find what your state offers.
+  name: Help paying for child care (ChildCare.gov)
+  url: https://childcare.gov/
+
+sources:
+  - id: cca
+    title: "Child care in America: 2025 price and supply"
+    publisher: Child Care Aware of America
+    date: May 2026
+    url: https://info.childcareaware.org/price-and-supply-2025
+  - id: bls
+    title: Childcare workers, Occupational Outlook Handbook
+    publisher: US Bureau of Labor Statistics
+    date: "2026"
+    url: https://www.bls.gov/ooh/personal-care-and-service/childcare-workers.htm

@@ -1,0 +1,51 @@
+# The Receipt: teeth. Every number has a source id (bottom of this file).
+title: Teeth
+what: dental care
+item: Dental care and dentures, if you're on Medicare
+tag: Medicare covers your heart, lungs and brain. Not your teeth. By law, since 1965.
+colour: "#e6f0ff"
+shelf: body
+order: 5
+topics: [dental, health]
+checked: 2026-12-08
+
+lines:
+  - label: The year Medicare's law shut teeth out
+    value: "1965"
+    source: kff
+  - label: People on Medicare who didn't see a dentist all year (2018)
+    value: "47%"
+    source: kff
+  - label: What the ones who went paid out of pocket, on average (2018)
+    value: "$874"
+    source: kff
+
+charged:
+  - label: A full set of traditional dentures, without insurance
+    value: "about $1,800"
+    source: goodrx
+  - label: Implant-supported dentures, without insurance
+    value: "$10,500–$21,500"
+    source: goodrx
+
+should:
+  label: What it should cost you
+  value: "covered, like the rest of you"
+  note: Your mouth is part of your body. Splitting it off from health insurance was a choice, written into law in 1965. Laws can be rewritten.
+
+action:
+  text: Community health centers adjust what they charge to what you earn, and many of them do dental. HRSA's guide shows how to find low-cost dental care near you, including dental schools.
+  name: Find low-cost dental care (HRSA)
+  url: https://www.hrsa.gov/oral-health/how-to-find-dental-care
+
+sources:
+  - id: kff
+    title: Coverage of dental services in traditional Medicare
+    publisher: KFF
+    date: November 2024
+    url: https://www.kff.org/medicare/issue-brief/coverage-of-dental-services-in-traditional-medicare/
+  - id: goodrx
+    title: How much do dentures cost?
+    publisher: GoodRx
+    date: February 2025
+    url: https://www.goodrx.com/health-topic/oral/cost-of-dentures

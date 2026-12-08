@@ -1,0 +1,61 @@
+# The Receipt: calling home from prison. Every number has a source id (bottom of this file).
+title: Calling home
+what: a call home from prison
+item: A 15-minute phone call from prison or jail
+tag: Families pay a ransom to hear a loved one's voice.
+colour: "#dfe3e8"
+shelf: people
+order: 21
+topics: [prison]
+checked: 2026-12-08
+
+lines:
+  - label: From a large jail, before the 2024 FCC rules
+    value: "$11.35"
+    source: eji
+  - label: From a prison, under the 2024 FCC caps
+    value: "$0.90"
+    source: ppi
+  - label: In Connecticut, after families won free calls (2021 law)
+    value: "$0"
+    source: worth
+
+charged:
+  - label: From a prison, after the FCC raised the caps again in 2025
+    value: "$1.65"
+    source: ppi
+    math: "15 minutes × $0.11"
+  - label: From the smallest jails, under the 2025 caps
+    value: "$2.85"
+    source: ppi
+    math: "15 minutes × $0.19"
+  - label: How much the 2025 caps raised prices
+    value: "up to 83%"
+    source: eji
+
+should:
+  label: What it should cost you
+  value: "$0"
+  note: Connecticut proved it can be done. Nobody should pay a phone company and a jail for the right to say goodnight to their kid.
+
+action:
+  text: Worth Rises led the coalition that made prison calls free in Connecticut, and fights the companies that profit from incarceration.
+  name: Worth Rises
+  url: https://worthrises.org/
+
+sources:
+  - id: eji
+    title: FCC raises phone rate caps, increasing burden on poor families
+    publisher: Equal Justice Initiative
+    date: October 2025
+    url: https://eji.org/news/fcc-raises-phone-rate-caps-increasing-burden-on-poor-families/
+  - id: ppi
+    title: Bowing to pressure from jails and companies, FCC raises phone rate caps
+    publisher: Prison Policy Initiative
+    date: October 2025
+    url: https://www.prisonpolicy.org/blog/2025/10/30/fcc-new-caps/
+  - id: worth
+    title: Connecticut makes history as first state to make prison calls free
+    publisher: Worth Rises
+    date: June 2021
+    url: https://worthrises.org/pressreleases/connecticut-makes-history-as-first-state-to-make-prison-calls-free

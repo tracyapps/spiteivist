@@ -1,9 +1,12 @@
 # The Receipt: insulin. Every number has a source id (bottom of this file).
 title: Insulin
+what: insulin
 item: Insulin lispro (Humalog), one 10 mL vial
 tag: Costs under $9 to make. Discovered 100 years ago. Still a fortune.
 colour: "#bfe6ff"
+shelf: body
 order: 1
+topics: [health]
 checked: 2026-12-08
 
 lines:

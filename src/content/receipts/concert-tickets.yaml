@@ -1,0 +1,58 @@
+# The Receipt: concert tickets. Every number has a source id (bottom of this file).
+title: Concert tickets
+what: a concert ticket
+item: A concert ticket bought online
+tag: A fee for clicking "buy." The artist isn't who gets it.
+colour: "#ffc9f0"
+shelf: fees
+order: 30
+checked: 2026-12-08
+
+lines:
+  - label: Average fees on top of the ticket price, first sale
+    value: "27%"
+    source: gao
+  - label: Average fees on resale tickets
+    value: "31%"
+    source: gao
+  - label: Ticketmaster's share of first-sale concert ticketing
+    value: "about 80%"
+    source: npr
+  - label: Who the fees go to
+    value: "the ticket seller, and a cut to venues"
+    source: crs
+
+charged:
+  - label: Fees alone on a $100 ticket
+    value: "about $27"
+    math: "$100 × 27%"
+  - label: What a federal jury called Live Nation-Ticketmaster, April 2026
+    value: "a monopoly"
+    source: npr
+
+should:
+  label: What it should cost you
+  value: "the price on the ticket"
+  note: Artists set a price for their work. Everything stacked on top for clicking "buy" is a toll booth, run by a company a jury found was a monopoly.
+
+action:
+  text: Musicians are organizing for fair pay, fair venues and a Live Nation breakup. Back them, and buy music and merch straight from artists when you can.
+  name: United Musicians and Allied Workers
+  url: https://weareumaw.org/
+
+sources:
+  - id: gao
+    title: "Event ticket sales: market characteristics and consumer protection issues"
+    publisher: US Government Accountability Office
+    date: April 2018
+    url: https://www.gao.gov/products/gao-18-347
+  - id: npr
+    title: Jury finds that Live Nation acted as a monopoly and overcharged ticket buyers
+    publisher: NPR
+    date: April 2026
+    url: https://www.npr.org/2026/04/15/nx-s1-5786715/live-nation-ticketmaster-antitrust-verdict-monopoly
+  - id: crs
+    title: Tickets for live entertainment events (R48179)
+    publisher: Congressional Research Service
+    date: April 2026
+    url: https://www.everycrsreport.com/files/2026-04-22_R48179_431e1c13f57808c089533dcde71e4bd6eebfd3b7.html

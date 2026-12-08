@@ -1,0 +1,45 @@
+# The Receipt: an Uber ride. Every number has a source id (bottom of this file).
+title: Uber rides
+what: an Uber ride
+item: A $30 Uber ride
+tag: The driver brings the car, the gas and the risk. Uber brings a map.
+colour: "#e0e0e0"
+shelf: fees
+order: 32
+checked: 2026-12-08
+
+lines:
+  - label: Uber's average cut of what riders pay
+    value: "42%"
+    source: nelp
+  - label: Its average cut before it switched to "upfront pricing"
+    value: "32%"
+    source: nelp
+  - label: Its cut on some single rides
+    value: "up to 70%"
+    source: nelp
+
+charged:
+  - label: What Uber keeps from a $30 ride
+    value: "about $12.60"
+    math: "$30 × 42%"
+  - label: What the driver gets, before gas, insurance and car costs
+    value: "about $17.40"
+    math: "$30 − $12.60"
+
+should:
+  label: What it should cost you
+  value: "most of it, to the driver"
+  note: The driver supplies the car, the gas, the insurance, the time and the risk. An app that takes nearly half for matching you up is a landlord with a map.
+
+action:
+  text: Drivers are organizing on their own terms. Rideshare Drivers United is a driver-led association, independent of Uber and Lyft. And tip your driver in cash.
+  name: Rideshare Drivers United
+  url: https://www.drivers-united.org/
+
+sources:
+  - id: nelp
+    title: Unpacking Uber and Lyft's predatory take rates
+    publisher: National Employment Law Project
+    date: July 2025
+    url: https://www.nelp.org/insights-research/unpacking-uber-and-lyfts-predatory-take-rates/

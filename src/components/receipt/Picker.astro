@@ -1,21 +1,36 @@
 ---
-/* The price tags: one per file in src/content/receipts/. The current one (if any) is marked. */
+/* The price tags: one per file in src/content/receipts/, hung on shelves. The current one (if any) is marked. */
 import { getCollection } from 'astro:content';
 
 interface Props { current?: string; heading: string }
 const { current, heading } = Astro.props;
 const receipts = (await getCollection('receipts')).sort((a, b) => a.data.order - b.data.order);
+// shelf names, in the order they hang
+const shelves = [
+  { id: 'body', name: 'Your body' },
+  { id: 'home', name: 'Your home' },
+  { id: 'people', name: 'Your people' },
+  { id: 'fees', name: 'Junk fees' },
+] as const;
 ---
 <nav class="picker" aria-labelledby="pick-h">
   <h2 id="pick-h">{heading}</h2>
-  <ul class="tags">
-    {receipts.map(r => (
-      <li style={`--tag:${r.data.colour}`}>
-        <a href={`/toolkit/receipt/${r.id}/`} aria-current={r.id === current ? 'page' : undefined}>
-          <span class="t-name">{r.data.title}</span>
-          <span class="t-line">{r.data.tag}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {shelves.map(shelf => {
+    const here = receipts.filter(r => r.data.shelf === shelf.id);
+    return here.length > 0 && (
+      <div class="shelf">
+        <h3 class="shelf-name">{shelf.name}</h3>
+        <ul class="tags">
+          {here.map(r => (
+            <li style={`--tag:${r.data.colour}`}>
+              <a href={`/toolkit/receipt/${r.id}/`} aria-current={r.id === current ? 'page' : undefined}>
+                <span class="t-name">{r.data.title}</span>
+                <span class="t-line">{r.data.tag}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
 </nav>

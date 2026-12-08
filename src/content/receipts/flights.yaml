@@ -1,0 +1,53 @@
+# The Receipt: flights. Every number has a source id (bottom of this file).
+title: Flights
+what: a flight
+item: A US airline ticket, with a checked bag
+tag: Airlines made more from your bags than their whole profit.
+colour: "#cfe8ff"
+shelf: fees
+order: 31
+checked: 2026-12-08
+
+lines:
+  - label: Bag fees US airlines collected, 2025
+    value: "$7.4 billion"
+    source: bts
+  - label: Change fees US airlines collected, 2025
+    value: "$1.1 billion"
+    source: bts
+  - label: US airlines' entire profit, 2025
+    value: "$6.0 billion"
+    source: bts
+
+charged:
+  - label: Bag fees compared with the airlines' whole profit
+    value: "bigger"
+    math: "$7.4 billion in bag fees > $6.0 billion in profit"
+  - label: When a flight attendant's hourly pay starts
+    value: "when the doors close"
+    source: npr
+  - label: Unpaid hours in a flight attendant's working day
+    value: "up to 5 or 6"
+    source: npr
+
+should:
+  label: What it should cost you
+  value: "one honest price, bag included"
+  note: Your bag isn't a luxury add-on. And the people who board you, seat you and keep you alive at 35,000 feet should be paid for every minute they work.
+
+action:
+  text: Flight attendants are fighting for pay from the moment they start working, boarding included. Stand with their union.
+  name: Association of Flight Attendants-CWA
+  url: https://www.afacwa.org/
+
+sources:
+  - id: bts
+    title: US airlines gained $6.0 billion in 2025, a decrease over 2024
+    publisher: US Bureau of Transportation Statistics
+    date: May 2026
+    url: https://www.bts.gov/newsroom/us-airlines-gained-60-billion-2025-decrease-over-2024
+  - id: npr
+    title: Flight attendants don't earn their hourly pay until aircraft doors close. Here's why
+    publisher: NPR
+    date: February 2024
+    url: https://www.npr.org/2024/02/12/1227573912

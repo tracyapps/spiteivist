@@ -1,0 +1,43 @@
+# The Receipt: EpiPen. Every number has a source id (bottom of this file).
+title: EpiPen
+what: an EpiPen
+item: EpiPen 2-Pak, two epinephrine auto-injectors
+tag: $90 in 2006. $608 ten years later. Same medicine.
+colour: "#ffe0cc"
+shelf: body
+order: 4
+topics: [health]
+checked: 2026-12-08
+
+lines:
+  - label: List price, 2006
+    value: "$90.28"
+    source: pew
+  - label: How much the price rose in ten years
+    value: "574%"
+    source: pew
+
+charged:
+  - label: List price, 2016
+    value: "$608.62"
+    source: pew
+  - label: The maker's own "cheaper" generic, 2016
+    value: "$300"
+    source: pew
+
+should:
+  label: What it should cost you
+  value: "$0"
+  note: This is the shot that keeps a kid's throat from closing. Pricing it like a luxury handbag is a choice.
+
+action:
+  text: Community health centers adjust what they charge to what you earn, and they have to serve everyone, even people who can't pay. Find one near you.
+  name: Find a health center (HRSA)
+  url: https://findahealthcenter.hrsa.gov/
+
+sources:
+  - id: pew
+    title: "Beyond EpiPen: prices of lifesaving epinephrine products soar"
+    publisher: Pew Charitable Trusts
+    date: September 2016
+    url: https://www.pewtrusts.org/en/research-and-analysis/articles/2016/09/22/beyond-epipen-prices-of-lifesaving-epinephrine-products-soar

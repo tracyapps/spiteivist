@@ -1,9 +1,12 @@
 # The Receipt: giving birth. Every number has a source id (bottom of this file).
 title: Giving birth
+what: giving birth
 item: Pregnancy, birth and postpartum care, with employer insurance
 tag: A $20,416 bill for bringing a person into the world.
 colour: "#ffe7b0"
-order: 3
+shelf: body
+order: 7
+topics: [health]
 checked: 2026-12-08
 
 lines:

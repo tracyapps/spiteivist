@@ -1,0 +1,34 @@
+# Help that works anywhere in the US. Shown on every receipt with a matching topic, whatever someone types.
+# Topics: housing, utilities, health, dental, childcare, prison, food, work (the list lives in src/content.config.ts)
+place: Anywhere in the US
+everywhere: true
+
+resources:
+  - name: "211"
+    url: https://www.211.org/
+    topics: [housing, utilities, health, dental, childcare, food]
+    note: Help paying bills, finding food and other resources near you. Dial 211, or find your local 211 online.
+  - name: Energy bill help (LIHEAP), by state
+    url: https://acf.gov/ocs/map/liheap-map-state-and-territory-contact-listing
+    topics: [utilities]
+    note: Federal money to help pay heating and cooling bills. Find your state's office here.
+  - name: Find a community health center (HRSA)
+    url: https://findahealthcenter.hrsa.gov/
+    topics: [health, dental]
+    note: They adjust fees to what you earn, and they have to serve everyone, even people who can't pay.
+  - name: Find low-cost dental care (HRSA)
+    url: https://www.hrsa.gov/oral-health/how-to-find-dental-care
+    topics: [dental]
+    note: Health centers, dental schools and other places that charge less.
+  - name: Help paying for child care (ChildCare.gov)
+    url: https://childcare.gov/
+    topics: [childcare]
+    note: What your state offers to help pay for child care.
+  - name: Tenant Union Federation
+    url: https://tenantfederation.org/
+    topics: [housing]
+    note: Tenant unions across the country. Organizing with your neighbors? Reach out.
+  - name: Worth Rises
+    url: https://worthrises.org/
+    topics: [prison]
+    note: Fighting the companies that profit from incarceration, including what families pay to stay in touch.
