@@ -116,6 +116,69 @@ Every batch wrote its own rejections with links. The pattern:
 - **A tag could contradict itself.** `access: sober` and `tag: no-abstinence` could sit on one card. The
   build now refuses that combination and names the file.
 
+## What this round did not cover
+
+Fourteen research batches wrote **185 distinct listings; 182 of them are live.** Seven organizations were
+caught by two batches at once (Covenant House, Trans Lifeline, Lifeline, National Bail Out, The Bail
+Project, EWOC, Legal Action of Wisconsin) and a handful more arrived under two different names (the LSC
+legal-aid finder, the homeless-clinic directory, the NDRN P&A finder, the diaper-bank finder). Each time
+the better-written file was kept. Nothing a batch found was thrown away without a twin on the list, and
+every draft is still in its batch folder under `.research/inbox/`.
+
+Every batch returned usable work and none failed. But three kinds of gap are worth naming plainly,
+because they are the difference between "the list is done" and "the list is honest".
+
+**1. Searched, and there is nothing national to list.** The batch reports say so with links:
+
+- A national paratransit or bus-pass program — paratransit is run by each transit agency.
+- A national SSI/SSDI appeals organization — the P&As handle service denials.
+- A national Native, Latino or Asian-serving food program that takes requests from individuals. The
+  Native ones are tribal-local or funder-only. **This is the biggest hole in the food list.**
+- Medically tailored meals — only local providers, so: a batch for a city, not the country.
+
+**2. On the assignment, but blocked or out of room.** A second pass would get these:
+
+- EveryoneOn, human-I-T, Air Charity Network, Patient AirLift, Rebuilding Together — bot walls or the
+  count cap in the disability batch.
+- Al Otro Lado, CAIR Coalition, AAJC — the legal and immigration batch ran out of time verifying
+  service area, phone and a 12-month date. They are live and public; they are just not verified.
+
+**3. On the assignment and simply not done.** No batch reported on these, so nothing on the page stands
+in for them:
+
+- Peer respite and warmlines (health).
+- Post-conviction and habeas help for people already inside (prison).
+- Prison visitation, and programmes that get kids to see a parent (prison).
+- South Asian, Black and immigrant-specific domestic violence programmes. StrongHearts covers Native
+  survivors and the Deaf Hotline covers Deaf survivors; the rest are missing.
+- Copwatch and street-level know-your-rights training (organizing).
+- Day centres, storage, showers and a mailing address for people sleeping outside. Housing has 24
+  listings and almost none of them is this.
+
+**And four categories are thin because the country is thin, not because a batch skipped them:** child
+care (3), phone and internet (2), mutual aid (4), veterans (5). Child care help is mostly county-level;
+there is no national door to knock on.
+
+| Batch | Asked for | Wrote | Live |
+| --- | --- | --- | --- |
+| Food | 12 | 11 | 11 |
+| Housing and utilities | 12 | 13 | 12 |
+| Health, dental, mental health | 12 | 13 | 13 |
+| Prison and reentry | 12 | 13 | 13 |
+| Legal and immigration | 12 | 12 | 10 |
+| Money, benefits, work | 11 | 13 | 13 |
+| Abortion, pregnancy, gender care | 12 | 13 | 12 |
+| Harm reduction, sex work | 10 | 11 | 11 |
+| Disability, transport, internet | 11 | 13 | 13 |
+| Violence, youth, family, elders, veterans | 12 | 14 | 14 |
+| Organizing and mutual aid | 10 | 10 | 10 |
+| Milwaukee | 20 | 24 | 24 |
+| Wisconsin | 15 | 18 | 18 |
+| Chicago | 12 | 14 | 14 |
+
+The food batch is the only one under its own target, and it says why: everything else on its list was
+closed, undated, a volunteer-logistics operation, or a funnel that doesn't reach a person.
+
 ## Keeping it going
 
 - Batch size of 20–25 is right. Every batch above that produced at least one duplicate and one wrong
