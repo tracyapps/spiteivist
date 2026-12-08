@@ -193,12 +193,31 @@ const confetti = () => {
   setTimeout(() => box.remove(), 3000);
 };
 const restoreB = document.getElementById('restore-bin');
+const lightB = document.getElementById('light-bin');
+const binWin = document.getElementById('w-bin');
+let lit = false;   // is the Dustbin of History on fire?
 const drawBin = () => {
-  binLabel.textContent = dumped.length ? `Dustbin of History (${dumped.length})` : 'Dustbin of History';
-  binBody.textContent = dumped.length
-    ? `Contains: ${dumped.map(nameOf).join(', ')}. Never emptying it.`
-    : 'Empty. For now. Drag a beige .exe in here, or open one and send it.';
+  binLabel.textContent = lit ? 'Dustbin of History (on fire)' : dumped.length ? `Dustbin of History (${dumped.length})` : 'Dustbin of History';
+  binBody.textContent = lit
+    ? `Contains: ${dumped.map(nameOf).join(', ')}. Burning, as it should be.`
+    : dumped.length
+      ? `Contains: ${dumped.map(nameOf).join(', ')}.`
+      : 'Empty. For now. Drag a beige .exe in here, or open one and send it.';
   restoreB.hidden = !dumped.length;
+  lightB.hidden = !dumped.length || lit;
+};
+// light it on fire: flames come out of the bin icon and its window looks charred (styles: .bin.lit, #w-bin.charred)
+const setLit = (on, { quiet = false } = {}) => {
+  lit = on;
+  bin.classList.toggle('lit', on);
+  binWin.classList.toggle('charred', on);
+  remember.set('lit', on);
+  drawBin();
+  if (on && !quiet) {
+    bin.classList.remove('wobble'); void bin.offsetWidth; bin.classList.add('wobble');
+    say('The Dustbin of History is on fire.');
+    if (binWin.contains(document.activeElement) || document.activeElement === document.body) restoreB.focus();
+  }
 };
 // quiet: put it straight in the bin with no animation or announcement (used when restoring a visitor's desktop)
 const dump = (key, { quiet = false } = {}) => {
@@ -217,7 +236,16 @@ const dump = (key, { quiet = false } = {}) => {
   if (!left) setTimeout(() => { open('w-purged'); confetti(); }, 500); else bin.focus();
 };
 remember.get('binned', []).forEach(key => dump(key, { quiet: true }));
+if (remember.get('lit') && dumped.length) setLit(true, { quiet: true });
 document.addEventListener('click', e => { const d = e.target.closest('[data-dump]'); if (d) dump(d.dataset.dump); });
+lightB.addEventListener('click', () => setLit(true));
+// "Light the bin on fire" from the all-uninstalled window: open the bin so they can watch
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-light]')) return;
+  document.getElementById('w-purged').hidden = true;
+  open('w-bin');
+  setLit(true);
+});
 
 // dragging an .exe onto the bin (a bonus: every .exe can also be opened and sent with a button)
 junk.forEach(icon => {
@@ -249,6 +277,7 @@ junk.forEach(icon => {
 const restore = () => {
   dumped.length = 0;
   remember.set('binned', []);
+  setLit(false, { quiet: true });
   junk.forEach(i => { i.classList.remove('gone'); i.parentElement.hidden = false; });
   drawBin();
   document.getElementById('w-purged').hidden = true;

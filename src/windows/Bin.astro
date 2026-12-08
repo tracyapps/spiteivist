@@ -4,9 +4,9 @@ import Window from '../components/os/Window.astro';
 <Window id="w-bin" title="Dustbin of History" x={0.52} y={0.4} suggest={false}>
   <div class="body">
     <p id="bin-body">Empty. For now. Drag a beige .exe in here, or open one and send it.</p>
-    <div class="row"><button class="b alt" type="button" id="restore-bin" hidden>Fish them out for another go</button></div>
+    <div class="row"><button class="b red" type="button" id="light-bin" hidden>Light it on fire</button><button class="b alt" type="button" id="restore-bin" hidden>Fish them out for another go</button></div>
   </div>
 </Window>
 <Window id="w-purged" title="System update" x={0.3} y={0.2} colour="var(--sun)" suggest={false}>
-  <div class="body"><h3>All of them, uninstalled.</h3><p>Will we ever empty the bin? No. They stay in there where everyone can see them. Now go build something better.</p><div class="row"><button class="b" type="button" data-open="w-act">Take action</button><button class="b alt" type="button" id="restore">Reset the desktop</button></div></div>
+  <div class="body"><h3>All of them, uninstalled.</h3><p>Will we ever just empty the bin? No. We set it on fire, where everyone can watch. Then we go build something better.</p><div class="row"><button class="b red" type="button" data-light>Light the bin on fire</button><button class="b" type="button" data-open="w-act">Take action</button><button class="b alt" type="button" id="restore">Reset the desktop</button></div></div>
 </Window>

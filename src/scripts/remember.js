@@ -8,6 +8,7 @@
     "spiteos"         the settings, only when the answer is "yes":
       wallpaper   the wallpaper they picked, and their make-your-own settings
       binned      which .exe files went in the Dustbin of History
+      lit         whether they set the Dustbin of History on fire
       calm        Pause motion, if they changed it (otherwise their device setting decides)
       actions     which Take action boxes they ticked
       player      which episode SpiteBox was on, and how far in

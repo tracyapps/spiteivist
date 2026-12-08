@@ -78,7 +78,7 @@ button{font:inherit;color:inherit}
 .ico.gone{animation:suck .45s ease-in forwards}
 @keyframes suck{to{transform:scale(0) rotate(180deg);opacity:0}}
 .sys span{background:#e9e1cf;font-family:ui-monospace,Menlo,monospace}
-.bin{position:absolute;right:20px;bottom:20px;z-index:3;width:auto;min-width:120px}
+.bin{position:absolute;right:20px;bottom:20px;z-index:3;width:140px}
 .bin.over{background:rgba(255,255,255,.45);border-color:var(--ink)}
 .bin.wobble svg{animation:wob .5s}
 @keyframes wob{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
@@ -199,7 +199,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--ink);cursor:pointer;
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 
 /* ---------- junk drawer: the .exe files wait near the bin ---------- */
-.junk{position:absolute;right:150px;bottom:16px;display:flex;gap:6px;z-index:2}
+.junk{position:absolute;right:172px;bottom:16px;display:flex;gap:6px;z-index:2}
 
 /* ---------- wallpaper app ---------- */
 #w-paper{--c:var(--sky);width:min(640px,calc(100% - 32px))}
@@ -319,3 +319,29 @@ textarea{min-height:120px;resize:vertical}
 @keyframes toast-in{from{transform:translate(-50%,30px);opacity:0}}
 /* lift the icon column above open windows while one of its tooltips is showing */
 .icons:has(.has-tip:hover, .has-tip:focus-visible, .tip:hover){z-index:450}
+
+/* ---------- the Dustbin of History, on fire ---------- */
+.bin .flames{display:none}
+.bin.lit .flames{display:block;position:absolute;left:50%;top:-14px;width:58px;margin-left:-29px;pointer-events:none}
+.bin.lit .flames svg{width:58px;height:auto;filter:none}
+.bin.lit > svg rect{transform-box:fill-box;transform-origin:0 100%;transform:translate(-4px,-2px) rotate(-24deg)}   /* the lid knocked askew */
+.f{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.f2{animation-duration:.4s;animation-delay:-.15s}
+.f3{animation-duration:.33s;animation-delay:-.3s}
+@keyframes flick{from{transform:scale(1,.86) skewX(-3deg)}to{transform:scale(1.04,1.06) skewX(3deg)}}
+.ember{animation:ember 1.6s ease-out infinite;opacity:0}
+.e2{animation-delay:.5s}
+.e3{animation-delay:1s}
+@keyframes ember{0%{opacity:0;transform:translateY(18px)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.calm .ember{opacity:1}
+
+/* its window, charred: sooty title bar, scorched edges (text stays on the light middle, AA contrast) */
+#w-bin.charred{border-color:#1a0f0a;background:radial-gradient(120% 95% at 45% 38%, var(--paper) 45%, #ecdcc0 60%, #c9975f 78%, #7a4524 92%, #2b1a12 100%);box-shadow:8px 8px 0 var(--ink),inset 0 0 22px rgba(60,28,10,.55)}
+#w-bin.charred .x{color:var(--ink)}
+#w-bin.charred .x:hover{color:#fff}
+#w-bin.charred .bar{--c:#2b1a12;color:#fff;background:linear-gradient(180deg,#3a2418,#1d120c);border-bottom-color:#1a0f0a}
+#w-bin.charred .bar::after{content:"";position:absolute;inset:0 0 auto;height:52px;border-radius:9px 9px 0 0;pointer-events:none;
+  background:radial-gradient(circle at 12% 30%, rgba(255,122,31,.45) 0 3px, transparent 4px),radial-gradient(circle at 63% 70%, rgba(255,214,10,.4) 0 2px, transparent 3px),radial-gradient(circle at 86% 20%, rgba(255,69,69,.4) 0 2px, transparent 3px)}
+#w-bin.charred::before{content:"";position:absolute;inset:auto 10px -3px 10px;height:16px;pointer-events:none;
+  background:radial-gradient(circle at 8% 100%, #1a0f0a 0 9px, transparent 10px),radial-gradient(circle at 31% 100%, #1a0f0a 0 6px, transparent 7px),radial-gradient(circle at 57% 100%, #1a0f0a 0 11px, transparent 12px),radial-gradient(circle at 84% 100%, #1a0f0a 0 7px, transparent 8px)}
+#w-bin.charred .bar{position:relative}
