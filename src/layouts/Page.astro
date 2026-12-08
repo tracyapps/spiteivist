@@ -2,9 +2,12 @@
 /*
   The layout for every page that opens inside SpiteOS's browser window
   (toolkit, network, episodes, zines, plain pages). Each one also works on its own at its real address.
+  On phones it opens full screen like an app, with the phone's status bar, shade and buttons (PhoneTop, PhoneNav).
   Pages import their own fonts (src/fonts/) and styles (src/styles/).
 */
 import site from '../data/site.json';
+import PhoneTop from '../components/os/PhoneTop.astro';
+import PhoneNav from '../components/os/PhoneNav.astro';
 import '../styles/standalone.scss';
 
 interface Props {
@@ -34,11 +37,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <slot name="head" />
 </head>
 <body>
+  <PhoneTop title={title} />
   <nav class="standalone" aria-label="Site">
     <a href={`/?open=${encodeURIComponent(Astro.url.pathname)}`}>Open this page in SpiteOS</a>
     <span>{site.domain}{Astro.url.pathname}</span>
   </nav>
   <slot />
+  <PhoneNav />
   <script>
     import '../scripts/bridge.js';
   </script>

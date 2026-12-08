@@ -10,6 +10,10 @@
     data-page="/toolkit/" data-title="…"   open a site page in the browser window
     data-chair="zine" data-about="…"       open Pull up a chair (see chair.js)
 
+  On phones (760px wide or less) the desktop is a home screen: each window opens full screen like an app,
+  site pages open as themselves (normal links), and the phone's back button or the Back button in
+  the button bar (phone.js) closes the app on top. See "phones" below.
+
   What a visitor changes (wallpaper, binned .exe files, Pause motion...) is remembered in their own
   browser by remember.js.
 */
@@ -67,6 +71,39 @@ const keepIn = w => {
 };
 let resizing;
 window.addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => desk.querySelectorAll('.win:not([hidden])').forEach(keepIn), 120); });
+/* ---------- phones: every window opens full screen, like an app ----------
+   apps     the windows open on the phone, newest last (the one on top is the one you see)
+   history  opening the first app adds one step to the browser's history, so the phone's own back gesture
+            (and the Back button in the button bar) closes the app instead of leaving the site.
+   inert    while an app is open, everything under it is skipped by the keyboard and screen readers. */
+const phone = () => !wide.matches;
+const apps = [];
+const homeScreen = [...desk.querySelectorAll('[data-home-screen]')];
+const phTitle = document.querySelector('[data-ph-title]');
+let skipPop = false;   // true while we step back through history ourselves
+const drawApps = () => {
+  const on = phone() && apps.length > 0;
+  const top = on ? document.getElementById(apps[apps.length - 1]) : null;
+  desk.querySelectorAll('.win').forEach(w => { w.inert = on && w !== top; });
+  homeScreen.forEach(el => { el.inert = on; });
+  root.classList.toggle('app-open', on);
+  if (phTitle) phTitle.textContent = top ? top.querySelector('.bar h2').textContent : phTitle.dataset.home;
+  window.dispatchEvent(new CustomEvent('spite:apps', { detail: on ? apps.length : 0 }));
+};
+const rememberApp = id => {
+  const i = apps.indexOf(id);
+  if (i > -1) apps.splice(i, 1);
+  // one history step for all the apps; it remembers the one on top (start.js reopens it if the page reloads)
+  if (!apps.length && !history.state?.spiteApp) history.pushState({ spiteApp: id }, '');
+  else history.replaceState({ spiteApp: id }, '');
+  apps.push(id);
+};
+const forgetApp = w => {
+  const i = apps.indexOf(w.id);
+  if (i > -1) apps.splice(i, 1);
+  return i > -1;
+};
+
 const open = (id, { focus = true, from = null } = {}) => {
   const w = document.getElementById(id);
   if (!w) return;
@@ -75,14 +112,37 @@ const open = (id, { focus = true, from = null } = {}) => {
   if (!wasOpen) { place(w); w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
   front(w);
   if (from) opener[id] = from;
+  if (phone()) { rememberApp(id); drawApps(); w.scrollTop = 0; }
   if (focus) w.querySelector('.x').focus();
-  if (focus && !wide.matches) w.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
 };
-const close = w => {
+// fromHistory: the browser's back already took the history step (see popstate below)
+const close = (w, { fromHistory = false } = {}) => {
   w.hidden = true;
+  const wasApp = forgetApp(w);
+  if (wasApp && !fromHistory && !apps.length && history.state?.spiteApp) { skipPop = true; history.back(); }
+  drawApps();
+  const top = apps.length ? document.getElementById(apps[apps.length - 1]) : null;
+  if (top) { top.querySelector('.x').focus(); return; }
   const back = opener[w.id];
   if (back && document.contains(back) && back.offsetParent) back.focus(); else desk.focus();
 };
+// the phone's back (or the Back button): close the app on top; keep a history step if more apps are still open
+window.addEventListener('popstate', () => {
+  if (skipPop) { skipPop = false; return; }
+  if (!apps.length) return;
+  close(document.getElementById(apps[apps.length - 1]), { fromHistory: true });
+  if (apps.length) history.pushState({ spiteApp: apps[apps.length - 1] }, '');
+});
+// Home (in the button bar): close every app
+window.addEventListener('spite:home', () => {
+  desk.querySelectorAll('.win:not([hidden])').forEach(w => { w.hidden = true; });
+  apps.length = 0;
+  if (history.state?.spiteApp) { skipPop = true; history.back(); }
+  drawApps();
+  window.scrollTo(0, 0);
+  desk.focus();
+});
+wide.addEventListener('change', drawApps);
 
 /* ---------- the browser window: site pages open here, full page ---------- */
 const bw = document.getElementById('w-browser');
@@ -144,11 +204,17 @@ window.addEventListener('message', e => {
 });
 
 /* ---------- clicks and keys anywhere on the desktop ---------- */
+// a ctrl/cmd/shift-click on a link still opens it in a new tab, as usual
+const newTab = (e, el) => el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]');
-  if (o && !o.dataset.dragged) open(o.dataset.open, { from: o });
+  if (o && !newTab(e, o)) { e.preventDefault(); if (!o.dataset.dragged) open(o.dataset.open, { from: o }); }
   const p = e.target.closest('[data-page]');
-  if (p) browse(p.dataset.page, { from: p, title: p.dataset.title });
+  if (p && !newTab(e, p)) {
+    e.preventDefault();
+    if (phone()) location.href = p.dataset.page;   // phones: the page opens full screen, as itself
+    else browse(p.dataset.page, { from: p, title: p.dataset.title });
+  }
   const x = e.target.closest('.x');
   if (x) close(x.closest('.win'));
 });
@@ -168,6 +234,7 @@ desk.querySelectorAll('.bar').forEach(bar => {
   });
   bar.addEventListener('pointermove', e => {
     if (!bar.hasPointerCapture(e.pointerId)) return;
+    w.dataset.moved = '1';
     w.style.left = Math.max(-w.offsetWidth + 80, Math.min(desk.clientWidth - 80, ox + e.clientX - sx)) + 'px';
     w.style.top = Math.max(0, Math.min(desk.clientHeight - 50, oy + e.clientY - sy)) + 'px';
   });
@@ -289,6 +356,6 @@ document.getElementById('restore').addEventListener('click', restore);
 restoreB.addEventListener('click', restore);
 
 export const spite = {
-  open, close, browse, say, calm, wide, desk, frame, dumped,
+  open, close, browse, place, say, calm, wide, phone, desk, frame, dumped,
   current: () => (hi > -1 ? { path: hist[hi], title: titles[hist[hi]] } : null),
 };

@@ -1,0 +1,84 @@
+{
+  "_about": "Words and extra menu items for the phone version of the site (screens 760px wide or less). See README: 'On phones'.",
+  "menu": "Menu",
+  "back": "Back",
+  "home": "Home",
+  "close": "Close",
+  "shadeTitle": "Menu",
+  "pullHint": "Pull down or tap for the menu",
+  "settings": "Quick settings",
+  "wallpaper": "Wallpaper",
+  "searchLabel": "Search SpiteOS",
+  "searchHint": "Apps, pages and kinds of help. What you type stays on this page.",
+  "noResults": "Nothing by that name yet. Try one short word.",
+  "helpPrefix": "Find help: ",
+  "widgetLink": "Look for the helpers",
+  "widgetNote": "Find help near you, checked by people.",
+  "dockLabel": "Legacy software and the Dustbin of History",
+  "more": [
+    {
+      "label": "The Helpers",
+      "page": "/helpers/"
+    },
+    {
+      "label": "The Receipt",
+      "page": "/toolkit/receipt/"
+    },
+    {
+      "label": "Network",
+      "page": "/network/"
+    },
+    {
+      "label": "Zines",
+      "page": "/zines/"
+    },
+    {
+      "label": "About",
+      "page": "/about/"
+    }
+  ],
+  "findOnly": [
+    {
+      "label": "Tell us about a helper",
+      "page": "/helpers/add/",
+      "words": "add suggest submit new helper"
+    },
+    {
+      "label": "How the Helpers list works",
+      "page": "/helpers/rules/",
+      "words": "rules tags marks removed"
+    },
+    {
+      "label": "Podcast RSS feed",
+      "page": "/podcast/feed.xml",
+      "words": "rss podcast feed subscribe"
+    }
+  ],
+  "helpWords": {
+    "_about": "Extra words the menu search knows for each kind of help (ids from src/data/helpers.yaml). Add the words people actually type.",
+    "food": "hungry pantry groceries meals snap ebt",
+    "housing": "rent eviction homeless tenant landlord home",
+    "utilities": "power electric heat gas water shutoff",
+    "health": "doctor clinic medical sick hospital",
+    "dental": "dentist tooth",
+    "childcare": "daycare kids children",
+    "prison": "jail bail incarcerated parole",
+    "work": "job union wages boss",
+    "mental-health": "therapy counseling crisis suicide depression",
+    "repro": "abortion birth control contraception",
+    "gender-care": "trans hrt hormones",
+    "harm-reduction": "narcan naloxone drugs needles overdose",
+    "legal": "lawyer court attorney",
+    "immigration": "ice deportation asylum visa",
+    "dv-safety": "abuse violence shelter",
+    "money": "cash benefits bills",
+    "disability": "disabled access",
+    "transport": "bus ride car transit",
+    "internet": "phone wifi",
+    "pregnancy": "pregnant baby diapers formula",
+    "education": "school college class",
+    "youth": "teen runaway kids",
+    "elders": "seniors elderly",
+    "veterans": "military vets"
+  }
+}

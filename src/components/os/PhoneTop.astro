@@ -1,0 +1,92 @@
+---
+/*
+  Phones only (760px wide or less): the status bar at the top, and the "shade" that pulls down from it.
+  The shade is the phone's menu: the date, quick settings (Motion, Remember, Wallpaper), a search, and every place to go.
+  Words and extra menu items: src/data/phone.json. Menu items: src/data/nav.json. Look: src/styles/phone.scss.
+  Behaviour (pull down, close, search, switches): src/scripts/phone.js.
+
+    home   true on the home screen (src/pages/index.astro): apps open right there instead of loading the page again
+    title  the name shown in the status bar (the page's title on inner pages)
+*/
+import site from '../../data/site.json';
+import nav from '../../data/nav.json';
+import desktop from '../../data/desktop.json';
+import phone from '../../data/phone.json';
+import { settings } from '../../lib/helpers';
+import { icon } from '../../lib/icons';
+import { hrefFor, homeAttrs } from '../../lib/phone';
+import '../../fonts/os.js';
+import '../../styles/phone.scss';
+
+interface Props { home?: boolean; title?: string }
+const { home = false, title = 'SpiteOS' } = Astro.props;
+const attrs = (a: any) => (home ? homeAttrs(a) : {});
+const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// the shade's menu: the menu bar items, then the extras in phone.json (skipping any already listed)
+const menu = [...nav];
+for (const m of phone.more) if (!menu.some(n => n.label === m.label)) menu.push(m);
+
+// everything the search can find: apps, menu items, extra pages, and each kind of help in The Helpers
+type Find = { label: string; href: string; words: string; attrs: Record<string, any> };
+const finds: Find[] = [];
+const add = (a: any, words = '') => {
+  if (finds.some(f => f.label === a.label)) return;
+  finds.push({ label: a.label, href: a.href ?? hrefFor(a), words: clean(`${a.label} ${words}`), attrs: a.href ? {} : attrs(a) });
+};
+desktop.icons.forEach(i => add(i, i.icon));
+menu.forEach(m => add(m));
+phone.findOnly.forEach(f => add(f, f.words));
+const helpWords = phone.helpWords as Record<string, string>;
+settings.categories.forEach((c: { id: string; label: string }) => add({ label: phone.helpPrefix + c.label, href: `/helpers/?kind=${c.id}` }, `help helpers ${helpWords[c.id] ?? ''}`));
+add({ label: phone.wallpaper, window: 'w-paper' }, 'background colour color');
+
+const chevron = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<button class="ph-top" type="button" data-shade-open aria-controls="ph-shade" aria-expanded="false" aria-haspopup="dialog" title={phone.pullHint}>
+  <span class="ph-app"><Fragment set:html={icon('spite-bottle')} /><span data-ph-title data-home={title}>{title}</span></span>
+  <span class="ph-grab" aria-hidden="true"></span>
+  <span class="ph-right"><span class="ph-menu">{phone.menu}<Fragment set:html={chevron} /></span><span class="ph-clock" data-ph-clock aria-hidden="true"></span></span>
+</button>
+
+<dialog class="ph-shade" id="ph-shade" aria-labelledby="ph-shade-t">
+  <div class="ph-sheet" tabindex="-1" autofocus>
+    <header class="ph-head">
+      <h2 class="sr" id="ph-shade-t">{phone.shadeTitle}</h2>
+      <p class="ph-wm" aria-hidden="true"><b>{site.wordmark.bold}</b><span>{site.wordmark.thin}</span></p>
+      <p class="ph-tag">{site.wordmark.tagline}</p>
+      <p class="ph-when" aria-hidden="true"><span data-ph-time></span><span data-ph-date></span></p>
+    </header>
+
+    <section class="ph-quick" aria-label={phone.settings}>
+      <button class="ph-tile" type="button" role="switch" aria-checked="true" data-ph-motion><span class="ph-dot" aria-hidden="true"></span>{site.motionSwitch}</button>
+      <button class="ph-tile" type="button" role="switch" aria-checked="false" data-ph-remember><span class="ph-dot" aria-hidden="true"></span>{site.memory.switch}</button>
+      <a class="ph-tile" href="/?window=w-paper" {...attrs({ window: 'w-paper' })}><Fragment set:html={icon('wallpaper')} />{phone.wallpaper}</a>
+    </section>
+
+    <form class="ph-search" role="search" data-ph-search>
+      <label for="ph-q">{phone.searchLabel}</label>
+      <input id="ph-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="ph-q-hint">
+      <p class="ph-hint" id="ph-q-hint">{phone.searchHint}</p>
+      <p class="ph-count" role="status" aria-live="polite" data-ph-count data-none={phone.noResults}></p>
+      <ul class="ph-list ph-found" data-ph-found hidden>
+        {finds.map(f => <li data-words={f.words} hidden><a href={f.href} {...f.attrs}>{f.label}</a></li>)}
+      </ul>
+    </form>
+
+    <nav class="ph-nav-list" aria-label={phone.shadeTitle} data-ph-menu>
+      <ul class="ph-list">
+        <li><a href="/">{phone.home}</a></li>
+        {menu.map(m => <li><a href={hrefFor(m)} {...attrs(m)}>{m.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <p class="ph-foot">{site.footer[0]} <span>{site.footer[1]}</span></p>
+
+    <button class="ph-close" type="button" data-shade-close><span class="ph-grab" aria-hidden="true"></span>{phone.close}</button>
+  </div>
+</dialog>
+
+<script>
+  import '../../scripts/phone.js';
+</script>

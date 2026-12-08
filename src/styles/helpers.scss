@@ -197,3 +197,45 @@
 .contact legend{float:left;width:100%}
 .contact legend + *{clear:both}
 .h-foot .take{margin-top:16px;font-size:15px}
+
+/* ---------- phones (760px or less): the list is long, so get to it fast and back to the search easily ---------- */
+.to-find{display:none}
+@media (max-width:760px){
+  /* a shorter hero, so the search is on the first screen */
+  .h-hero{padding-block:22px 26px}
+  .h-hero h1{font-size:clamp(48px,15vw,72px)}
+  .h-hero .rogers{margin-top:10px}
+  .h-hero blockquote p{font-size:20px}
+  .h-hero .tape{margin-top:18px;padding:12px 16px;font-size:16px}
+  .h-find{padding-top:22px}
+  .h-form{padding:16px;border-radius:14px;margin-bottom:22px}
+  .h-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .field label{font-size:17px;margin-bottom:4px}
+  .h-actions{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+  .h-actions .btn{padding:14px 12px;font-size:20px;text-align:center}
+
+  /* jump links: one row that scrolls sideways instead of a wall of 30 places */
+  .jump{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));
+    padding:4px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px) 48px;
+    mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+  .jump span{flex:none}
+  .jump a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+
+  /* cards: same card, a little less padding and a smaller name */
+  .h-group > h2{font-size:34px;margin-bottom:14px}
+  .h-list{gap:16px}
+  .helper article{padding:18px 16px 14px}
+  .helper h3{font-size:23px;padding-right:84px}
+  .badge{font-size:14px;padding:5px 10px}
+
+  /* back to the search: rides along the bottom of the list, above the phone's button bar */
+  .to-find{display:flex;align-items:center;gap:8px;position:sticky;z-index:5;bottom:calc(var(--ph-nav, 0px) + env(safe-area-inset-bottom) + 12px);
+    width:fit-content;margin:16px 0 0 auto;min-height:48px;padding:10px 18px;border:3px solid var(--ink);border-radius:999px;background:var(--marigold);color:var(--ink);
+    box-shadow:0 5px 0 var(--ink);font:900 16px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+  .to-find::before{content:"↑";font-size:18px}
+
+  /* one helper's own page: the side box goes under the card */
+  .h-one{grid-template-columns:minmax(0,1fr)}
+  .facts-list{grid-template-columns:minmax(0,1fr);gap:4px}
+  .facts-list dd{margin-bottom:10px}
+}

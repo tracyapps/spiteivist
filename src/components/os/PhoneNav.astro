@@ -1,0 +1,25 @@
+---
+/*
+  Phones only: the old-school button bar along the bottom. Back, Home, Menu.
+  Buttons instead of swipes, so nothing fights the phone's own swipe-up and swipe-back gestures.
+    Back  closes the app on top, or goes back a page (same as the phone's own back)
+    Home  the home screen: a real link to /
+    Menu  opens the same menu as pulling down the top bar (easier to reach with a thumb)
+  Words: src/data/phone.json. Look: src/styles/phone.scss. Behaviour: src/scripts/phone.js.
+*/
+import phone from '../../data/phone.json';
+---
+<nav class="ph-nav" aria-label="Phone buttons">
+  <button type="button" data-ph-back>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 4 L6 12 L17 20 Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>
+    <span>{phone.back}</span>
+  </button>
+  <a class="ph-home" href="/" data-ph-home>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <span>{phone.home}</span>
+  </a>
+  <button type="button" data-shade-open aria-controls="ph-shade" aria-expanded="false" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7 H19 M5 12 H19 M5 17 H19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <span>{phone.menu}</span>
+  </button>
+</nav>

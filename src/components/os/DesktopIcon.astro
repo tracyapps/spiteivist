@@ -7,7 +7,11 @@ interface Props { item: Action & { label: string; icon: string; site?: string } 
 const { item } = Astro.props;
 const host = item.site ? new URL(item.site).host.replace(/^www\./, '') : null;
 const tipId = host ? `tip-${host.replace(/[^a-z0-9]/gi, '-')}` : undefined;
+// icons for site pages are real links: on laptops SpiteOS opens them in its browser window (spiteos.js),
+// on phones they open the page itself, full screen, like an app
+const Tag = item.page ? 'a' : 'button';
+const tagAttrs = item.page ? { href: item.page } : { type: 'button' };
 // "manifesto.txt" can break before ".txt" on narrow screens
 const label = item.label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\./g, '<wbr>.');
 ---
-<div role="listitem" class="ico-wrap"><button class:list={['ico', { 'has-tip': host }]} type="button" {...actionAttrs(item)} data-site={item.site} aria-describedby={tipId}><Fragment set:html={icon(item.icon)} /><span set:html={label} /></button>{host && <span class="tip" id={tipId} role="tooltip"><b>{host}</b> External site. Opens a window about it first.</span>}</div>
+<div role="listitem" class="ico-wrap"><Tag class:list={['ico', { 'has-tip': host }]} {...tagAttrs} {...actionAttrs(item)} data-site={item.site} aria-describedby={tipId}><Fragment set:html={icon(item.icon)} /><span set:html={label} /></Tag>{host && <span class="tip" id={tipId} role="tooltip"><b>{host}</b> External site. Opens a window about it first.</span>}</div>

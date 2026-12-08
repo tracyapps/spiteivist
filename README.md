@@ -51,6 +51,9 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Plain pages (About…)               | `src/content/pages/<page>.mdx`              |
 | Wallpapers (image files)           | `public/wallpapers/` + `src/data/wallpapers.json` |
 | Colours, type, layout              | `src/styles/*.scss`                         |
+| Phone version: menu words, extra menu items | `src/data/phone.json`              |
+| Phone version: status bar + pull-down menu, bottom buttons | `src/components/os/PhoneTop.astro`, `PhoneNav.astro` |
+| Phone version: look, behaviour     | `src/styles/phone.scss` (bars, menu), end of `src/styles/spiteos.scss` (home screen, apps), `src/scripts/phone.js` |
 | Cloudflare settings                | `wrangler.jsonc`                            |
 | Form → email handler               | `worker/chair.js` (routes in `worker/index.js`) |
 | The Helpers' forms, inbox, daily digest | `worker/helpers.js`                    |
@@ -115,6 +118,17 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 **Add a zine block.** Make `src/components/zine/MyBlock.astro`. Every zine can then use `<MyBlock>`. More in `src/components/zine/README.md`.
 
 **A page with its own wild layout.** Make `src/pages/my-page.astro` and write it like an HTML page. Wrap it in `<Page title="…">` (from `src/layouts/Page.astro`) so it works inside SpiteOS.
+
+## On phones
+
+Screens 760px wide or less get SpiteOS as a phone instead of a desktop:
+
+- **Home screen.** The desktop icons become app icons (four across). A widget at the top points to The Helpers. The beige .exe files and the Dustbin of History sit in a dock along the bottom, and can still be dragged into the bin.
+- **Apps.** Desktop windows (Welcome, SpiteBox, manifesto.txt…) open full screen. Site pages (Toolkit, The Helpers…) open as themselves, like any website, so nothing is squeezed into a frame. The .exe errors pop up as alerts.
+- **Status bar.** Tap it or pull it down for the menu: the date, quick settings (Motion, Remember, Wallpaper), a search of every app, page and kind of help (nothing typed leaves the page), and the menu from `src/data/nav.json` plus the extras in `src/data/phone.json` → `more`.
+- **Buttons.** Back, Home, Menu along the bottom, old-school. No swipe-up, so nothing fights the phone's own gestures. The phone's own back gesture also closes the app on top.
+
+Desktops are unchanged. Every page that uses `src/layouts/Page.astro` gets the phone parts for free.
 
 ## How pages talk to the desktop
 
