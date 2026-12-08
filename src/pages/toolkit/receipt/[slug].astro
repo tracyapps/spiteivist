@@ -1,0 +1,67 @@
+---
+/*
+  /toolkit/receipt/<thing>/ : one printed receipt.
+  The words and numbers come from src/content/receipts/<thing>.yaml.
+  Print and share buttons appear only when JavaScript runs (src/scripts/receipt.js); the page works without them.
+*/
+import { getCollection } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import Receipt from '../../../components/receipt/Receipt.astro';
+import Picker from '../../../components/receipt/Picker.astro';
+import site from '../../../data/site.json';
+import '../../../fonts/receipt.js';
+import '../../../styles/toolkit.scss';
+import '../../../styles/receipt.scss';
+
+export async function getStaticPaths() {
+  const receipts = await getCollection('receipts');
+  return receipts.map(receipt => ({ params: { slug: receipt.id }, props: { receipt } }));
+}
+const { receipt } = Astro.props;
+const r = receipt.data;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Page title={`The Receipt: ${r.title}`} description={`What should ${r.title.toLowerCase()} actually cost? ${r.tag}`}>
+  <a class="skip" href={`#${receipt.id}-item`}>Skip to the receipt</a>
+  <main>
+    <section class="r-hero small" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/toolkit/">Toolkit</a> <span aria-hidden="true">/</span> <a href="/toolkit/receipt/">The Receipt</a> <span aria-hidden="true">/</span> <span aria-current="page">{r.title}</span></nav>
+        <h1 id="h1">What should {r.title.toLowerCase()} <span class="paint">actually cost?</span></h1>
+      </div>
+    </section>
+
+    <section class="band till">
+      <div class="wrap till-grid">
+        <div class="till-receipt">
+          <Receipt receipt={receipt} />
+        </div>
+        <aside class="till-side" aria-label="What to do with this">
+          <div class="do">
+            <h2>Do this next</h2>
+            <p>{r.action.text}</p>
+            <a class="btn" href={r.action.url} target="_blank" rel="noopener">{r.action.name}<span class="sr"> (opens in a new tab)</span></a>
+          </div>
+          <div class="share" data-share hidden>
+            <h2>Pass it on</h2>
+            <div class="share-btns">
+              <button class="btn ghost" type="button" data-print>Print this receipt</button>
+              <button class="btn ghost" type="button" data-copy={url}>Copy the link</button>
+              <button class="btn ghost" type="button" data-native-share={url} data-title={`The Receipt: ${r.title}`} hidden>Share</button>
+            </div>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="fix">Spot a number that's wrong or out of date? <button class="link-btn" type="button" data-ask="correction" data-about={`The Receipt: ${r.title}`}>Tell us.</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band pick-band again">
+      <div class="wrap"><Picker heading="Print another receipt" current={receipt.id} /></div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+  <script>
+    import '../../../scripts/receipt.js';
+  </script>
+</Page>

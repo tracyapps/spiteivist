@@ -100,3 +100,16 @@ footer{background:var(--ink);font-size:15px}
 .packet .about{margin:8px 20px 0;font-size:16px}
 .packet .about p{margin:0}
 .bed li b{font-size:18px}
+
+/* The Receipt promo band (the tool itself lives at /toolkit/receipt/, styles in receipt.scss) */
+.receipt-promo{background:var(--marigold);color:var(--ink)}
+.receipt-promo .btn{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 6px 0 #5a0d26}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,5vw,64px);align-items:center}
+.stub{background:#fffdf7;border:3px solid var(--ink);padding:22px 22px 26px;transform:rotate(2deg);box-shadow:0 12px 0 -2px var(--ink);
+  font:400 15px/1.45 "Atkinson Hyperlegible Mono", ui-monospace, monospace;display:grid;gap:8px}
+.stub b{padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.stub span{display:flex;justify-content:space-between;gap:12px}
+.stub span i{font-style:normal}
+.stub span i + i{font-weight:700;white-space:nowrap}
+.stub .should{border-top:4px double var(--ink);padding-top:8px;font-weight:700;color:#5a0d26}
+@media (max-width:900px){.promo{grid-template-columns:minmax(0,1fr)}.stub{transform:none}}

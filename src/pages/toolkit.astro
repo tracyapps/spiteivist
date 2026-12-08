@@ -6,12 +6,14 @@
 import { getCollection, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import site from '../data/site.json';
-import '../fonts/concrete.js';
+import '../fonts/receipt.js'; // concrete fonts + the receipt's mono
 import '../styles/toolkit.scss';
 
 const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
 const beds = (await getCollection('beds')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(tools.map(t => render(t)));
+// The Receipt: its first receipt shows as a little decorative stub in the promo band
+const firstReceipt = (await getCollection('receipts')).sort((a, b) => a.data.order - b.data.order)[0];
 // each tool can have an .svg with the same name for its packet art
 const art = import.meta.glob('/src/content/tools/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const artFor = (id: string) => art[`/src/content/tools/${id}.svg`]?.replace('<svg ', '<svg aria-hidden="true" focusable="false" ') ?? '';
@@ -34,6 +36,23 @@ const artFor = (id: string) => art[`/src/content/tools/${id}.svg`]?.replace('<sv
       <div class="controls">
         <button class="btn" id="bomb" type="button">Throw a seed bomb</button>
         <p class="tally" aria-live="polite" aria-atomic="true"><b id="count">5</b>cracks in the system</p>
+      </div>
+    </section>
+
+    <section class="band receipt-promo" aria-labelledby="receipt-h">
+      <div class="wrap promo">
+        <div>
+          <h2 id="receipt-h">The Receipt</h2>
+          <p class="lede">What should this actually cost? Pick a thing and get the receipt: what it costs to make, what they charge you, and what it should cost. Every number sourced.</p>
+          <a class="btn" href="/toolkit/receipt/">Print a receipt</a>
+        </div>
+        {firstReceipt && (
+          <div class="stub" aria-hidden="true">
+            <b>{firstReceipt.data.item}</b>
+            {firstReceipt.data.charged.slice(0, 2).map(l => <span><i>{l.label}</i><i>{l.value}</i></span>)}
+            <span class="should"><i>{firstReceipt.data.should.label}</i><i>{firstReceipt.data.should.value}</i></span>
+          </div>
+        )}
       </div>
     </section>
 

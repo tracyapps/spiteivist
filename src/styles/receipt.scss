@@ -1,0 +1,185 @@
+/* THE RECEIPT  /toolkit/receipt/
+   Loads after toolkit.scss, so it shares the concrete look (colours, buttons, bands, focus ring).
+   IDEA    a thermal receipt printing out of a slot in the concrete; price tags hanging on strings to pick from.
+   TYPE    Atkinson Hyperlegible Mono on the receipt (receipt feel, still easy to read); toolkit fonts everywhere else.
+   MOTION  the receipt feeds out of the slot once, and the tags swing when you point at them.
+           Both stop under .calm (the Motion switch, or prefers-reduced-motion).
+   PRINT   bottom of this file: prints just the receipt, its sources and the "do this next". */
+
+:root{
+  --mono:"Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --thermal:#fffdf7;
+  --faded:#4d453e; /* small print on the receipt: 9:1 on --thermal */
+}
+
+/* small concrete hero (no seed-bomb slab here: the receipt is the show) */
+.r-hero{
+  background:
+    radial-gradient(circle at 20% 30%, #77726c 0 1.4px, transparent 2px) 0 0/60px 60px,
+    radial-gradient(circle at 70% 60%, #b8b3ac 0 1.2px, transparent 2px) 0 0/48px 48px,
+    var(--concrete);
+  color:var(--ink);
+  padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(36px,5vw,64px);
+  h1{max-width:16ch}
+  .tape{margin-top:26px}
+  &.small h1{font-size:clamp(44px,6vw,84px)}
+}
+.crumbs{
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:18px;
+  font-weight:700;font-size:15px;
+  a,[aria-current]{background:var(--ink);color:var(--paper);padding:4px 12px;border-radius:999px;text-decoration:none}
+  a{text-decoration:underline;text-underline-offset:3px}
+  a:hover{background:#000}
+}
+
+/* ---------- picking: price tags on strings ---------- */
+.pick-band{background:var(--paper);color:var(--ink)}
+.pick-band.again{border-top:3px solid var(--ink)}
+.picker h2{margin-bottom:28px}
+.tags{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:40px 26px;
+  li{padding-top:34px;position:relative}
+  /* the string */
+  li::before{content:"";position:absolute;top:0;left:50%;width:3px;height:44px;background:var(--ink);border-radius:2px}
+  a{
+    position:relative;display:flex;flex-direction:column;gap:8px;height:100%;
+    background:var(--tag);color:var(--ink);text-decoration:none;
+    border:3px solid var(--ink);border-radius:10px 10px 14px 14px;
+    padding:38px 20px 22px;
+    clip-path:polygon(22% 0,78% 0,100% 18%,100% 100%,0 100%,0 18%); /* the cut corners of a tag */
+    transform-origin:50% 0;
+    transition:transform .5s cubic-bezier(.3,1.7,.5,1);
+  }
+  /* the punched hole */
+  a::before{content:"";position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+  a:hover{transform:rotate(-3deg)}
+  li:nth-child(even) a:hover{transform:rotate(3deg)}
+  a:focus-visible{outline:none;box-shadow:none;background:var(--marigold)}
+  a:focus-visible .t-name{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+  a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+  a[aria-current="page"]::before{background:var(--marigold)}
+  a[aria-current="page"] .t-name::after{content:" · on the receipt";font:700 15px/1 var(--text);text-transform:none;letter-spacing:0;vertical-align:middle}
+}
+/* the clipped corners hide outlines, so the focus ring lives on the list item instead */
+.tags li:has(a:focus-visible){outline:4px solid var(--marigold);outline-offset:6px;border-radius:12px;box-shadow:0 0 0 10px var(--ink)}
+.t-name{font:900 38px/.95 var(--display);text-transform:uppercase}
+.t-line{font-weight:700;font-size:16px;line-height:1.4}
+
+.how{margin-top:clamp(40px,6vw,72px);max-width:64ch;
+  h2{font-size:clamp(32px,4vw,48px)}
+  ul{padding-left:1.2em;margin:0 0 14px}
+  li{margin-bottom:8px}
+}
+
+/* ---------- the till: receipt on the left, what to do on the right ---------- */
+.till{background:var(--soil);color:var(--paper)}
+.till-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.till-side{display:grid;gap:28px;position:sticky;top:24px}
+.till-side h2{font-size:clamp(32px,4vw,52px)}
+.do{background:var(--soil-2);border-radius:16px;padding:24px;border-top:10px solid var(--marigold);
+  p{margin:0 0 20px;font-size:18px;max-width:52ch}
+}
+.share-btns{display:flex;flex-wrap:wrap;gap:14px}
+.status{min-height:1.5em;margin:14px 0 0;font-weight:700}
+.fix{margin:0;font-size:16px}
+
+/* the printer slot the receipt feeds out of */
+.printer{position:relative;padding-top:16px}
+.slot{
+  position:absolute;top:0;left:-14px;right:-14px;height:26px;z-index:2;
+  background:linear-gradient(#3b3a38,#151413 55%,#2c2b29);border-radius:8px;
+  box-shadow:inset 0 -4px 0 #000, 0 6px 0 rgba(0,0,0,.35);
+}
+.paper{
+  position:relative;
+  background:var(--thermal);color:var(--ink);
+  font:400 16px/1.5 var(--mono);
+  padding:34px clamp(18px,4vw,34px) 40px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+  /* torn bottom edge */
+  --tear:12px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--tear) * 2) 100%;
+  padding-bottom:calc(40px + var(--tear));
+  animation:feed 1.6s steps(16, end) both;
+}
+@keyframes feed{
+  from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}
+  to{clip-path:inset(0 0 0 0);transform:none}
+}
+.r-head{text-align:center;border-bottom:2px dashed var(--ink);padding-bottom:16px;margin-bottom:16px}
+.shop{margin:0 0 18px;font:900 34px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;
+  span{display:block;margin-top:6px;font:700 14px/1.3 var(--mono);letter-spacing:.08em}
+}
+.r-label{margin:0;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.paper h2{font:700 21px/1.3 var(--mono);text-transform:none;margin:2px 0 10px;text-wrap:balance}
+.meta{margin:0;font-size:14px;color:var(--faded)}
+.r-sub{font:700 14px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:18px 0 6px;padding-top:14px;border-top:2px dashed var(--ink)}
+
+.lines{margin:0;display:grid;gap:10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.line dt{font-size:15px}
+.line dd{margin:0;text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.charged .line dd .v{font-size:20px}
+.math{display:block;font-size:13px;color:var(--faded);margin-top:2px}
+.cite{
+  display:inline-block;margin-left:6px;min-width:24px;min-height:24px;padding:0 4px;
+  font:700 13px/24px var(--mono);text-align:center;vertical-align:2px;
+  color:var(--ink);background:var(--marigold);border-radius:4px;text-decoration:none;
+}
+.cite:hover{background:var(--ink);color:var(--paper)}
+
+.should{margin:22px 0 0;padding:16px 0;border-block:4px double var(--ink);text-align:center;
+  h3{margin:0;font:700 14px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .big{margin:4px 0 8px;font:900 clamp(44px,7vw,64px)/1 var(--display);text-transform:uppercase;color:#5a0d26;text-wrap:balance}
+  .cite{vertical-align:middle}
+  .note{margin:0;font-size:15px;text-wrap:pretty}
+}
+.quote{margin:22px 0 0;text-align:center;
+  blockquote{margin:0;p{margin:0;font-weight:700;font-size:17px}}
+  figcaption{margin-top:6px;font-size:14px;color:var(--faded)}
+}
+.barcode{height:54px;margin:26px auto 10px;width:min(80%,320px);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+.thanks{margin:0;text-align:center;font-size:14px;font-weight:700}
+
+/* sources, under the receipt */
+.sources{margin-top:34px;
+  h3{font:900 30px/1 var(--display);text-transform:uppercase;margin:0 0 12px}
+  ol{margin:0;padding-left:1.6em;display:grid;gap:12px}
+  li{padding:4px 6px;border-radius:8px}
+  li:target{background:var(--soil-2);outline:3px solid var(--marigold)}
+  a{font-weight:700}
+  .who{display:block;font-size:15px;opacity:.92}
+  .host{font-family:var(--mono)}
+}
+
+@media (max-width:900px){
+  .till-grid{grid-template-columns:minmax(0,1fr)}
+  .till-side{position:static}
+}
+@media (max-width:480px){
+  .line{grid-template-columns:minmax(0,1fr)}
+  .line dd{text-align:left;white-space:normal}
+}
+
+/* still versions: no feed, no swing (the .calm rule in toolkit.scss already zeroes durations; this makes it explicit) */
+.calm .paper{animation:none}
+.calm .tags a{transition:none}
+.calm .tags a:hover{transform:none}
+
+/* ---------- print: just the receipt, the sources and what to do ---------- */
+@media print{
+  .standalone,.skip,.r-hero,.pick-band,footer,.share,.fix,.slot{display:none!important}
+  body,.till{background:#fff;color:#000}
+  .band{padding:0}
+  .till-grid{display:block}
+  .paper{animation:none;box-shadow:none;mask:none;border:1px dashed #000;max-width:120mm;margin:0 auto}
+  .cite{background:none;border:1px solid #000}
+  .do{background:none;border:1px solid #000;color:#000;margin-top:8mm;break-inside:avoid}
+  .do .btn{background:none!important;border:0!important;box-shadow:none!important;padding:0;min-height:0;border-radius:0;font:700 14px/1.4 var(--text);text-transform:none;color:#000}
+  .do a[href]::after,.sources a[href]::after{content:" " attr(href);font:400 11px/1.3 var(--mono);word-break:break-all}
+  .sources{color:#000}
+  .sources .host{display:none}
+}

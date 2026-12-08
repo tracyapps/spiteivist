@@ -1,0 +1,71 @@
+# The Receipt: insulin. Every number has a source id (bottom of this file).
+title: Insulin
+item: Insulin lispro (Humalog), one 10 mL vial
+tag: Costs under $9 to make. Discovered 100 years ago. Still a fortune.
+colour: "#bfe6ff"
+order: 1
+checked: 2026-12-08
+
+lines:
+  - label: Fair price, profit included
+    value: "$6.51–$8.87"
+    source: gotham
+  - label: What its inventors sold the patent for, 1923
+    value: "$1.00"
+    source: uoft
+  - label: US price vs 33 other wealthy countries (before rebates)
+    value: "9.7×"
+    source: rand
+
+charged:
+  - label: US list price today
+    value: "$66.40"
+    source: lilly
+  - label: US list price until 2023
+    value: "$274.70"
+    source: lilly
+  - label: Markup over a fair price, even now
+    value: "up to 10×"
+    math: "$66.40 ÷ $6.51 = 10.2"
+
+should:
+  label: What it should cost you
+  value: "$0"
+  note: People die rationing a medicine its inventors gave away so nobody could get rich off it. Somebody got rich off it anyway.
+
+quote:
+  text: Insulin does not belong to me, it belongs to the world.
+  who: Frederick Banting, one of the scientists who discovered it
+  source: uoft-quote
+
+action:
+  text: Rationing insulin? Stop, and get help today. T1International keeps a list of emergency insulin help in the US, including Mutual Aid Diabetes, a volunteer network that gets insulin and supplies to people who need them.
+  name: Emergency insulin help (T1International)
+  url: https://t1international.com/usainsulin
+
+sources:
+  - id: gotham
+    title: Production costs and potential prices for biosimilars of human insulin and insulin analogues
+    publisher: Gotham, Barber and Hill, BMJ Global Health
+    date: "2018"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6157569/
+  - id: uoft
+    title: The manufacture of insulin
+    publisher: University of Toronto Libraries
+    date: "2021"
+    url: https://fisherdigitus.library.utoronto.ca/exhibits/show/insulin100/manufacture-of-insulin
+  - id: rand
+    title: Insulin prices are sharply higher in the United States than in other countries
+    publisher: RAND
+    date: February 2024
+    url: https://www.rand.org/news/press/2024/02/01/index1.html
+  - id: lilly
+    title: Eli Lilly cuts insulin prices by 70%
+    publisher: CBS News
+    date: March 2023
+    url: https://www.cbsnews.com/news/insulin-eli-lilly-price-cut-35-cost-cap/
+  - id: uoft-quote
+    title: "“Insulin does not belong to me, it belongs to the world.”"
+    publisher: University of Toronto, Insulin 100
+    date: "2021"
+    url: https://insulin100.utoronto.ca/?p=1360

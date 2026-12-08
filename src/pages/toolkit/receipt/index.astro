@@ -1,0 +1,41 @@
+---
+/*
+  /toolkit/receipt/ : The Receipt. "What should this actually cost?"
+  Pick a thing, get its receipt. Each receipt is a file in src/content/receipts/ (copy one to add another).
+  Works with no JavaScript at all: every receipt is its own page.
+*/
+import Page from '../../../layouts/Page.astro';
+import Picker from '../../../components/receipt/Picker.astro';
+import site from '../../../data/site.json';
+import '../../../fonts/receipt.js';
+import '../../../styles/toolkit.scss';
+import '../../../styles/receipt.scss';
+---
+<Page title="The Receipt" description="What should this actually cost? Pick a thing and get the receipt: what it costs to make, what they charge you, and what it should cost. Every number sourced.">
+  <a class="skip" href="#pick-h">Skip to the price tags</a>
+  <main>
+    <section class="r-hero" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/toolkit/">Toolkit</a> <span aria-hidden="true">/</span> <span aria-current="page">The Receipt</span></nav>
+        <h1 id="h1">What should this <span class="paint">actually cost?</span></h1>
+        <p class="tape">Pick a thing. We'll print the receipt: what it costs to make, what they charge you, and what it should cost. Every number has a source. Spite is stronger when it's correct.</p>
+      </div>
+    </section>
+
+    <section class="band pick-band">
+      <div class="wrap">
+        <Picker heading="Pick a thing" />
+        <div class="how">
+          <h2>How we count</h2>
+          <ul>
+            <li><b>Fair price</b> is what published research says it costs to make, with the maker's profit already included. They'd still get paid.</li>
+            <li><b>Worked-out numbers</b> show their sum right on the receipt, so you can check our math.</li>
+            <li><b>Nothing you do here is stored or sent anywhere.</b> No accounts, no tracking.</li>
+          </ul>
+          <p>Know a price that belongs on a receipt? <button class="link-btn" type="button" data-ask="link" data-about="The Receipt: a new receipt">Send it in.</button> Spot a number that's wrong or out of date? <button class="link-btn" type="button" data-ask="correction" data-about="The Receipt">Tell us.</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

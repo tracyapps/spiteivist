@@ -1,0 +1,65 @@
+---
+/*
+  The printed receipt, plus its numbered sources.
+  Everything it says comes from one file in src/content/receipts/.
+*/
+import type { CollectionEntry } from 'astro:content';
+import Line from './Line.astro';
+
+interface Props { receipt: CollectionEntry<'receipts'> }
+const { receipt } = Astro.props;
+const r = receipt.data;
+const slug = receipt.id;
+const num = (id?: string) => id ? r.sources.findIndex(s => s.id === id) + 1 : undefined;
+const checked = r.checked.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+<div class="printer">
+  <div class="slot" aria-hidden="true"></div>
+  <article class="paper" aria-labelledby={`${slug}-item`}>
+    <header class="r-head">
+      <p class="shop">Spiteivist<br><span>the cost of living, itemized</span></p>
+      <p class="r-label">Item</p>
+      <h2 id={`${slug}-item`}>{r.item}</h2>
+      <p class="meta">Figures checked <time datetime={r.checked.toISOString().slice(0, 10)}>{checked}</time></p>
+    </header>
+
+    <h3 class="sr">The breakdown</h3>
+    <dl class="lines">
+      {r.lines.map(line => <Line line={line} n={num(line.source)} slug={slug} />)}
+    </dl>
+
+    <h3 class="r-sub">What you're charged</h3>
+    <dl class="lines charged">
+      {r.charged.map(line => <Line line={line} n={num(line.source)} slug={slug} />)}
+    </dl>
+
+    <div class="should">
+      <h3>{r.should.label}</h3>
+      <p class="big">{r.should.value}{num(r.should.source) && <a class="cite" href={`#${slug}-src-${num(r.should.source)}`}><span class="sr">Source </span>{num(r.should.source)}</a>}</p>
+      <p class="note">{r.should.note}</p>
+    </div>
+
+    {r.quote && (
+      <figure class="quote">
+        <blockquote><p>“{r.quote.text}”</p></blockquote>
+        <figcaption>{r.quote.who}{num(r.quote.source) && <a class="cite" href={`#${slug}-src-${num(r.quote.source)}`}><span class="sr">Source </span>{num(r.quote.source)}</a>}</figcaption>
+      </figure>
+    )}
+
+    <div class="barcode" aria-hidden="true"></div>
+    <p class="thanks">Thank you for shopping under capitalism.<br>Please come back angrier.</p>
+  </article>
+</div>
+
+<section class="sources" aria-labelledby={`${slug}-src-h`}>
+  <h3 id={`${slug}-src-h`}>Sources</h3>
+  <ol>
+    {r.sources.map((s, i) => (
+      <li id={`${slug}-src-${i + 1}`} tabindex="-1">
+        <a href={s.url} target="_blank" rel="noopener">{s.title}<span class="sr"> (opens in a new tab)</span></a>
+        <span class="who">{s.publisher}, {s.date}<span class="host"> · {host(s.url)}</span></span>
+      </li>
+    ))}
+  </ol>
+</section>

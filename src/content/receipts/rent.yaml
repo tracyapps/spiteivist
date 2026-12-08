@@ -1,0 +1,56 @@
+# The Receipt: rent. Every number has a source id (bottom of this file).
+title: Rent
+item: A modest two-bedroom home, US average, with utilities
+tag: You'd need a 192-hour week at minimum wage. A week has 168.
+colour: "#c9f2d6"
+order: 4
+checked: 2026-12-08
+
+lines:
+  - label: Full-time hourly wage you need to afford it
+    value: "$34.73"
+    source: nlihc
+  - label: What the average renter actually earns an hour
+    value: "$24.84"
+    source: nlihc
+  - label: Federal minimum wage, frozen since July 2009
+    value: "$7.25"
+    source: dol
+
+charged:
+  - label: Hours a week at minimum wage to afford it
+    value: "192"
+    math: "$34.73 × 40 hours ÷ $7.25 = 191.6"
+  - label: Hours in a week
+    value: "168"
+  - label: Hours a week at the average renter's wage
+    value: "56"
+    math: "$34.73 × 40 hours ÷ $24.84 = 55.9"
+
+should:
+  label: What it should cost you
+  value: "under 30% of any full-time wage"
+  source: nlihc-defs
+  note: That's the government's own line for affordable. Housing is a human right, not a landlord's retirement plan.
+
+action:
+  text: One tenant asking nicely gets ignored. A building full of tenants gets a meeting. Talk to your neighbors and organize. The Tenant Union Federation brings tenant unions together across the country.
+  name: Tenant Union Federation
+  url: https://tenantfederation.org/
+
+sources:
+  - id: nlihc
+    title: "Out of Reach 2026: The High Cost of Housing"
+    publisher: National Low Income Housing Coalition
+    date: July 2026
+    url: https://nlihc.org/news/nlihc-releases-out-reach-2026-high-cost-housing
+  - id: nlihc-defs
+    title: Out of Reach 2026, data definitions
+    publisher: National Low Income Housing Coalition
+    date: July 2026
+    url: https://nlihc.org/sites/default/files/oor/2026/2026-OOR-Data-Definitions.pdf
+  - id: dol
+    title: Minimum wage, frequently asked questions
+    publisher: US Department of Labor
+    date: "2026"
+    url: https://www.dol.gov/agencies/whd/minimum-wage/faq
