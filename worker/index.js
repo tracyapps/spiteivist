@@ -5,7 +5,7 @@
   POST /api/helpers/add      someone suggests a helper for The Helpers                (worker/helpers.js)
   POST /api/helpers/report   someone reports a listing on The Helpers                 (worker/helpers.js)
   /api/admin/...             your dashboard at /admin/ (behind Cloudflare Access)    (worker/admin.js)
-  once a day                 wipes old emails, sends tapps the Helpers inbox digest  (worker/helpers.js)
+  once a day                 wipes old emails, checks 30 helpers' links, sends the digest  (worker/helpers.js)
   Everything else            is a plain file from dist/, served as-is.
 
   Settings (Cloudflare dashboard > Workers & Pages > spiteivist > Settings > Variables and Secrets):

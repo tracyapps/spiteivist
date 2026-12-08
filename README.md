@@ -54,6 +54,8 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Form → email handler               | `worker/chair.js` (routes in `worker/index.js`) |
 | The Helpers' forms, inbox, daily digest | `worker/helpers.js`                    |
 | The Helpers dashboard (/admin/)   | `src/pages/admin/`, `src/components/admin/`, `src/styles/admin.scss`, `src/scripts/admin.js`, `worker/admin.js` |
+| The Helpers' CSV import, link check | `worker/import.js`, `worker/links.js` (repo writes: `worker/repo.js`) |
+| Helpers merged into another one   | `src/data/helpers-moved.yaml`               |
 | The Helpers' form pages and thank-yous | `src/pages/helpers/add.astro`, `thanks.astro`, `reported.astro`, `oops.astro`, `not-yet.astro` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
@@ -90,6 +92,16 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 **Make a place findable by ZIP or nickname.** Add it under `places` in `src/data/helpers.yaml`, with `zips` (ZIP codes or their first 3 digits) and `names` (like `MKE`). Statewide help shows up for a ZIP only once its state's ZIP prefixes are listed there; Wisconsin's are in already.
 
 **Have helpers researched in bulk.** Give the researchers (people or agents) `docs/helpers-research-brief.md`. They send one YAML file per helper as a pull request, and merging it publishes them.
+
+**Import a spreadsheet.** On the dashboard, **Import**: download the template (or the whole list, to fix things in bulk), fill it in, save it as CSV, and upload it. You see every row checked before anything is saved, and look-alikes of helpers already listed are pointed out (skip, replace, or add as different). Everything you pick goes live in one rebuild.
+
+**Duplicates.** Every build checks that no two helpers share a name or a web page, so a repeat can't sneak in with a batch. If two really are different (two programs on one site), add `not_a_duplicate_of: [other-file-name]` to one of them.
+
+**Merge two helpers.** On the dashboard, open the one to retire, and use **Same helper as another listing?** at the bottom. By hand: delete its file and add `old-file-name: file-you-kept` to `src/data/helpers-moved.yaml` in the same commit. Its old address keeps working.
+
+**Broken links.** Every day the Worker checks 30 helpers' websites, oldest-checked first. One that fails twice in a row shows up in your morning digest and on the dashboard's Listings page. Sites that turn checkers away (403, like Facebook) are left alone.
+
+**Take the list with you.** `/helpers/helpers.csv` and `/helpers/helpers.json` are the whole public list, shared under CC BY-SA 4.0 (rules page, "Take the list with you").
 
 **Use the dashboard.** Once setup step 9 is done, `spiteivist.com/admin/` is your inbox: open a suggestion, check the filled-in form, and press Publish. It writes the helper's `.yaml` file into this repo for you, and the site rebuilds by itself. Editing a listing there only changes the lines you changed, so your comments in the file stay. Hand-editing the files still works exactly the same.
 

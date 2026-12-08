@@ -11,11 +11,12 @@ import '../../styles/receipt.scss';
 import '../../styles/helpers.scss';
 import '../../styles/admin.scss';
 
-interface Props { title: string; page: 'inbox' | 'item' | 'listings' | 'listing' | 'log' }
+interface Props { title: string; page: 'inbox' | 'item' | 'listings' | 'listing' | 'import' | 'log' }
 const { title, page } = Astro.props;
 const menu = [
   { href: '/admin/', label: 'Inbox', on: ['inbox', 'item'] },
   { href: '/admin/listings/', label: 'Listings', on: ['listings', 'listing'] },
+  { href: '/admin/import/', label: 'Import', on: ['import'] },
   { href: '/admin/log/', label: 'Log', on: ['log'] },
 ];
 ---
