@@ -113,3 +113,13 @@ footer{background:var(--ink);font-size:15px}
 .stub span i + i{font-weight:700;white-space:nowrap}
 .stub .should{border-top:4px double var(--ink);padding-top:8px;font-weight:700;color:#5a0d26}
 @media (max-width:900px){.promo{grid-template-columns:minmax(0,1fr)}.stub{transform:none}}
+
+/* "Look for the helpers" sign in the resource beds: points to the full directory at /helpers/ (styles for that page: helpers.scss) */
+.helpers-sign{background:var(--leaf);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:24px 28px;margin:0 0 26px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;transform:rotate(-.6deg);box-shadow:0 10px 0 -2px var(--ink)}
+.helpers-sign h3{font:900 clamp(32px,4vw,48px)/.95 var(--stencil);text-transform:uppercase;margin:0 0 8px}
+.helpers-sign p{margin:0 0 14px;max-width:60ch;font-weight:700}
+.helpers-sign .tally{display:inline-block;margin:0}
+.helpers-sign .btn{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 6px 0 #14451e}
+@media (max-width:760px){.helpers-sign{grid-template-columns:minmax(0,1fr);transform:none;padding:20px}.helpers-sign .btn{justify-self:start}}
+.helpers-sign .btn:focus-visible{box-shadow:0 0 0 8px var(--ink)} /* keeps the ink ring around the marigold focus outline on green */
