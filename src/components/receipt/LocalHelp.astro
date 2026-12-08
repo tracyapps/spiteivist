@@ -15,8 +15,11 @@ const everywhere = all.filter(p => p.data.everywhere);
 const places = all.filter(p => !p.data.everywhere).map(p => p.data);
 const fits = (r: { topics: string[] }) => r.topics.some(t => topics.includes(t));
 const anywhere = everywhere.flatMap(p => p.data.resources).filter(fits);
-// names to suggest while typing
-const suggestions = [...new Set([...places.map(p => p.state ? `${p.place}, ${p.state}` : p.place), ...Object.values(states)])].sort();
+// names to suggest while typing: every state, plus each listed city as "City, ST".
+// A statewide entry (place: Wisconsin, state: WI) is already covered by the state's own name, so skip it.
+const stateNames = Object.values(states) as string[];
+const cities = places.filter(p => !stateNames.includes(p.place)).map(p => p.state ? `${p.place}, ${p.state}` : p.place);
+const suggestions = [...new Set([...cities, ...stateNames])].sort();
 const data = { topics, places, states };
 ---
 <section class="near" aria-labelledby="near-h">
@@ -25,7 +28,8 @@ const data = { topics, places, states };
     <label for="near-q">Your city, state or ZIP code</label>
     <p class="hint" id="near-hint">This stays in your browser. We don't store it or send it anywhere.</p>
     <div class="near-row">
-      <input id="near-q" name="q" type="text" list="near-places" aria-describedby="near-hint" spellcheck="false">
+      <!-- autocomplete="off" and an unusual name keep the browser's saved typing from other sites out of this list -->
+      <input id="near-q" name="near-place" type="text" autocomplete="off" list="near-places" aria-describedby="near-hint" spellcheck="false">
       <button class="btn" type="submit">Find help</button>
     </div>
     <datalist id="near-places">{suggestions.map(s => <option value={s} />)}</datalist>

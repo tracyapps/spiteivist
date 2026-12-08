@@ -85,5 +85,5 @@ if (form && out && raw) {
     }
   }
 
-  form.addEventListener('submit', e => { e.preventDefault(); show(form.q.value); });
+  form.addEventListener('submit', e => { e.preventDefault(); show(form.elements['near-place'].value); });
 }
