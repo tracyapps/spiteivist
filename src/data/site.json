@@ -22,6 +22,7 @@
   },
   "motionSwitch": "Motion",
   "formEndpoint": "/api/chair",
+  "turnstileSiteKey": "",
   "podcast": {
     "title": "The Spiteivist podcast",
     "author": "tapps",

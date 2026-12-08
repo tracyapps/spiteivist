@@ -1,0 +1,17 @@
+---
+// When a Helpers form didn't go through (worker/helpers.js sends people here). Edit the words freely.
+import Note from '../../components/helpers/Note.astro';
+---
+<Note title="That didn't go through" heading="That didn't" paint="go through.">
+  <p>Nothing was saved. Usually it's one of these:</p>
+  <ul>
+    <li>The spam check didn't finish. Go back, wait a second for it, and send again.</li>
+    <li>Something needed was missing, like a name, what they do, or where.</li>
+    <li>The form was open a long time. Going back and sending again usually fixes it.</li>
+  </ul>
+  <p>Your browser's back button should bring your words back with you.</p>
+  <div class="asks">
+    <button class="btn" type="button" onclick="history.back()">Go back to the form</button>
+    <button class="btn ghost" type="button" data-ask="link" data-about="The Helpers: form trouble">Send it another way</button>
+  </div>
+</Note>

@@ -98,7 +98,7 @@ const data = { states: stateNames };
         </nav>
 
         <p class="h-none" data-helpers-none hidden>
-          Nobody's listed for that yet. Know a helper there? <button class="link-btn" type="button" data-ask="link" data-about="The Helpers: someone missing">Tell us about them.</button>
+          Nobody's listed for that yet. Know a helper there? <a href="/helpers/add/">Tell us about them.</a>
         </p>
 
         {groups.map(g => (
@@ -113,10 +113,10 @@ const data = { states: stateNames };
         <div class="h-foot">
           <p><b>Know a helper we're missing?</b> Groups, programs, clinics, pantries, unions, mutual aid. If they're public about the work, we want them here.</p>
           <div class="asks">
-            <button class="btn" type="button" data-ask="link" data-about="The Helpers: new helper">Tell us about a helper</button>
-            <button class="btn ghost" type="button" data-ask="correction" data-about="The Helpers">Something's wrong on the list</button>
+            <a class="btn" href="/helpers/add/">Tell us about a helper</a>
+            <button class="btn ghost" type="button" data-ask="correction" data-about="The Helpers">Something's wrong with the page</button>
           </div>
-          <p><a href="/helpers/rules/">How the list works</a>: what gets listed, what the tags promise, and what gets someone taken off.</p>
+          <p>Something wrong with one listing? Use the <b>Report</b> link on it. <a href="/helpers/rules/">How the list works</a>: what gets listed, what the tags promise, and what gets someone taken off.</p>
         </div>
       </div>
     </section>

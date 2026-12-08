@@ -1,0 +1,12 @@
+---
+// When the Helpers inbox isn't switched on yet (or on a preview). worker/helpers.js sends people here.
+import Note from '../../components/helpers/Note.astro';
+---
+<Note title="Not switched on yet" heading="Almost" paint="ready.">
+  <p>This form isn't switched on yet, so nothing was saved. Sorry about that.</p>
+  <p>You can still reach us through Pull up a chair. It comes straight to us.</p>
+  <div class="asks">
+    <button class="btn" type="button" data-ask="link" data-about="The Helpers">Pull up a chair</button>
+    <a class="btn ghost" href="/helpers/">Back to the helpers</a>
+  </div>
+</Note>

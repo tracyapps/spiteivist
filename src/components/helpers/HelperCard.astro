@@ -46,6 +46,6 @@ const search = clean([d.name, d.what, ...d.categories.map(c => category[c].label
       {d.phone && <a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>Call {d.phone}</a>}
       {d.text && <a href={`sms:${d.text.replace(/[^\d+]/g, '')}`}>Text {d.text}</a>}
     </p>
-    <p class="checked">Checked {monthYear(d.checked)}</p>
+    <p class="checked">Checked {monthYear(d.checked)} <a href={`/helpers/${h.id}/#report`}>Report<span class="sr"> {d.name}</span></a></p>
   </article>
 </li>

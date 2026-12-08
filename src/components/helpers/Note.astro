@@ -1,0 +1,29 @@
+---
+/*
+  The little pages people land on after a Helpers form: thanks, reported, oops, not yet.
+  Each one is a file in src/pages/helpers/ that fills this in.
+*/
+import Page from '../../layouts/Page.astro';
+import site from '../../data/site.json';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+
+interface Props { title: string; heading: string; paint: string }
+const { title, heading, paint } = Astro.props;
+---
+<Page title={`${title} · The Helpers`}>
+  <main>
+    <section class="r-hero small" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/helpers/">The Helpers</a> <span aria-hidden="true">/</span> <span aria-current="page">{title}</span></nav>
+        <h1 id="h1">{heading} <span class="paint">{paint}</span></h1>
+      </div>
+    </section>
+    <section class="band h-find">
+      <div class="wrap h-note"><slot /></div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

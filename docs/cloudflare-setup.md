@@ -95,10 +95,44 @@ Use your own domain rather than the `r2.dev` address. Cloudflare rate-limits `r2
 - Add the cover art first: `public/podcast-cover.png`, 3000 × 3000 pixels.
 - Submit `https://spiteivist.com/podcast/feed.xml` to [Apple Podcasts Connect](https://podcastsconnect.apple.com) and [Spotify for Creators](https://creators.spotify.com). New episodes show up there on their own after that.
 
+## 6. The Helpers' private inbox (D1 database)
+
+Suggestions and reports from The Helpers go here. **Done on 2026-12-08:** the database `spiteivist-helpers` exists and its ID is in `wrangler.jsonc`.
+
+If you ever need to make it again:
+1. **Storage & databases** → **D1 SQL database** → **Create database** → name it `spiteivist-helpers`.
+2. Copy its **Database ID** into `wrangler.jsonc` (the `d1_databases` line) and push.
+
+You don't need to make any tables: the Worker makes them the first time someone sends a form.
+
+**To peek at what's come in** (until the dashboard exists): D1 → `spiteivist-helpers` → **Console**, then run
+`SELECT id, kind, helper, reason, data, created_at FROM inbox WHERE status = 'open' ORDER BY id DESC;`
+You also get an email each morning at 7 (Milwaukee time) with everything new, and reports about someone being unsafe or about apartheid come right away. Both go to your `CHAIR_TO` address from step 3.
+
+## 7. Spam check for the Helpers forms (Turnstile)
+
+1. **Turnstile** (sometimes under **Application security**) → **Add widget**.
+2. **Widget name:** `spiteivist forms`. **Hostnames:** `spiteivist.com`. **Widget mode:** **Managed**. **Pre-clearance:** No. → **Create**.
+3. It shows two keys:
+   - **Site key** (public): put it in `src/data/site.json` as `"turnstileSiteKey": "the-key"`, and push.
+   - **Secret key** (private): **Workers & Pages** → **spiteivist** → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `TURNSTILE_SECRET`, paste it → **Deploy**.
+
+Do both halves. With only the site key, the forms show the check but nothing verifies it. With only the secret, every form gets turned away, because the pages never ask for the check.
+
+## 8. Optional: slow down form floods (free rate limiting rule)
+
+Turnstile stops almost all bots. If someone still floods the forms by hand:
+1. Select the **spiteivist.com** domain → **Security** → **WAF** → **Rate limiting rules** → **Create rule**.
+2. Name: `helpers forms`. **If incoming requests match:** URI Path *starts with* `/api/`.
+3. **When rate exceeds:** 5 requests per 10 seconds, counted per IP. **Then:** Block, for 10 seconds. **Deploy**.
+
+The free plan includes one rule like this. Cloudflare counts addresses only to apply the limit; the site never sees or stores them.
+
 ---
 
 ## If something goes wrong
 
 - **The build failed:** Workers & Pages → spiteivist → **Deployments** (or **Builds**) → open the failed one → read the log. A content mistake names the file and the field (for example an episode `duration` written wrong). Fix that file and push again.
 - **The form says it didn't send:** check that step 3 is done and the `CHAIR_TO` secret is saved. The Worker's **Logs** tab shows the reason.
+- **A Helpers form says it didn't go through:** usually the spam check. Check that both halves of step 7 are done. The Worker's **Logs** tab shows the reason.
 - **Rolling back:** Workers & Pages → spiteivist → **Deployments** → pick an earlier one → **Rollback**.

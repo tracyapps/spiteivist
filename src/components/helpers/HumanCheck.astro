@@ -1,0 +1,18 @@
+---
+/*
+  The spam checks every Helpers form shares:
+  - a hidden "company" field people never see. Bots fill it in, and the Worker quietly drops those.
+  - Cloudflare Turnstile, once its site key is in src/data/site.json ("turnstileSiteKey").
+    It's usually invisible: no puzzles, no picking out traffic lights. This is the one script on the site
+    that comes from outside (from Cloudflare, who already host the site), and it only loads on form pages.
+*/
+import site from '../../data/site.json';
+const key = (site as { turnstileSiteKey?: string }).turnstileSiteKey;
+---
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+{key && (
+  <>
+    <div class="cf-turnstile" data-sitekey={key} data-theme="light" data-size="flexible"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
