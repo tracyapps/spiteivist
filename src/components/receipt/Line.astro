@@ -1,0 +1,16 @@
+---
+/* One line on a receipt: label ........ value [source number], with the sum underneath for worked-out numbers. */
+interface Props {
+  line: { label: string; value: string; source?: string; math?: string };
+  n?: number;      // the source's number in the list under the receipt
+  slug: string;
+}
+const { line, n, slug } = Astro.props;
+---
+<div class="line">
+  <dt>{line.label}{line.math && <span class="math"><span class="sr">Worked out: </span>{line.math}</span>}</dt>
+  <dd>
+    <span class="v">{line.value}</span>
+    {n && <a class="cite" href={`#${slug}-src-${n}`}><span class="sr">Source </span>{n}</a>}
+  </dd>
+</div>

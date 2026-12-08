@@ -37,6 +37,8 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Podcast show details (RSS)         | `src/data/site.json` → `podcast`            |
 | Toolkit seed packets               | `src/content/tools/<tool>.md` (+ `.svg` art) |
 | Toolkit resource beds              | `src/content/beds/<bed>.yaml`               |
+| The Receipt (what should this cost?) | `src/content/receipts/<thing>.yaml`       |
+| The Receipt's look                 | `src/styles/receipt.scss`, `src/components/receipt/` |
 | Network stations                   | `src/content/network/<show>.yaml`           |
 | Zines                              | `src/content/zines/<zine>/index.mdx`        |
 | Zine blocks (pattern catalog)      | `src/components/zine/<Block>.astro`         |
@@ -72,6 +74,8 @@ audio:
 ```
 
 It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Audio files are big, so host them somewhere built for audio (a podcast host or a storage bucket), not in this repo.
+
+**Add a receipt.** Copy a file in `src/content/receipts/` and rename it. The file name becomes the address (`/toolkit/receipt/file-name/`). Every number gets a `source:` that matches the `id` of one of the file's `sources`; the build stops if one doesn't. For a number you worked out yourself, leave out `source:` and add `math:` with the sum, so readers can check it. Update `checked:` whenever you re-check the figures.
 
 **Add a network show.** Copy a file in `src/content/network/`. Give it a `frequency` between 88 and 108. Add `feed:` with the show's RSS link, and its newest episodes appear on the network page every time the site builds.
 

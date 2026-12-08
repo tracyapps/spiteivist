@@ -110,6 +110,47 @@ const zines = defineCollection({
   }),
 });
 
+/* The Receipt (/toolkit/receipt/): one .yaml file per thing, in src/content/receipts/.
+   The file name becomes the address: insulin.yaml -> /toolkit/receipt/insulin/
+   Every number needs a source. A line's `source` is the `id` of one of the file's sources;
+   the build stops if it points at a source that isn't there. */
+const receiptLine = z.object({
+  label: z.string(),
+  value: z.string(),
+  source: z.string().optional(), // id of a source below
+  math: z.string().optional(),   // for worked-out numbers: show the sum, like "$34.73 × 40 ÷ $7.25"
+});
+const receipts = defineCollection({
+  loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/receipts' }),
+  schema: z.object({
+    title: z.string(),                 // short name on the price tag, like "Insulin"
+    item: z.string(),                  // exactly what's on the receipt
+    tag: z.string(),                   // one line on the price tag
+    colour: hex.default('#ffb627'),
+    order: z.number().default(100),
+    checked: z.coerce.date(),          // when the figures were last checked
+    lines: z.array(receiptLine).min(1),   // the breakdown
+    charged: z.array(receiptLine).min(1), // what people actually get charged (the big lines)
+    should: receiptLine.extend({ note: z.string() }), // what it should cost
+    quote: z.object({ text: z.string(), who: z.string(), source: z.string().optional() }).optional(),
+    action: z.object({ text: z.string(), name: z.string(), url: z.url() }),
+    sources: z.array(z.object({
+      id: z.string(),
+      title: z.string(),
+      publisher: z.string(),
+      date: z.string(),                // as written, like "2024" or "March 2026"
+      url: z.url(),
+    })).min(1),
+  }).superRefine((r, ctx) => {
+    const ids = new Set(r.sources.map(s => s.id));
+    const used = [...r.lines, ...r.charged, r.should].map(l => l.source);
+    if (r.quote?.source) used.push(r.quote.source);
+    for (const id of used) {
+      if (id && !ids.has(id)) ctx.addIssue({ code: 'custom', message: `No source with id "${id}". Add it under sources, or fix the spelling.` });
+    }
+  }),
+});
+
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
 const pages = defineCollection({
   loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
@@ -120,4 +161,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { episodes, tools, beds, network, networkFeed, zines, pages };
+export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts };

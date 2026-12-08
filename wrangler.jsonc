@@ -19,5 +19,13 @@
     "CHAIR_FROM": "chair@spiteivist.com"
     // CHAIR_TO (your email) is set as a secret in the dashboard, so it never sits in this public repo.
   },
+  // Branch previews (Cloudflare builds one for every pull request with `npx wrangler preview`).
+  // Previews get no email binding on purpose, so a test message on a preview can never land in your inbox.
+  // On a preview, "Pull up a chair" says sending isn't set up and offers "Copy my message" instead.
+  "previews": {
+    "vars": {
+      "CHAIR_FROM": "chair@spiteivist.com"
+    }
+  },
   "observability": { "enabled": true }
 }

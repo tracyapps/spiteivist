@@ -1,0 +1,53 @@
+# The Receipt: Ozempic. Every number has a source id (bottom of this file).
+title: Ozempic
+item: Semaglutide (Ozempic), one month's supply
+tag: Under $5 a month to make, with profit. Sold for hundreds.
+colour: "#ffd9e6"
+order: 2
+checked: 2026-12-08
+
+lines:
+  - label: Fair price for a month, profit included
+    value: "$0.89–$4.73"
+    source: barber
+  - label: What Medicare negotiated, from 2027
+    value: "$274"
+    source: npr
+
+charged:
+  - label: US list price now, a month
+    value: "about $1,000"
+    source: npr
+  - label: US list price after the big “cut”, from Jan 1, 2027
+    value: "$675"
+    source: forbes
+  - label: Markup over a fair price, after the cut
+    value: "143× to 758×"
+    math: "$675 ÷ $4.73 = 143, and $675 ÷ $0.89 = 758"
+
+should:
+  label: What it should cost you
+  value: "under $5"
+  note: The maker still profits at under $5. Everything above that is a toll on being sick in America.
+
+action:
+  text: Medicare cut this price by more than half the moment it was forced to negotiate. Make your representatives extend negotiated prices to everyone, not just people over 65.
+  name: Find your elected officials (USAGov)
+  url: https://www.usa.gov/elected-officials
+
+sources:
+  - id: barber
+    title: Estimated sustainable cost-based prices for diabetes medicines
+    publisher: Barber, Gotham, Bygrave and Cepuch, JAMA Network Open
+    date: March 2024
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10973901/
+  - id: npr
+    title: Medicare negotiated lower prices for 15 drugs, including Ozempic and Wegovy
+    publisher: NPR
+    date: November 2025
+    url: https://www.npr.org/sections/shots-health-news/2025/11/26/nx-s1-5621944/medicare-drug-prices-ozempic-and-wegovy
+  - id: forbes
+    title: Ozempic and Wegovy prices will be cut by up to 50%, drug-maker says
+    publisher: Forbes
+    date: February 2026
+    url: https://www.forbes.com/sites/mikestunson/2026/02/24/ozempic-and-wegovy-prices-will-be-cut-next-year-drug-maker-says/

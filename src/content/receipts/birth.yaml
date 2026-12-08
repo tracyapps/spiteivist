@@ -1,0 +1,56 @@
+# The Receipt: giving birth. Every number has a source id (bottom of this file).
+title: Giving birth
+item: Pregnancy, birth and postpartum care, with employer insurance
+tag: A $20,416 bill for bringing a person into the world.
+colour: "#ffe7b0"
+order: 3
+checked: 2026-12-08
+
+lines:
+  - label: Health costs of pregnancy, birth and postpartum care (average)
+    value: "$20,416"
+    source: kff
+  - label: The same NHS maternity care, if you live in England
+    value: "£0"
+    source: birthrights
+  - label: Mothers who died per 100,000 births, Black mothers, 2024
+    value: "44.8"
+    source: cdc
+  - label: Mothers who died per 100,000 births, white mothers, 2024
+    value: "14.2"
+    source: cdc
+
+charged:
+  - label: Your share, out of pocket, even with insurance
+    value: "$2,743"
+    source: kff
+  - label: How much more likely a Black mother is to die
+    value: "3.2×"
+    math: "44.8 ÷ 14.2 = 3.15"
+
+should:
+  label: What it should cost you
+  value: "$0"
+  note: Nobody should get a bill for being born or for giving birth. And no Black mother should pay with her life for a system that doesn't listen to her.
+
+action:
+  text: Black women have been naming this, studying it and fixing it for years. Back their work. Black Mamas Matter Alliance is a Black women-led alliance for Black maternal health, rights and justice.
+  name: Black Mamas Matter Alliance
+  url: https://blackmamasmatter.org/
+
+sources:
+  - id: kff
+    title: Health costs associated with pregnancy, childbirth, and postpartum care
+    publisher: Peterson-KFF Health System Tracker
+    date: September 2025
+    url: https://www.kff.org/health-costs/issue-brief/health-costs-associated-with-pregnancy-childbirth-and-postpartum-care/
+  - id: birthrights
+    title: Right to NHS services
+    publisher: Birthrights
+    date: "2024"
+    url: https://birthrights.org.uk/factsheets/right-to-nhs-services/
+  - id: cdc
+    title: Maternal mortality rates in the United States, 2024
+    publisher: CDC National Center for Health Statistics
+    date: March 2026
+    url: https://www.cdc.gov/nchs/data/hestat/hestat113.htm

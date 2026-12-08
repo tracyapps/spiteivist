@@ -1,0 +1,21 @@
+---
+/* The price tags: one per file in src/content/receipts/. The current one (if any) is marked. */
+import { getCollection } from 'astro:content';
+
+interface Props { current?: string; heading: string }
+const { current, heading } = Astro.props;
+const receipts = (await getCollection('receipts')).sort((a, b) => a.data.order - b.data.order);
+---
+<nav class="picker" aria-labelledby="pick-h">
+  <h2 id="pick-h">{heading}</h2>
+  <ul class="tags">
+    {receipts.map(r => (
+      <li style={`--tag:${r.data.colour}`}>
+        <a href={`/toolkit/receipt/${r.id}/`} aria-current={r.id === current ? 'page' : undefined}>
+          <span class="t-name">{r.data.title}</span>
+          <span class="t-line">{r.data.tag}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
