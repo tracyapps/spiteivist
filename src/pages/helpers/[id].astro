@@ -5,6 +5,8 @@
 import Page from '../../layouts/Page.astro';
 import { getHelpers, placesOf, type Helper } from '../../lib/helpers-list';
 import { tag, access, cost, mark, category, badge, monthYear, host, helperIcon } from '../../lib/helpers';
+import HumanCheck from '../../components/helpers/HumanCheck.astro';
+import Contact from '../../components/helpers/Contact.astro';
 import site from '../../data/site.json';
 import '../../fonts/receipt.js';
 import '../../styles/toolkit.scss';
@@ -19,6 +21,17 @@ const d = helper.data;
 const fresh = badge(d);
 const places = placesOf(helper);
 const dial = (n: string) => n.replace(/[^\d+]/g, '');
+// the Report menu. The ids match REASONS in worker/helpers.js.
+const reasons = [
+  { id: 'correction', label: "Something's wrong", hint: 'Moved, closed, wrong number, dead link.' },
+  { id: 'add-info', label: 'Add info', hint: 'Hours, languages, a tag we missed.' },
+  { id: 'unsafe', label: 'Unsafe for someone', hint: "They've harmed, turned away or outed people." },
+  { id: 'lost-plot', label: 'Lost the plot', hint: 'Stopped doing the work, or cozying up to cops, landlords, billionaires or bigots.' },
+  { id: 'apartheid', label: 'Supports Israeli apartheid or the genocide of Palestinians', hint: '' },
+  { id: 'spam', label: 'Spam or fake', hint: '' },
+  { id: 'mine', label: 'This is my group', hint: 'Fix or remove your own listing.' },
+];
+const groups = ['Trans people', 'Queer people', 'Immigrants', 'Black people', 'Indigenous people', 'People of colour', 'Disabled people', 'Deaf people', 'Women', 'Sex workers', 'People who use drugs', 'Young people', 'Someone else (tell us below)'];
 ---
 <Page title={`${d.name} · The Helpers`} description={d.what}>
   <a class="skip" href="#listing">Skip to the listing</a>
@@ -70,14 +83,43 @@ const dial = (n: string) => n.replace(/[^\d+]/g, '');
           </dl>
         </article>
 
-        <aside class="h-side" aria-label="Keep this listing honest">
-          <h2>Keep it honest</h2>
-          <p>Moved, closed, changed, or stopped being safe for someone? A person reads every message, and nothing changes until we've checked.</p>
-          <div class="asks">
-            <button class="btn" type="button" data-ask="correction" data-about={`The Helpers: ${d.name}`}>Something's wrong</button>
-            <button class="btn ghost" type="button" data-ask="link" data-about={`The Helpers: more about ${d.name}`}>Add info</button>
-          </div>
-          <p><a href="/helpers/rules/">How the list works</a> · <a href="/helpers/">Back to all the helpers</a></p>
+        <aside class="h-side" id="report" tabindex="-1" aria-labelledby="report-h">
+          <h2 id="report-h">Keep it honest</h2>
+          <p>Moved, closed, changed, or stopped being safe for someone? Tell us. A person reads every report. Nothing changes until we've checked, and we never say who reported anything.</p>
+          <form class="h-form report" method="post" action="/api/helpers/report">
+            <input type="hidden" name="helper" value={helper.id}>
+            <input type="hidden" name="helper_name" value={d.name}>
+            <fieldset>
+              <legend>What's going on?</legend>
+              <div class="reasons">
+                {reasons.map(r => (
+                  <label class="reason"><input type="radio" name="reason" value={r.id} required><span><b>{r.label}</b>{r.hint && <span class="hint">{r.hint}</span>}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="field only-unsafe">
+              <label for="r-group">Unsafe for who?</label>
+              <select id="r-group" name="group">
+                <option value="">Pick one</option>
+                {groups.map(g => <option value={g}>{g}</option>)}
+              </select>
+            </div>
+            <p class="hint only-apartheid">Tell us what they fund, supply or say, and link a source if you have one. Being Jewish is never a reason: reports that go after Jewish people get deleted.</p>
+            <div class="field">
+              <label for="r-details">Tell us more</label>
+              <textarea id="r-details" name="details" rows="4" maxlength="4000"></textarea>
+            </div>
+            <div class="field">
+              <label for="r-source">A link that backs it up <span class="opt">(optional)</span></label>
+              <input id="r-source" name="source" type="url" inputmode="url" maxlength="500" placeholder="https://" pattern="https://.+" autocomplete="off">
+            </div>
+            <label class="check"><input type="checkbox" name="record_only" value="1">Just putting this on record. No action needed right now.</label>
+            <Contact />
+            <p class="privacy">What we keep: your report, and your email only if you gave one. No IP address, no cookies. <a href="/helpers/rules/#your-privacy">More on privacy</a>.</p>
+            <HumanCheck />
+            <button class="btn" type="submit">Send report</button>
+          </form>
+          <p class="side-links"><a href="/helpers/rules/">How the list works</a> · <a href="/helpers/">Back to all the helpers</a></p>
         </aside>
       </div>
     </section>

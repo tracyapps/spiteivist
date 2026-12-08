@@ -13,14 +13,20 @@
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash"
   },
-  // Lets the Worker email you "Pull up a chair" messages (Cloudflare Email Service).
+  // Lets the Worker email you "Pull up a chair" messages and The Helpers' reports (Cloudflare Email Service).
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "CHAIR_FROM": "chair@spiteivist.com"
-    // CHAIR_TO (your email) is set as a secret in the dashboard, so it never sits in this public repo.
+    // CHAIR_TO (your email) and TURNSTILE_SECRET (the spam check) are secrets in the dashboard, never in this public repo.
   },
+  // The Helpers' private inbox: suggestions and reports. Its tables make themselves the first time they're used.
+  // The ID just says which database; it isn't a secret.
+  "d1_databases": [{ "binding": "DB", "database_name": "spiteivist-helpers", "database_id": "d6ed9e66-a3a8-482d-9a02-652ba59366e8" }],
+  // Once a day (13:00 UTC, 7 am in Milwaukee): wipe emails older than 90 days, and email you the Helpers digest.
+  "triggers": { "crons": ["0 13 * * *"] },
   // Branch previews (Cloudflare builds one for every pull request with `npx wrangler preview`).
-  // Previews get no email binding on purpose, so a test message on a preview can never land in your inbox.
+  // Previews get no email binding and no database on purpose, so a test on a preview can never land in your inbox
+  // or in the real Helpers inbox. On a preview, the Helpers forms say they aren't switched on.
   // On a preview, "Pull up a chair" says sending isn't set up and offers "Copy my message" instead.
   "previews": {
     "vars": {

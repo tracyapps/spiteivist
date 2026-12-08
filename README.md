@@ -51,7 +51,9 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Wallpapers (image files)           | `public/wallpapers/` + `src/data/wallpapers.json` |
 | Colours, type, layout              | `src/styles/*.scss`                         |
 | Cloudflare settings                | `wrangler.jsonc`                            |
-| Form → email handler               | `worker/index.js`                           |
+| Form → email handler               | `worker/chair.js` (routes in `worker/index.js`) |
+| The Helpers' forms, inbox, daily digest | `worker/helpers.js`                    |
+| The Helpers' form pages and thank-yous | `src/pages/helpers/add.astro`, `thanks.astro`, `reported.astro`, `oops.astro`, `not-yet.astro` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
 
@@ -113,6 +115,7 @@ The wiring is in `src/scripts/bridge.js`.
 The site lives on **Cloudflare**. Every push to `main` rebuilds and publishes it. Click-by-click setup, including email for the form and audio storage for the podcast: **[docs/cloudflare-setup.md](docs/cloudflare-setup.md)**.
 
 - **Pull up a chair** posts to `/api/chair`, which `worker/index.js` turns into an email to you. Until the email steps in the setup guide are done, the form offers "Copy my message" instead of pretending it sent. (On `npm run dev` it can't send either, which is expected.)
+- **The Helpers' forms** (suggest a helper, report a listing) post to `/api/helpers/...`, which `worker/helpers.js` saves to a private D1 database. You get urgent reports right away and a digest every morning. Emails people leave are wiped after 90 days. Spam check: Turnstile (setup step 7).
 - **Nightly rebuild** (keeps network feeds fresh) needs the `DEPLOY_HOOK_URL` secret. See the setup guide.
 - **Podcast cover.** Add `public/podcast-cover.png`, 3000 × 3000.
 

@@ -1,0 +1,119 @@
+---
+/*
+  /helpers/add/ : tell us about a helper. A plain HTML form: it posts to /api/helpers/add (worker/helpers.js),
+  which saves it to the private inbox and sends people to /helpers/thanks/. Nothing goes public until tapps publishes it.
+  The choices come from src/data/helpers.yaml.
+*/
+import Page from '../../layouts/Page.astro';
+import HumanCheck from '../../components/helpers/HumanCheck.astro';
+import Contact from '../../components/helpers/Contact.astro';
+import { settings, helperIcon } from '../../lib/helpers';
+import site from '../../data/site.json';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+---
+<Page title="Tell us about a helper · The Helpers" description="Know a group doing the work where you live? Tell us, and we'll check them out and add them to The Helpers.">
+  <a class="skip" href="#add">Skip to the form</a>
+  <main>
+    <section class="r-hero small" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/helpers/">The Helpers</a> <span aria-hidden="true">/</span> <span aria-current="page">Tell us about a helper</span></nav>
+        <h1 id="h1">Who's <span class="paint">showing up?</span></h1>
+        <p class="tape">Pantries, clinics, tenant unions, mutual aid funds, three neighbors with a group chat. If they're public about the work, we want them on the list. We check every one before it goes up.</p>
+      </div>
+    </section>
+
+    <section class="band h-find" id="add" tabindex="-1">
+      <div class="wrap">
+        <form class="h-form h-big" method="post" action="/api/helpers/add">
+          <p class="req-note">Fields marked <span class="req">required</span> need filling in. Everything else is optional.</p>
+
+          <div class="field">
+            <label for="a-name">Their name <span class="req">required</span></label>
+            <input id="a-name" name="name" type="text" required maxlength="200" autocomplete="off">
+          </div>
+          <div class="h-fields two">
+            <div class="field">
+              <label for="a-url">Their website</label>
+              <input id="a-url" name="url" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off" pattern="https://.+" aria-describedby="a-url-hint">
+              <p class="hint" id="a-url-hint">Starts with https://. A social media page is fine.</p>
+            </div>
+            <div class="field">
+              <label for="a-phone">Their phone number</label>
+              <input id="a-phone" name="phone" type="tel" maxlength="40" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="a-what">What do they do? <span class="req">required</span></label>
+            <textarea id="a-what" name="what" required maxlength="1500" rows="3" aria-describedby="a-what-hint"></textarea>
+            <p class="hint" id="a-what-hint">In plain words: what help, and who it's for.</p>
+          </div>
+          <div class="field">
+            <label for="a-places">Where? <span class="req">required</span></label>
+            <textarea id="a-places" name="places" required maxlength="1500" rows="3" aria-describedby="a-places-hint"></textarea>
+            <p class="hint" id="a-places-hint">One place per line, as many as they serve. A city with its state (Milwaukee, WI), a whole state (Wisconsin), "anywhere in the US", or "online".</p>
+          </div>
+
+          <fieldset>
+            <legend>Kind of help <span class="opt">(pick any that fit)</span></legend>
+            <div class="checks">
+              {settings.categories.map(c => <label class="check"><input type="checkbox" name="categories" value={c.id}>{c.label}</label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Safe for, or led by <span class="opt">(only what you know for sure)</span></legend>
+            <p class="hint">Each tag is a promise to someone that it's safe to walk in, so we check every one before it goes up.</p>
+            <div class="checks">
+              {settings.tags.map(t => <label class="check"><input type="checkbox" name="tags" value={t.id}><Fragment set:html={helperIcon(t.icon!)} />{t.label}</label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Getting in the door</legend>
+            <div class="checks">
+              {settings.access.map(a => <label class="check"><input type="checkbox" name="access" value={a.id}>{a.label}</label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What does it cost?</legend>
+            <div class="checks">
+              {settings.cost.map(c => <label class="check"><input type="radio" name="cost" value={c.id}>{c.label}</label>)}
+              <label class="check"><input type="radio" name="cost" value="" checked>Not sure</label>
+            </div>
+          </fieldset>
+
+          <div class="h-fields two">
+            <div class="field">
+              <label for="a-lang">Languages besides English</label>
+              <input id="a-lang" name="languages" type="text" maxlength="300" autocomplete="off" placeholder="Spanish, Hmong…">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="a-note">Anything else we should know?</label>
+            <textarea id="a-note" name="note" maxlength="3000" rows="3" aria-describedby="a-note-hint"></textarea>
+            <p class="hint" id="a-note-hint">How you know them, hours, what it's like to walk in. This note is just for us.</p>
+          </div>
+
+          <div class="promise">
+            <label class="check big"><input type="checkbox" name="public" value="yes" required><span>They're public about what they do, and listing them here won't put them or the people they serve in danger. <span class="req">required</span></span></label>
+            <p class="hint">Not sure? Leave them off and tell them about us instead. Underground networks stay underground.</p>
+          </div>
+
+          <Contact notify />
+
+          <p class="privacy">What we keep: what you typed above, and your email only if you gave one. No IP address, no cookies, nothing about your device. <a href="/helpers/rules/#your-privacy">More on privacy</a>.</p>
+          <HumanCheck />
+          <div class="h-actions">
+            <button class="btn" type="submit">Send it to us</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

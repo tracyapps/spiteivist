@@ -1,0 +1,20 @@
+---
+/*
+  "Want to hear back?" on the Helpers forms: an optional email, and what they're saying yes to.
+  The Worker keeps the email only if they give one, and wipes it once we're done (90 days at most).
+*/
+interface Props { notify?: boolean }
+const { notify = false } = Astro.props;
+---
+<fieldset class="contact">
+  <legend>Want to hear back? <span class="opt">(optional)</span></legend>
+  <div class="field">
+    <label for="c-email">Your email</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="c-email-hint">
+    <p class="hint" id="c-email-hint">Only we see it. We delete it once we're done, and after 90 days at most. No mailing lists, ever.</p>
+  </div>
+  <div class="checks">
+    {notify && <label class="check"><input type="checkbox" name="notify" value="1">Tell me when it's live</label>}
+    <label class="check"><input type="checkbox" name="ask_ok" value="1">OK to email me questions</label>
+  </div>
+</fieldset>

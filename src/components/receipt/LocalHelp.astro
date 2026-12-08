@@ -42,6 +42,6 @@ const data = { topics, places, states };
       </ul>
     </>
   )}
-  <p class="near-more"><a href="/helpers/">See all The Helpers</a>. Know a group doing the work where you live? <button class="link-btn" type="button" data-ask="link" data-about={`The Helpers (from ${about})`}>Tell us about it.</button></p>
+  <p class="near-more"><a href="/helpers/">See all The Helpers</a>. Know a group doing the work where you live? <a href="/helpers/add/">Tell us about it.</a></p>
   <script type="application/json" id="near-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
 </section>
