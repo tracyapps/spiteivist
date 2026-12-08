@@ -1,0 +1,51 @@
+---
+/*
+  The frame around every dashboard page (/admin/...): the menu, the "you're locked out" note, and a status line.
+  These pages are just empty frames. What's in your inbox is only ever fetched from /api/admin/ (worker/admin.js),
+  which checks your Cloudflare Access sign-in first. Search engines are told to stay out.
+*/
+import Page from '../../layouts/Page.astro';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+import '../../styles/admin.scss';
+
+interface Props { title: string; page: 'inbox' | 'item' | 'listings' | 'listing' | 'log' }
+const { title, page } = Astro.props;
+const menu = [
+  { href: '/admin/', label: 'Inbox', on: ['inbox', 'item'] },
+  { href: '/admin/listings/', label: 'Listings', on: ['listings', 'listing'] },
+  { href: '/admin/log/', label: 'Log', on: ['log'] },
+];
+---
+<Page title={`${title} · Helpers dashboard`} description="The Helpers dashboard. Private.">
+  <meta slot="head" name="robots" content="noindex, nofollow">
+  <a class="skip" href="#main">Skip to the dashboard</a>
+  <header class="a-top band">
+    <div class="wrap">
+      <p class="a-name"><a href="/helpers/">The Helpers</a> <span>dashboard</span></p>
+      <nav aria-label="Dashboard">
+        <ul>
+          {menu.map(m => <li><a href={m.href} aria-current={m.on.includes(page) ? 'page' : undefined}>{m.label}</a></li>)}
+        </ul>
+      </nav>
+      <p class="a-who" id="a-who"></p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="band a-main" data-admin={page}>
+    <div class="wrap">
+      <h1 id="h1">{title}</h1>
+      <div class="a-locked" id="a-locked" role="alert" hidden>
+        <h2>Locked</h2>
+        <p id="a-locked-why"></p>
+        <p>The dashboard only opens for you, signed in through Cloudflare Access. Setup is step 9 in <code>docs/cloudflare-setup.md</code>.</p>
+      </div>
+      <p class="a-status" id="a-status" role="status" aria-live="polite"></p>
+      <slot />
+    </div>
+  </main>
+  <script>
+    import '../../scripts/admin.js';
+  </script>
+</Page>

@@ -53,6 +53,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Cloudflare settings                | `wrangler.jsonc`                            |
 | Form → email handler               | `worker/chair.js` (routes in `worker/index.js`) |
 | The Helpers' forms, inbox, daily digest | `worker/helpers.js`                    |
+| The Helpers dashboard (/admin/)   | `src/pages/admin/`, `src/components/admin/`, `src/styles/admin.scss`, `src/scripts/admin.js`, `worker/admin.js` |
 | The Helpers' form pages and thank-yous | `src/pages/helpers/add.astro`, `thanks.astro`, `reported.astro`, `oops.astro`, `not-yet.astro` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
@@ -87,6 +88,8 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 **Add a helper.** Copy `src/content/helpers/_template.yaml`, rename it for the group (`tenant-union-federation.yaml`), and fill it in. The file name becomes its address (`/helpers/tenant-union-federation/`). `places` can be `everywhere`, `online`, a state code like `WI`, or a city with its state like `Milwaukee, WI` (put quotes around a city inside `[ ]`). Categories, tags, access facts and costs come from the lists in `src/data/helpers.yaml`. Only add a tag you've checked: each one is a promise. Set `added` and `checked` to today, and `updated` when something worth an Updated badge changes. A receipt shows a helper in its "Help near you" box when the receipt's `topics` match one of the helper's `categories`.
 
 **Make a place findable by ZIP or nickname.** Add it under `places` in `src/data/helpers.yaml`, with `zips` (ZIP codes or their first 3 digits) and `names` (like `MKE`). Statewide help shows up for a ZIP only once its state's ZIP prefixes are listed there; Wisconsin's are in already.
+
+**Use the dashboard.** Once setup step 9 is done, `spiteivist.com/admin/` is your inbox: open a suggestion, check the filled-in form, and press Publish. It writes the helper's `.yaml` file into this repo for you, and the site rebuilds by itself. Editing a listing there only changes the lines you changed, so your comments in the file stay. Hand-editing the files still works exactly the same.
 
 **Mark a helper.** Add a `marks:` entry to its file: `kind` (apartheid, unsafe, lost-plot or other), one or two sentences of `text`, a `source` link and a `date`. It shows as a public notice on the listing. To take a helper off the site but keep its file, add `hidden: true`.
 

@@ -1,0 +1,23 @@
+---
+/*
+  /admin/listings/ : every helper on the site, A to Z, with a link to edit each one.
+  Made when the site builds, from src/content/helpers/, so it's never out of date for long.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+import { getHelpers } from '../../lib/helpers-list';
+import { monthYear } from '../../lib/helpers';
+const helpers = await getHelpers();
+---
+<AdminShell title="Listings" page="listings">
+  <p><a class="btn" href="/admin/listing/">Add a helper yourself</a></p>
+  <p>{helpers.length} on the site. Hidden ones aren't shown here: edit their file in <code>src/content/helpers/</code> to bring them back.</p>
+  <ul class="a-list">
+    {helpers.map(h => (
+      <li class="a-row">
+        <h2><a href={`/admin/listing/?id=${h.id}`}>{h.data.name}</a></h2>
+        <p class="a-meta">{h.data.places.join(' · ')} · checked {monthYear(h.data.checked)}{h.data.marks?.length ? ` · ${h.data.marks.length} mark${h.data.marks.length === 1 ? '' : 's'}` : ''}</p>
+        <p class="a-meta"><a href={`/helpers/${h.id}/`}>See it on the site</a></p>
+      </li>
+    ))}
+  </ul>
+</AdminShell>

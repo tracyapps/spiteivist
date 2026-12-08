@@ -1,0 +1,168 @@
+---
+/*
+  The listing form on the dashboard: used to publish a suggestion, add a helper yourself, or edit one that's live.
+  Pressing Publish sends it to /api/admin/publish (worker/admin.js), which writes src/content/helpers/<file>.yaml
+  to the repo. The site rebuilds and it's live a couple of minutes later.
+  The choices come from src/data/helpers.yaml, same as the public forms. src/scripts/admin.js fills it in.
+*/
+import { settings, helperIcon } from '../../lib/helpers';
+---
+<form class="h-form h-big a-editor" id="editor" method="post" action="/api/admin/publish" novalidate>
+  <input type="hidden" name="editing" value="">
+  <input type="hidden" name="inbox_id" value="">
+
+  <div class="a-problems" id="problems" role="alert" tabindex="-1" hidden>
+    <h3>Not yet. Fix these first:</h3>
+    <ul></ul>
+  </div>
+
+  <div class="h-fields two">
+    <div class="field">
+      <label for="e-name">Name <span class="req">required</span></label>
+      <input id="e-name" name="name" type="text" maxlength="200" autocomplete="off">
+    </div>
+    <div class="field only-new">
+      <label for="e-file">File name</label>
+      <input id="e-file" name="file" type="text" maxlength="60" autocomplete="off" pattern="[a-z0-9-]+" aria-describedby="e-file-hint">
+      <p class="hint" id="e-file-hint">Becomes its address: /helpers/<b>file-name</b>/. Lowercase and dashes. Leave it blank to make one from the name.</p>
+    </div>
+  </div>
+  <div class="h-fields">
+    <div class="field">
+      <label for="e-url">Website</label>
+      <input id="e-url" name="url" type="url" maxlength="500" autocomplete="off" placeholder="https://">
+    </div>
+    <div class="field">
+      <label for="e-phone">Phone</label>
+      <input id="e-phone" name="phone" type="tel" maxlength="40" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="e-text">Text number</label>
+      <input id="e-text" name="text" type="tel" maxlength="40" autocomplete="off" aria-describedby="e-text-hint">
+      <p class="hint" id="e-text-hint">Only if it's different from the phone.</p>
+    </div>
+  </div>
+  <p class="hint">It needs at least one of these three.</p>
+
+  <div class="field">
+    <label for="e-what">What they do <span class="req">required</span></label>
+    <textarea id="e-what" name="what" maxlength="1500" rows="3"></textarea>
+  </div>
+  <div class="field">
+    <label for="e-places">Places <span class="req">required</span></label>
+    <textarea id="e-places" name="places" maxlength="2000" rows="3" aria-describedby="e-places-hint"></textarea>
+    <p class="hint" id="e-places-hint">One per line: <b>everywhere</b> (anywhere in the US), <b>online</b>, a state code like <b>WI</b>, or a city like <b>Milwaukee, WI</b>.</p>
+    <p class="hint a-typed" id="e-places-typed" hidden></p>
+  </div>
+
+  <fieldset>
+    <legend>Kind of help <span class="req">required</span></legend>
+    <div class="checks">
+      {settings.categories.map(c => <label class="check"><input type="checkbox" name="categories" value={c.id}>{c.label}</label>)}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Safe for, or led by</legend>
+    <p class="hint">Tags are promises. Only tick what you've checked yourself. What they suggested is marked, not ticked.</p>
+    <div class="checks">
+      {settings.tags.map(t => (
+        <label class="check" data-tag={t.id}>
+          <input type="checkbox" name="tags" value={t.id}><Fragment set:html={helperIcon(t.icon!)} />{t.label}
+          <span class="a-suggested" hidden>(they suggested)</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Getting in the door</legend>
+    <div class="checks">
+      {settings.access.map(a => <label class="check"><input type="checkbox" name="access" value={a.id}>{a.label}</label>)}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cost</legend>
+    <div class="checks">
+      {settings.cost.map(c => <label class="check"><input type="radio" name="cost" value={c.id}>{c.label}</label>)}
+      <label class="check"><input type="radio" name="cost" value="" checked>Don't say</label>
+    </div>
+  </fieldset>
+
+  <div class="h-fields">
+    <div class="field">
+      <label for="e-lang">Languages besides English</label>
+      <input id="e-lang" name="languages" type="text" maxlength="300" autocomplete="off" aria-describedby="e-lang-hint">
+      <p class="hint" id="e-lang-hint">With commas: Spanish, Hmong</p>
+    </div>
+    <div class="field">
+      <label for="e-hours">Hours</label>
+      <input id="e-hours" name="hours" type="text" maxlength="300" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="e-address">Street address</label>
+      <input id="e-address" name="address" type="text" maxlength="300" autocomplete="off" aria-describedby="e-address-hint">
+      <p class="hint" id="e-address-hint">Only if it's safe. Never a shelter or safe house.</p>
+    </div>
+  </div>
+
+  <fieldset class="a-marks">
+    <legend>Marks <span class="opt">(public notices, each with a source)</span></legend>
+    <ul class="a-marks-now" id="marks-now"></ul>
+    <template id="mark-row">
+      <li><label class="check big"><input type="checkbox" name="remove_mark" value=""><span>Take off: <b data-f="kind"></b> <span data-f="text"></span> <a data-f="source" target="_blank" rel="noopener">source</a></span></label></li>
+    </template>
+    <div class="h-fields">
+      <div class="field">
+        <label for="e-mark-kind">Add a mark</label>
+        <select id="e-mark-kind" name="mark_kind">
+          <option value="">No new mark</option>
+          {settings.marks.map(m => <option value={m.id}>{m.label}</option>)}
+        </select>
+      </div>
+      <div class="field a-span2">
+        <label for="e-mark-source">Source link</label>
+        <input id="e-mark-source" name="mark_source" type="url" maxlength="500" autocomplete="off" placeholder="https://">
+      </div>
+    </div>
+    <div class="field">
+      <label for="e-mark-text">What they did, in one or two sentences</label>
+      <textarea id="e-mark-text" name="mark_text" maxlength="600" rows="2"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dates and visibility</legend>
+    <div class="checks a-stack">
+      <label class="check big"><input type="checkbox" name="checked_today" value="1" checked><span>I checked this is still true today <span class="opt">(sets "Checked" to today)</span></span></label>
+      <label class="check big only-edit"><input type="checkbox" name="counts_as_update" value="1"><span>Show an Updated badge <span class="opt">(something changed that people should know)</span></span></label>
+      <label class="check big only-edit"><input type="checkbox" name="hidden" value="1"><span>Hide it from the site <span class="opt">(the file stays, so you can bring it back)</span></span></label>
+    </div>
+  </fieldset>
+
+  <div class="h-actions">
+    <button class="btn" type="submit" id="e-go">Publish</button>
+  </div>
+</form>
+
+<section class="a-done" id="done" tabindex="-1" hidden aria-labelledby="done-h">
+  <h2 id="done-h">Published.</h2>
+  <p>It's in the repo. The site rebuilds by itself, so it's live in a couple of minutes: <a id="done-page" href="/helpers/"></a></p>
+  <div class="a-thanks" id="thanks" hidden>
+    <h3>Say thank you</h3>
+    <p id="thanks-sent" hidden>The thank-you went out by itself, and their email is deleted.</p>
+    <div id="thanks-ask" hidden>
+      <p>They asked to hear when it's live. This opens your own mail app with the note written:</p>
+      <p><a class="btn" id="thanks-mail" href="mailto:">Send the thank-you</a></p>
+      <p>Then delete their email from the inbox:</p>
+      <form method="post" action="/api/admin/item">
+        <input type="hidden" name="id" value="">
+        <input type="hidden" name="action" value="forget-email">
+        <input type="hidden" name="back" value="/admin/">
+        <button class="btn ghost" type="submit">Sent. Forget their email</button>
+      </form>
+    </div>
+  </div>
+  <p><a href="/admin/">Back to the inbox</a></p>
+</section>

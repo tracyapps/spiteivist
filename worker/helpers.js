@@ -21,7 +21,7 @@ const MAX_BODY = 40000; // bytes
 const KEEP_EMAIL_DAYS = 90;
 
 /* Report reasons. The words match the Report form on src/pages/helpers/[id].astro. */
-const REASONS = {
+export const REASONS = {
   correction: 'Something is wrong',
   'add-info': 'Add info',
   unsafe: 'Unsafe for someone',
@@ -30,11 +30,11 @@ const REASONS = {
   spam: 'Spam or fake',
   mine: 'This is my group',
 };
-const URGENT = ['unsafe', 'apartheid'];
+export const URGENT = ['unsafe', 'apartheid'];
 
 /* ---------- the database: tables are made the first time they're needed, so there's nothing to set up ---------- */
 let ready = false;
-async function tables(db) {
+export async function tables(db) {
   if (ready) return;
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS inbox (
@@ -157,7 +157,7 @@ export async function reportHelper(request, env, ctx) {
     ctx.waitUntil(emailTapps(env, {
       fromName: 'The Helpers',
       subject: `[Helpers] Urgent report: ${data.name || helper}: ${REASONS[reason]}`,
-      text: describe({ kind: 'report', helper, reason, data, email: c.email, ask_ok: c.ask_ok, created_at: 'just now' }),
+      text: describe({ id: meta.last_row_id, kind: 'report', helper, reason, data, email: c.email, ask_ok: c.ask_ok, created_at: 'just now' }),
     }).catch(err => console.error('urgent email failed', err?.message || err)));
   }
   return goTo(request, '/helpers/reported/');
@@ -189,6 +189,7 @@ function describe(row) {
   }
   if (row.email) lines.push('', `Email: ${row.email}${row.notify ? ' (wants to hear when it is live)' : ''}${row.ask_ok ? ' (OK to ask questions)' : ' (did NOT say OK to questions)'}`);
   lines.push(`Sent: ${row.created_at} UTC`);
+  if (row.id) lines.push(`Open it in your dashboard: ${site}/admin/item/?id=${row.id}`);
   return lines.join('\n');
 }
 
@@ -211,7 +212,7 @@ export async function daily(env) {
     const text = [
       `${results.length - reports} new helper${results.length - reports === 1 ? '' : 's'} suggested, ${reports} report${reports === 1 ? '' : 's'}.`,
       ...results.map(r => '\n────────────\n' + describe(r)),
-      '\n-- The Helpers on spiteivist.com. Nothing here is public until you publish it.',
+      '\n-- The Helpers on spiteivist.com. Nothing here is public until you publish it. Your dashboard: https://spiteivist.com/admin/',
     ].join('\n');
     const sent = await emailTapps(env, { fromName: 'The Helpers', subject: `[Helpers] ${results.length} new in the inbox`, text }).catch(err => {
       console.error('digest email failed', err?.message || err);

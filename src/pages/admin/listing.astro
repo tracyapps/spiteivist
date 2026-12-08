@@ -1,0 +1,14 @@
+---
+/*
+  /admin/listing/?id=wheap : edit a listing that's on the site. /admin/listing/ with no id: add one yourself.
+  From a report, the link adds &from=<report number>&mark=<reason>, so saving also closes the report.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+import ListingEditor from '../../components/admin/ListingEditor.astro';
+---
+<AdminShell title="Listing" page="listing">
+  <noscript><p class="a-status">The dashboard needs JavaScript switched on.</p></noscript>
+  <p class="a-from" id="from" hidden>Editing because of <a href="/admin/">a report</a>. Saving closes it.</p>
+  <p id="see" hidden><a href="/helpers/">See it on the site</a></p>
+  <ListingEditor />
+</AdminShell>

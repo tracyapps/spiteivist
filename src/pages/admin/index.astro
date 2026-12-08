@@ -1,0 +1,32 @@
+---
+/*
+  /admin/ : the Helpers inbox. Suggestions and reports people sent, newest first.
+  The list is fetched from /api/admin/inbox (worker/admin.js) by src/scripts/admin.js, using the <template> below.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+const tabs = [
+  { id: 'open', label: 'To do' },
+  { id: 'done', label: 'Done' },
+  { id: 'rejected', label: 'Turned down' },
+  { id: 'spam', label: 'Spam' },
+];
+---
+<AdminShell title="Inbox" page="inbox">
+  <noscript><p class="a-status">The dashboard needs JavaScript switched on.</p></noscript>
+  <nav class="a-tabs" aria-label="Inbox folders">
+    <ul>
+      {tabs.map(t => <li><a href={`/admin/?status=${t.id}`} data-status={t.id}>{t.label} <span class="a-count" data-count={t.id}></span></a></li>)}
+    </ul>
+  </nav>
+  <p class="a-empty" id="inbox-empty" hidden>Nothing here. Go drink some water.</p>
+  <ul class="a-list" id="inbox"></ul>
+  <template id="inbox-row">
+    <li class="a-row">
+      <p class="a-kind"><span data-f="kind"></span> <span class="a-urgent" data-f="urgent" hidden>Urgent</span></p>
+      <h2><a data-f="link" href="/admin/item/"></a></h2>
+      <p class="a-meta"><span data-f="when"></span> <span data-f="email"></span></p>
+      <p class="a-snip" data-f="snip"></p>
+    </li>
+  </template>
+  <p class="a-foot">Spam is deleted for good after 30 days. Emails are deleted after 90 days, or sooner when you close something.</p>
+</AdminShell>

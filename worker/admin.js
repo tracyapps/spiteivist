@@ -17,8 +17,9 @@
   POST /api/admin/publish                write a listing to the repo (new or edited), from the dashboard's form
   GET  /api/admin/log                    who did what, and when
 */
-import { parse, stringify } from 'yaml';
-import { json, clip } from './lib.js';
+import { parseDocument, Document } from 'yaml';
+import { json, clip, sameSite } from './lib.js';
+import { REASONS, URGENT, tables } from './helpers.js';
 
 const REPO = 'tracyapps/spiteivist';
 const DIR = 'src/content/helpers';
@@ -79,19 +80,39 @@ async function readListing(env, id) {
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`GitHub said ${res.status}`);
   const file = await res.json();
-  return { sha: file.sha, data: parse(fromB64(file.content)) };
+  const text = fromB64(file.content);
+  return { sha: file.sha, text, data: parseDocument(text).toJS() };
 }
 
-async function writeListing(env, id, data, message, sha) {
-  const text = `# ${data.name}. Written by the Helpers dashboard; hand edits are welcome too.\n` + stringify(data, { lineWidth: 0 });
+/*
+  Writing a listing. An edit only touches the lines that changed, so your own comments and layout in the file stay.
+  Short lists are written on one line, [like, this], the same as the hand-made files.
+*/
+function toYaml(data, beforeText) {
+  const doc = beforeText ? parseDocument(beforeText) : new Document({});
+  if (!beforeText) doc.commentBefore = ` ${data.name}. Written by the Helpers dashboard; hand edits are welcome too.`;
+  for (const key of Object.keys(doc.toJS() || {})) if (!(key in data)) doc.delete(key);
+  for (const [key, value] of Object.entries(data)) {
+    if (JSON.stringify(doc.toJS()?.[key]) === JSON.stringify(value)) continue; // unchanged: leave it as it was
+    const node = doc.createNode(value);
+    if (Array.isArray(value) && value.every(v => typeof v !== 'object')) node.flow = true;
+    doc.set(key, node);
+  }
+  return doc.toString({ lineWidth: 0, flowCollectionPadding: false });
+}
+
+async function writeListing(env, id, data, message, before) {
   const res = await github(env, `contents/${DIR}/${id}.yaml`, {
     method: 'PUT',
-    body: JSON.stringify({ message, content: toB64(text), branch: 'main', ...(sha ? { sha } : {}) }),
+    body: JSON.stringify({ message, content: toB64(toYaml(data, before?.text)), branch: 'main', ...(before ? { sha: before.sha } : {}) }),
   });
   if (!res.ok) throw new Error(`GitHub said ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
 /* ---------- turning the dashboard's form into a listing, and checking it ---------- */
+/* the words for a report's reason, and whether it's urgent, so the dashboard doesn't need its own copy */
+const withWords = r => ({ ...r, data: JSON.parse(r.data), reason_label: REASONS[r.reason] || '', urgent: URGENT.includes(r.reason) });
+
 const today = () => new Date().toISOString().slice(0, 10);
 const slugify = s => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60);
 
@@ -152,6 +173,8 @@ export async function admin(request, env, ctx) {
   const who = await whoIsIt(request, env);
   if (!who) return json({ ok: false, error: 'locked', why: env.ACCESS_TEAM ? 'Not signed in.' : 'The dashboard is not set up yet (docs/cloudflare-setup.md, step 9).' }, 401);
   if (!env.DB) return json({ ok: false, error: 'The inbox database is not connected.' }, 503);
+  if (request.method === 'POST' && !sameSite(request)) return json({ ok: false, error: 'Wrong site' }, 403);
+  await tables(env.DB);
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/admin\/?/, '').replace(/\/$/, '');
   const db = env.DB;
@@ -163,13 +186,13 @@ export async function admin(request, env, ctx) {
       const status = ['open', 'done', 'rejected', 'spam'].includes(url.searchParams.get('status')) ? url.searchParams.get('status') : 'open';
       const { results } = await db.prepare('SELECT id, kind, helper, reason, data, email IS NOT NULL AS has_email, notify, ask_ok, status, created_at FROM inbox WHERE status = ? ORDER BY id DESC LIMIT 300').bind(status).all();
       const counts = await db.prepare('SELECT status, COUNT(*) AS n FROM inbox GROUP BY status').all();
-      return json({ ok: true, who, items: results.map(r => ({ ...r, data: JSON.parse(r.data) })), counts: Object.fromEntries(counts.results.map(c => [c.status, c.n])) });
+      return json({ ok: true, who, items: results.map(withWords), counts: Object.fromEntries(counts.results.map(c => [c.status, c.n])) });
     }
 
     if (request.method === 'GET' && path === 'item') {
       const row = await db.prepare('SELECT * FROM inbox WHERE id = ?').bind(Number(url.searchParams.get('id'))).first();
       if (!row) return json({ ok: false, error: 'No such item' }, 404);
-      return json({ ok: true, who, item: { ...row, data: JSON.parse(row.data) } });
+      return json({ ok: true, who, item: withWords(row) });
     }
 
     if (request.method === 'POST' && path === 'item') {
@@ -186,7 +209,8 @@ export async function admin(request, env, ctx) {
           .bind(...(closing ? [action, action, id] : [action, id])).run();
         await log(action, `Marked ${action}`, id);
       } else return json({ ok: false, error: 'Unknown action' }, 400);
-      return Response.redirect(new URL(f.get('back') || '/admin/', request.url).href, 303);
+      const back = String(f.get('back') || '');
+      return Response.redirect(new URL(back.startsWith('/admin/') ? back : '/admin/', request.url).href, 303);
     }
 
     if (request.method === 'GET' && path === 'listing') {
@@ -209,7 +233,7 @@ export async function admin(request, env, ctx) {
       const data = listingFrom(f, l, before?.data);
       const bad = problems(data, l, f);
       if (bad.length) return json({ ok: false, problems: bad }, 400);
-      await writeListing(env, id, data, `The Helpers: ${editing ? 'update' : 'add'} ${data.name} (from the dashboard)`, before?.sha);
+      await writeListing(env, id, data, `The Helpers: ${editing ? 'update' : 'add'} ${data.name} (from the dashboard)`, before);
 
       const inboxId = Number(f.get('inbox_id')) || null;
       await log(editing ? 'updated' : 'published', `${editing ? 'Updated' : 'Published'} ${data.name}`, inboxId, id);
