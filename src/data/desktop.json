@@ -9,7 +9,6 @@
     { "label": "SpiteBox", "icon": "spitebox", "window": "w-player" },
     { "label": "Network", "icon": "network", "page": "/network/" },
     { "label": "Zine", "icon": "zine", "window": "w-zine" },
-    { "label": "Wallpaper", "icon": "wallpaper", "window": "w-paper" },
     { "label": "Take action", "icon": "take-action", "window": "w-act" },
     { "label": "Pull up a chair", "icon": "chair", "chair": "other" }
   ],

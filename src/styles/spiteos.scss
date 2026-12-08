@@ -56,6 +56,9 @@ button{font:inherit;color:inherit}
 .menubar ul button:hover{background:#333}
 .tray{margin-inline-start:auto;display:flex;align-items:center;gap:14px}
 .clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tray-b{display:inline-flex;align-items:center;gap:7px;background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;color:#fff;font:inherit;font-stretch:inherit;cursor:pointer}
+.tray-b:hover{background:#333}
+.tray-b svg{width:20px;height:20px;flex:none}
 .nowplaying{font:400 20px/1 var(--pix);color:var(--glow);white-space:nowrap;max-width:28ch;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- desktop ---------- */

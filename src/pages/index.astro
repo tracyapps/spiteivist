@@ -71,6 +71,8 @@ import '../styles/spiteos.scss';
   </nav>
   <div class="tray">
     <span class="nowplaying" id="np-tray" aria-hidden="true"></span>
+    <!-- settings-type apps live up here, not on the desktop -->
+    <button class="tray-b" type="button" data-open="w-paper"><Fragment set:html={icon('wallpaper')} />Wallpaper</button>
     <span class="clock" id="clock" aria-hidden="true"></span>
   </div>
 </header>
