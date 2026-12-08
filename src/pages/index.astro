@@ -6,11 +6,15 @@
     Windows          -> src/windows/ (one file each)
     Footer/taskbar, wordmark, memory toast text -> src/data/site.json
     Logo             -> src/icons/spite-bottle.svg
+    On phones        -> the same desktop becomes a home screen (src/components/os/Phone*.astro, src/styles/phone.scss)
 */
 import site from '../data/site.json';
 import nav from '../data/nav.json';
 import desktop from '../data/desktop.json';
 import DesktopIcon from '../components/os/DesktopIcon.astro';
+import PhoneTop from '../components/os/PhoneTop.astro';
+import PhoneNav from '../components/os/PhoneNav.astro';
+import phone from '../data/phone.json';
 import { icon } from '../lib/icons';
 import { actionAttrs } from '../lib/actions';
 import Welcome from '../windows/Welcome.astro';
@@ -43,9 +47,20 @@ import '../styles/spiteos.scss';
   <link rel="alternate" type="application/rss+xml" title={site.podcast.title} href="/podcast/feed.xml">
   <meta property="og:title" content={site.name}>
   <meta property="og:description" content={site.description}>
+  <script is:inline>
+    // runs before paint: if motion was switched off (remembered) or the device asks for less motion, start calm
+    var calm = null; try { calm = (JSON.parse(localStorage.getItem('spiteos') || '{}') || {}).calm; } catch (e) {}
+    if (calm === true || (calm == null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('calm');
+    // phones: a link asking for a page in SpiteOS's browser window (/?open=/toolkit/) just opens that page
+    if (matchMedia('(max-width: 760px)').matches) {
+      var page = new URLSearchParams(location.search).get('open') || (location.hash === '#toolkit' ? '/toolkit/' : '');
+      if (/^\/(?!\/)/.test(page)) location.replace(page);
+    }
+  </script>
 </head>
 <body>
 <a class="skip" href="#desk">Skip to the desktop</a>
+<PhoneTop home title="SpiteOS" />
 
 <!-- first visit: ask before remembering anything (taskbar.js shows it) -->
 <section class="toast" id="toast" aria-labelledby="toast-t" hidden>
@@ -81,10 +96,19 @@ import '../styles/spiteos.scss';
   <h1 class="sr">Spiteivist: an operating system built out of spite</h1>
   <div class="paper-name" aria-hidden="true">spite</div>
 
-  <div class="icons" role="list" aria-label="Desktop">
+  <!-- phones only: a widget at the top of the home screen (words in src/data/phone.json) -->
+  <div class="widget" data-home-screen>
+    <p class="widget-wm" aria-hidden="true"><b>{site.wordmark.bold}</b><span>{site.wordmark.thin}</span></p>
+    <p class="widget-tag">{site.wordmark.tagline}</p>
+    <a class="widget-go" href="/helpers/"><Fragment set:html={icon('helpers')} /><span><b>{phone.widgetLink}</b> {phone.widgetNote}</span></a>
+  </div>
+
+  <div class="icons" role="list" aria-label="Desktop" data-home-screen>
     {desktop.icons.map(item => <DesktopIcon item={item} />)}
   </div>
 
+  <!-- on laptops the dock does nothing (its parts sit by the bottom right corner); on phones it's the strip along the bottom -->
+  <div class="dock" data-home-screen>
   <div class="junk" role="list" aria-label="Legacy software">
     {desktop.junk.map(j => (
       <div role="listitem"><button class="ico sys" type="button" data-open={`w-${j.id}`} data-sys={j.id} data-name={j.label}><Fragment set:html={icon(j.icon)} /><span set:html={j.label.replace(/([a-z])([A-Z])/g, '$1<wbr>$2').replace('.', '<wbr>.')} /></button></div>
@@ -92,6 +116,7 @@ import '../styles/spiteos.scss';
   </div>
 
   <button class="ico bin" type="button" id="bin" data-open="w-bin"><Fragment set:html={icon('dustbin')} /><i class="flames" aria-hidden="true"><svg viewBox="0 0 60 44"><path class="f f1" d="M14 44C4 36 6 26 12 18C12 26 16 28 18 24C18 16 22 8 28 2C28 14 36 18 36 28C38 24 40 22 40 16C48 24 50 36 42 44Z" fill="#ff4545" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path class="f f2" d="M20 44C14 38 16 32 20 26C21 31 24 32 25 29C25 23 28 18 31 14C32 22 37 25 37 32C39 30 40 28 40 25C44 31 44 39 39 44Z" fill="#ff7a1f"/><path class="f f3" d="M25 44C22 40 23 36 26 32C27 35 29 35 29 33C29 30 31 27 33 25C34 30 36 33 36 37C36 41 35 43 34 44Z" fill="#ffd60a"/><rect class="ember e1" x="8" y="10" width="3" height="3" fill="#ffd60a"/><rect class="ember e2" x="46" y="6" width="3" height="3" fill="#ff86cc"/><rect class="ember e3" x="30" y="0" width="2.5" height="2.5" fill="#ffd60a"/></svg></i><span id="bin-label">Dustbin of History</span></button>
+  </div>
 
   <Welcome />
   <Browser />
@@ -122,6 +147,7 @@ import '../styles/spiteos.scss';
   </p>
   <p class="foot-links"><a href="/about/">About</a> · <a href="/podcast/feed.xml">Podcast RSS</a> · <span>{site.footer[1]}</span></p>
 </footer>
+<PhoneNav />
 
 <script>
   import '../scripts/spiteos.js';

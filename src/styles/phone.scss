@@ -1,0 +1,155 @@
+/* THE PHONE VERSION  screens 760px wide or less (the same line SpiteOS already uses)
+   IDEA    SpiteOS as a phone: the desktop icons become a home screen of apps, every page opens full screen as its own app,
+           a status bar on top pulls down into a shade (menu, quick settings, search), and an old-school button bar sits
+           along the bottom (Back, Home, Menu). Buttons, not swipe-up, so nothing fights the phone's own gestures.
+   PARTS   src/components/os/PhoneTop.astro (status bar + shade), PhoneNav.astro (buttons), src/scripts/phone.js
+   COLOUR  black ink chrome like the laptop menu bar and taskbar; candy tiles; sun-yellow focus ring.
+   MOTION  the shade drops down, apps zoom open. All of it stops under .calm and prefers-reduced-motion.
+   Contrast: white on #111 is 18:1; ink on every candy colour is 9:1 or better; #d9d4cc on #111 is 13:1. */
+
+:root{
+  --ph-top:46px;     /* status bar height */
+  --ph-nav:64px;     /* button bar height (plus the phone's own safe area below it) */
+  --ph-ink:#111;
+  --ph-paper:#fffdf8;
+  --ph-sun:#ffd60a;
+  --ph-mint:#5be3b5;
+  --ph-grey:#d9d4cc;
+  --ph-chrome:"Archivo Variable", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --ph-display:"Unbounded", "Arial Black", sans-serif;
+  --ph-text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+/* laptops, and pages shown inside SpiteOS's browser window: no phone parts */
+.ph-top,.ph-nav{display:none}
+.framed .ph-top,.framed .ph-nav,.framed .ph-shade{display:none!important}
+
+@media (max-width:760px){
+  /* ---------- the status bar ---------- */
+  .ph-top{
+    position:sticky;top:0;z-index:700;display:flex;align-items:center;gap:10px;width:100%;
+    height:var(--ph-top);margin:0;padding:0 12px;border:0;border-bottom:2px solid #000;
+    background:var(--ph-ink);color:#fff;font:700 15px/1 var(--ph-chrome);font-stretch:86%;text-align:left;cursor:pointer;
+    touch-action:none;           /* so pulling it down opens the shade instead of reloading the page */
+    view-transition-name:ph-top; /* stays put while pages change underneath */
+  }
+  .ph-app{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+  .ph-app svg{width:22px;height:22px;flex:none}
+  .ph-app span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph-grab{width:38px;height:5px;border-radius:9px;background:#6b6560;flex:none}
+  .ph-right{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+  .ph-menu{display:inline-flex;align-items:center;gap:4px;color:var(--ph-grey);font-weight:600}
+  .ph-menu svg{width:14px;height:14px}
+  .ph-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ph-top:focus-visible{outline:3px solid var(--ph-sun);outline-offset:-5px;box-shadow:none}
+
+  /* ---------- the button bar ---------- */
+  .ph-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    height:calc(var(--ph-nav) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);
+    background:var(--ph-ink);border-top:2px solid #000;
+    view-transition-name:ph-nav;
+  }
+  .ph-nav button,.ph-nav a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:6px 4px;border:0;border-radius:12px;
+    background:none;color:#fff;font:700 12px/1 var(--ph-chrome);font-stretch:88%;letter-spacing:.03em;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ph-nav svg{width:24px;height:24px}
+  .ph-nav button:active,.ph-nav a:active{background:#2c2c2c}
+  .ph-nav [aria-disabled=true]{color:#8f8983}   /* nothing to go back to; still 5:1 on ink */
+  /* the home button: a chunky round one, like the hardware button it's named after */
+  .ph-home svg{width:30px;height:30px;color:var(--ph-sun)}
+  .ph-nav :focus-visible{outline:3px solid var(--ph-sun);outline-offset:-3px;box-shadow:none}
+
+  /* pages: leave room for the button bar, and never scroll a focused thing (or a #jump target) under either bar */
+  html:not(.framed) body{padding-bottom:calc(var(--ph-nav) + env(safe-area-inset-bottom))}
+  html:not(.framed){scroll-padding-top:calc(var(--ph-top) + 8px);scroll-padding-bottom:calc(var(--ph-nav) + env(safe-area-inset-bottom) + 8px)}
+  html:not(.framed) .skip:focus{top:calc(var(--ph-top) + 8px);z-index:800}
+}
+
+/* ---------- the shade ---------- */
+.ph-shade{
+  position:fixed;inset:0 0 auto;width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:0;padding:0;border:0;
+  background:var(--ph-ink);color:#fff;border-radius:0 0 22px 22px;box-shadow:0 6px 0 #000;overflow:auto;overscroll-behavior:contain;
+  font:16px/1.4 var(--ph-text);
+}
+.ph-shade::backdrop{background:rgba(17,17,17,.55)}
+.ph-shade[open]{animation:ph-drop .26s cubic-bezier(.2,.9,.3,1)}
+.ph-shade[open]::backdrop{animation:ph-fade .26s ease-out}
+@keyframes ph-drop{from{transform:translateY(-100%)}}
+@keyframes ph-fade{from{opacity:0}}
+.ph-shade :focus-visible{outline:3px solid var(--ph-sun);outline-offset:2px;box-shadow:none}
+.ph-sheet{display:grid;gap:18px;padding:16px 16px 0}
+.ph-sheet:focus{outline:none}   /* the shade itself takes focus when it opens, so the keyboard doesn't pop up */
+.ph-shade .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ph-shade p{margin:0}
+
+.ph-head{display:grid;gap:4px}
+.ph-wm{font-size:30px;line-height:1;letter-spacing:-.02em}
+.ph-wm b{font:900 1em/1 var(--ph-display)}
+.ph-wm span{font:200 1em/1 var(--ph-display)}
+.ph-tag{font:500 13px/1 var(--ph-chrome);letter-spacing:.05em;color:var(--ph-grey)}
+.ph-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px!important;font:700 15px/1.2 var(--ph-chrome);font-stretch:88%;color:var(--ph-grey)}
+.ph-when span:first-child{font:900 34px/1 var(--ph-display);color:#fff;font-variant-numeric:tabular-nums}
+
+/* quick settings: big tiles, lit up when on */
+.ph-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ph-tile{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:84px;padding:12px;
+  border:3px solid #3a3633;border-radius:18px;background:#1f1d1b;color:#fff;font:750 15px/1.1 var(--ph-chrome);font-stretch:88%;
+  text-align:left;text-decoration:none;cursor:pointer;
+}
+.ph-tile svg{width:26px;height:26px}
+.ph-dot{width:34px;height:20px;border-radius:999px;border:2px solid var(--ph-grey);position:relative}
+.ph-dot::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ph-grey);transition:transform .15s}
+.ph-tile[aria-checked=true]{background:var(--ph-mint);border-color:var(--ph-mint);color:var(--ph-ink)}
+.ph-tile[aria-checked=true] .ph-dot{border-color:var(--ph-ink);background:var(--ph-ink)}
+.ph-tile[aria-checked=true] .ph-dot::after{background:var(--ph-mint);transform:translateX(14px)}
+
+/* search */
+.ph-search{display:grid;gap:6px}
+.ph-search label{font:750 15px/1.2 var(--ph-chrome);font-stretch:88%}
+.ph-search input{width:100%;min-height:50px;padding:10px 16px;border:3px solid var(--ph-paper);border-radius:999px;background:var(--ph-paper);color:var(--ph-ink);font:700 18px/1.2 var(--ph-text)}
+.ph-search input:focus-visible{outline-offset:3px}
+.ph-hint{font-size:14px;color:var(--ph-grey)}
+.ph-count{font-weight:700;font-size:15px}
+.ph-count:empty{display:none}
+
+/* the menu, and search results: big rows, easy to hit */
+.ph-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ph-list a{display:flex;align-items:center;min-height:52px;padding:10px 16px;border-radius:14px;background:#1f1d1b;color:#fff;font:750 18px/1.2 var(--ph-chrome);font-stretch:90%;text-decoration:none}
+.ph-list a::after{content:"›";margin-left:auto;padding-left:12px;font:400 26px/1 var(--ph-text);color:var(--ph-grey)}
+.ph-list a:active{background:#2c2c2c}
+.ph-found a{background:var(--ph-paper);color:var(--ph-ink)}
+.ph-found a::after{color:var(--ph-ink)}
+
+.ph-foot{font-size:14px;color:var(--ph-grey)}
+.ph-foot span{display:block;margin-top:2px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* close: a grab handle you can push up, or tap */
+.ph-close{
+  position:sticky;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:calc(100% + 32px);margin:0 -16px;
+  padding:10px 0 12px;border:0;background:var(--ph-ink);color:var(--ph-grey);font:700 14px/1 var(--ph-chrome);font-stretch:88%;
+  cursor:pointer;touch-action:none;border-radius:0 0 22px 22px;
+}
+.ph-close .ph-grab{display:block;width:44px;height:5px;border-radius:9px;background:#6b6560}
+.ph-shade .ph-close:focus-visible{outline-offset:-6px}
+
+/* ---------- pages open like apps (browsers that know view transitions; the rest just load) ---------- */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:ph-out .2s ease-in both}
+  ::view-transition-new(root){animation:ph-in .28s cubic-bezier(.2,.9,.3,1) both}
+}
+@keyframes ph-in{from{transform:scale(.9);opacity:0;border-radius:28px}}
+@keyframes ph-out{to{opacity:.4}}
+
+/* ---------- motion off ---------- */
+.calm .ph-shade[open],.calm .ph-shade[open]::backdrop{animation:none}
+.calm .ph-dot::after{transition:none}
+@media (prefers-reduced-motion:reduce){
+  .ph-shade[open],.ph-shade[open]::backdrop{animation:none}
+}
+
+@media print{.ph-top,.ph-nav,.ph-shade{display:none!important}}

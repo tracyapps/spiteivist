@@ -7,3 +7,5 @@
   a:focus-visible{outline:3px solid #ffd60a;outline-offset:2px;box-shadow:none}
 }
 .framed .standalone{display:none}
+/* phones get the phone's status bar and buttons instead (src/styles/phone.scss) */
+@media (max-width:760px){html:not(.framed) .standalone{display:none}}

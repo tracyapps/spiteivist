@@ -101,14 +101,19 @@ const data = { states: stateNames };
           Nobody's listed for that yet. Know a helper there? <a href="/helpers/add/">Tell us about them.</a>
         </p>
 
-        {groups.map(g => (
-          <section class="h-group" id={`g-${g.key}`} data-group={g.key} data-state={g.state ?? '*'} aria-labelledby={`gh-${g.key}`} tabindex="-1">
-            <h2 id={`gh-${g.key}`}>{g.label}</h2>
-            <ul class="h-list">
-              {g.entries.map(e => <HelperCard entry={e} group={g.key} />)}
-            </ul>
-          </section>
-        ))}
+        <div class="h-results">
+          {groups.map(g => (
+            <section class="h-group" id={`g-${g.key}`} data-group={g.key} data-state={g.state ?? '*'} aria-labelledby={`gh-${g.key}`} tabindex="-1">
+              <h2 id={`gh-${g.key}`}>{g.label}</h2>
+              <ul class="h-list">
+                {g.entries.map(e => <HelperCard entry={e} group={g.key} />)}
+              </ul>
+            </section>
+          ))}
+
+          <!-- phones only: a button that rides along the bottom of the list (only while the list is on screen), back up to the search -->
+          <a class="to-find" href="#find">Back to the search</a>
+        </div>
 
         <div class="h-foot">
           <p><b>Know a helper we're missing?</b> Groups, programs, clinics, pantries, unions, mutual aid. If they're public about the work, we want them here.</p>

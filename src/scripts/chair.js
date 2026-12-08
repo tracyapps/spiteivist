@@ -45,7 +45,7 @@ export const openChair = (kind, where, from) => {
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-chair]');
-  if (b) openChair(b.dataset.chair, b.dataset.about, b);
+  if (b && !(b.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey))) { e.preventDefault(); openChair(b.dataset.chair, b.dataset.about, b); }
 });
 $('b-suggest').addEventListener('click', e => {
   const page = S.current();
