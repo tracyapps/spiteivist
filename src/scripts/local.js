@@ -1,5 +1,6 @@
 /*
-  "Help near you": matches what someone types (a city, state or ZIP) against the places in src/content/local/.
+  "Help near you": matches what someone types (a city, state or ZIP) against the places The Helpers serve
+  (src/content/helpers/, gathered by place in src/lib/helpers-list.ts).
   The list of places is already in the page (the #near-data script tag), so the search happens right here.
   Nothing typed is stored, and nothing is sent anywhere.
 */
@@ -23,7 +24,7 @@ if (form && out && raw) {
     return null;
   }
 
-  // a "statewide" place is one named after its state, like wisconsin.yaml
+  // a "statewide" place is a whole state (a helper whose places include "WI")
   const statewide = p => p.state && clean(p.place) === clean(states[p.state] || '');
 
   function find(text) {
@@ -53,12 +54,21 @@ if (form && out && raw) {
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
+  // one helper: its name (linked to its website when it has one), what it does, and a number to call
   function link(r) {
     const li = el('li');
-    const a = el('a', null, r.name);
-    a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-    a.append(el('span', 'sr', ' (opens in a new tab)'));
-    li.append(a, el('span', null, r.note));
+    if (r.url) {
+      const a = el('a', null, r.name);
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+      a.append(el('span', 'sr', ' (opens in a new tab)'));
+      li.append(a);
+    } else li.append(el('b', null, r.name));
+    li.append(el('span', null, r.note));
+    if (r.phone) {
+      const call = el('a', null, `Call ${r.phone}`);
+      call.href = `tel:${r.phone.replace(/[^\d+]/g, '')}`;
+      const line = el('span'); line.append(call); li.append(line);
+    }
     return li;
   }
 

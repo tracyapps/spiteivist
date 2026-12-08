@@ -1,0 +1,51 @@
+---
+/*
+  One helper on the list at /helpers/. The full listing is its own page (/helpers/<file-name>/).
+  The data-* attributes are what the search (src/scripts/helpers.js) reads. They hold no one's private info.
+*/
+import { tag, access, cost, mark, badge, monthYear, host, helperIcon, category } from '../../lib/helpers';
+import { clean, type Entry } from '../../lib/helpers-list';
+
+interface Props { entry: Entry; group: string }
+const { entry, group } = Astro.props;
+const hid = `h-${group}-${entry.helper.id}`;
+const h = entry.helper;
+const d = h.data;
+const fresh = badge(d);
+const facts = [d.cost && cost[d.cost].label, ...d.access.map(a => access[a].label), d.languages.length ? `Also in ${d.languages.join(', ')}` : ''].filter(Boolean);
+const search = clean([d.name, d.what, ...d.categories.map(c => category[c].label), ...d.tags.map(t => tag[t].label)].join(' '));
+---
+<li
+  class="helper"
+  data-id={h.id}
+  data-search={search}
+  data-cats={d.categories.join(' ')}
+  data-tags={d.tags.join(' ')}
+  data-access={[...d.access, d.cost === 'free' ? 'free' : ''].join(' ').trim()}
+  data-fresh={fresh ?? ''}
+  data-scope={entry.scope}
+  data-names={entry.names.join('|')}
+  data-zips={entry.zips.join('|')}
+>
+  <article aria-labelledby={hid}>
+    {fresh && <p class={`badge ${fresh}`}><Fragment set:html={helperIcon(fresh)} />{fresh === 'new' ? 'New' : 'Updated'}</p>}
+    <h3 id={hid}><a href={`/helpers/${h.id}/`}>{d.name}</a></h3>
+    <p class="where">{entry.scope === 'city' ? entry.cities.join(' · ') : entry.where}</p>
+    <p class="what">{d.what}</p>
+    {d.tags.length > 0 && (
+      <ul class="tag-row" aria-label="Safe for, or led by">
+        {d.tags.map(t => <li><Fragment set:html={helperIcon(tag[t].icon!)} />{tag[t].label}</li>)}
+      </ul>
+    )}
+    {facts.length > 0 && <p class="facts">{facts.join(' · ')}</p>}
+    {d.marks.map(m => (
+      <p class="mark"><Fragment set:html={helperIcon('heads-up')} /><span><b>{mark[m.kind].label}:</b> {m.text}</span></p>
+    ))}
+    <p class="reach">
+      {d.url && <a href={d.url} target="_blank" rel="noopener">{host(d.url).split('/')[0]}<span class="sr"> (opens in a new tab)</span></a>}
+      {d.phone && <a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>Call {d.phone}</a>}
+      {d.text && <a href={`sms:${d.text.replace(/[^\d+]/g, '')}`}>Text {d.text}</a>}
+    </p>
+    <p class="checked">Checked {monthYear(d.checked)}</p>
+  </article>
+</li>

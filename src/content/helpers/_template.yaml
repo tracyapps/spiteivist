@@ -1,0 +1,30 @@
+# Copy this file and rename it for the group (lowercase, dashes): power-to-the-people-mke.yaml
+# Files starting with _ are skipped, so this one never shows on the site.
+# The file name becomes its address: /helpers/<file-name>/
+# Lists to pick from (categories, tags, access, cost) are in src/data/helpers.yaml.
+
+name: Name of the group or program
+url: https://their-website.org/        # leave out if they have no site (then give a phone or text number)
+# phone: "(414) 555-0100"
+# text: "(414) 555-0101"
+what: What they do, in plain words. Who it's for. One to three sentences.
+categories: [food]                      # one or more
+places:                                 # one or more. In a [list on one line], put quotes around a city: ["Milwaukee, WI"]
+  - Milwaukee, WI                       # a city or county, with its state
+  # - WI                                # a whole state
+  # - everywhere                        # anywhere in the US
+  # - online                            # online or by phone, from anywhere
+tags: []                                # only ones you've checked, like [queer, trans, no-cops]
+# access: [no-id, walk-in]
+# cost: free
+# languages: [Spanish]
+# hours: Tuesdays 4 to 7 pm
+# address: only if it's safe to publish. Never for shelters or safe houses.
+added: 2026-12-08                       # today, when it goes on the list
+checked: 2026-12-08                     # the last day someone made sure this is still true
+# updated: 2026-12-20                   # set when something changed that deserves an Updated badge
+# marks:                                # a public notice. Every mark needs a source.
+#   - kind: apartheid                   # apartheid, unsafe, lost-plot or other
+#     text: What they did, in one or two sentences.
+#     source: https://where-we-learned-it/
+#     date: 2026-12-08

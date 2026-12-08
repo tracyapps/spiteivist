@@ -1,0 +1,86 @@
+---
+/*
+  /helpers/<file-name>/ : one helper's full listing. The words come from src/content/helpers/<file-name>.yaml.
+*/
+import Page from '../../layouts/Page.astro';
+import { getHelpers, placesOf, type Helper } from '../../lib/helpers-list';
+import { tag, access, cost, mark, category, badge, monthYear, host, helperIcon } from '../../lib/helpers';
+import site from '../../data/site.json';
+import '../../fonts/receipt.js';
+import '../../styles/toolkit.scss';
+import '../../styles/receipt.scss';
+import '../../styles/helpers.scss';
+
+export async function getStaticPaths() {
+  return (await getHelpers()).map(helper => ({ params: { id: helper.id }, props: { helper } }));
+}
+const { helper } = Astro.props as { helper: Helper };
+const d = helper.data;
+const fresh = badge(d);
+const places = placesOf(helper);
+const dial = (n: string) => n.replace(/[^\d+]/g, '');
+---
+<Page title={`${d.name} · The Helpers`} description={d.what}>
+  <a class="skip" href="#listing">Skip to the listing</a>
+  <main>
+    <section class="r-hero small" aria-labelledby="h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here"><a href="/helpers/">The Helpers</a> <span aria-hidden="true">/</span> <span aria-current="page">{d.name}</span></nav>
+        <h1 id="h1">{d.name}</h1>
+      </div>
+    </section>
+
+    <section class="band h-find" id="listing" tabindex="-1">
+      <div class="wrap h-one">
+        <article class="helper solo" aria-labelledby="h1">
+          {fresh && <p class={`badge ${fresh}`}><Fragment set:html={helperIcon(fresh)} />{fresh === 'new' ? 'New' : 'Updated'}</p>}
+          <p class="what big">{d.what}</p>
+
+          {d.marks.map(m => (
+            <div class="mark">
+              <Fragment set:html={helperIcon('heads-up')} />
+              <p><b>{mark[m.kind].label}:</b> {m.text} <span class="src">Source: <a href={m.source} target="_blank" rel="noopener">{host(m.source)}<span class="sr"> (opens in a new tab)</span></a>, {monthYear(m.date)}.</span></p>
+            </div>
+          ))}
+
+          <dl class="facts-list">
+            <dt>Reach them</dt>
+            <dd class="reach">
+              {d.url && <a href={d.url} target="_blank" rel="noopener">{host(d.url)}<span class="sr"> (opens in a new tab)</span></a>}
+              {d.phone && <a href={`tel:${dial(d.phone)}`}>Call {d.phone}</a>}
+              {d.text && <a href={`sms:${dial(d.text)}`}>Text {d.text}</a>}
+            </dd>
+            <dt>Where</dt>
+            <dd>{places.map(p => p.label).join(' · ')}</dd>
+            {d.address && <><dt>Address</dt><dd>{d.address}</dd></>}
+            {d.hours && <><dt>Hours</dt><dd>{d.hours}</dd></>}
+            <dt>Kind of help</dt>
+            <dd class="links">{d.categories.map(c => <a href={`/helpers/?kind=${c}`}>{category[c].label}</a>)}</dd>
+            {d.tags.length > 0 && <>
+              <dt>Safe for, or led by</dt>
+              <dd><ul class="tag-row">{d.tags.map(t => <li><a class="pin" href={`/helpers/?tag=${t}`}><Fragment set:html={helperIcon(tag[t].icon!)} />{tag[t].label}</a> <span class="note">{tag[t].note}</span></li>)}</ul></dd>
+            </>}
+            {d.cost && <><dt>Cost</dt><dd>{cost[d.cost].label}</dd></>}
+            {d.access.length > 0 && <><dt>Getting in the door</dt><dd>{d.access.map(a => access[a].label).join(' · ')}</dd></>}
+            {d.languages.length > 0 && <><dt>Also in</dt><dd>{d.languages.join(', ')}</dd></>}
+            <dt>On the list since</dt>
+            <dd>{monthYear(d.added)}{d.updated && `, updated ${monthYear(d.updated)}`}</dd>
+            <dt>Last checked</dt>
+            <dd>{monthYear(d.checked)}</dd>
+          </dl>
+        </article>
+
+        <aside class="h-side" aria-label="Keep this listing honest">
+          <h2>Keep it honest</h2>
+          <p>Moved, closed, changed, or stopped being safe for someone? A person reads every message, and nothing changes until we've checked.</p>
+          <div class="asks">
+            <button class="btn" type="button" data-ask="correction" data-about={`The Helpers: ${d.name}`}>Something's wrong</button>
+            <button class="btn ghost" type="button" data-ask="link" data-about={`The Helpers: more about ${d.name}`}>Add info</button>
+          </div>
+          <p><a href="/helpers/rules/">How the list works</a> · <a href="/helpers/">Back to all the helpers</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="band"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>
