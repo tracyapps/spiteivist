@@ -11,7 +11,7 @@ The rules page people see is `src/content/helpers-rules.mdx`. This brief follows
 - Run `npm run build` before you push. It checks every file against the rules in `src/content.config.ts` and names any file that's wrong.
 - Merging the pull request is what publishes the listings. Nothing goes live without tapps.
 
-If you can't open pull requests, send the files any way you can and they'll be added by hand. A bulk CSV import is coming later. Use the YAML files for now.
+If you can't open pull requests, fill in the spreadsheet template instead: `https://spiteivist.com/helpers/helpers-template.csv` (same rules, lists separated by semicolons, and a `source` column for how you checked it). tapps imports it on the dashboard.
 
 ## Who counts
 

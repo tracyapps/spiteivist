@@ -157,7 +157,10 @@ The dashboard lets you read the inbox, publish suggestions, edit listings and ad
 4. **Permissions** → **Repository permissions** → **Contents** → **Read and write**. Nothing else.
 5. **Generate**, copy it, and add it in Cloudflare as a Secret named `GITHUB_TOKEN` (same place as step B3). GitHub only shows it once.
 
-**D. Try it.** Open `https://spiteivist.com/admin/`. Access asks for your email, then the inbox opens. If it says **Locked**, step B isn't saved yet, or the AUD tag has a typo.
+**D. Try it.** Open `https://spiteivist.com/admin/`. Access asks you to sign in (any login method you set up in Cloudflare One works), then the inbox opens. If it says **Locked**, the box says exactly which part to fix:
+- *No Cloudflare Access sign-in came with this page:* the Access app doesn't cover that address yet. Check both paths in step A3.
+- *Signed in through … but ACCESS_TEAM says …:* set `ACCESS_TEAM` to the first part of the address it names. The whole domain works too.
+- *For a different Access app than ACCESS_AUD:* copy the AUD tag again (step B1). If you made two apps (one per path), put both tags in `ACCESS_AUD` with a comma between them.
 
 **The thank-you email.** On the free plan the Worker can only email you, so after you publish a suggestion from someone who asked to hear back, the dashboard shows **Send the thank-you**: it opens your own mail app with the note written. Then press **Sent. Forget their email**. If you ever move to Workers Paid, add a Secret `THANK_YOU_AUTO` = `on` and it sends by itself.
 

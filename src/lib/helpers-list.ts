@@ -3,12 +3,17 @@
   the Receipt's "Help near you" box expects. Nothing to edit here; listings live in src/content/helpers/.
 */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { parse } from 'yaml';
 import { settings, parsePlace, stateNames, category, type Place } from './helpers';
+import movedRaw from '../data/helpers-moved.yaml?raw';
 
 export type Helper = CollectionEntry<'helpers'>;
 
-/* every listing that isn't hidden, A to Z */
+/* every listing that isn't hidden, A to Z. The first time, it also runs the duplicate check below. */
+let checked: Promise<void> | null = null;
 export async function getHelpers() {
+  checked ??= checkDuplicates();
+  await checked;
   const all = await getCollection('helpers', h => !h.data.hidden);
   return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en', { sensitivity: 'base' }));
 }
@@ -84,3 +89,50 @@ export function forLocalHelp(helpers: Helper[]) {
 }
 
 export const categoryLabels = (ids: string[]) => ids.map(id => category[id]?.label ?? id);
+
+/*
+  The duplicate check. It runs on every build, so a batch of new listings with a repeat in it can't go live.
+  Two listings count as the same helper if they have the same name or the same web page.
+  If they really are different (two programs on one website, say), add  not_a_duplicate_of: [other-file-name]
+  to either file. If they're the same, merge them: keep one, delete the other, and add a line to
+  src/data/helpers-moved.yaml (the dashboard's Merge button does all of that for you).
+*/
+export const moved = (parse(movedRaw) ?? {}) as Record<string, string>;
+const sameName = (s: string) => s.toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '');
+export function samePage(u?: string) {
+  if (!u) return '';
+  try {
+    const url = new URL(u);
+    return (url.host.replace(/^www\./, '') + url.pathname.replace(/\/+$/, '')).toLowerCase();
+  } catch { return ''; }
+}
+
+async function checkDuplicates() {
+  const all = await getCollection('helpers');
+  const ids = new Set(all.map(h => h.id));
+  const problems: string[] = [];
+  const seen = new Map<string, Helper>();
+  for (const h of all) {
+    const keys = [['name', sameName(h.data.name)], ['website', samePage(h.data.url)]].filter(([, k]) => k);
+    for (const [what, key] of keys) {
+      const other = seen.get(`${what}:${key}`);
+      const excused = other && (h.data.not_a_duplicate_of.includes(other.id) || other.data.not_a_duplicate_of.includes(h.id));
+      if (other && !excused) {
+        problems.push(`${other.id}.yaml and ${h.id}.yaml have the same ${what} (${what === 'name' ? h.data.name : h.data.url}).`);
+      }
+      seen.set(`${what}:${key}`, h);
+    }
+  }
+  for (const [from, into] of Object.entries(moved)) {
+    if (ids.has(from)) problems.push(`helpers-moved.yaml sends ${from} to ${into}, but ${from}.yaml still exists. Delete it, or take its line out.`);
+    if (!ids.has(into) && !moved[into]) problems.push(`helpers-moved.yaml sends ${from} to ${into}, but there's no ${into}.yaml.`);
+  }
+  if (problems.length) {
+    throw new Error([
+      'The Helpers: some listings need a look before the site can build.',
+      ...problems.map(p => `  - ${p}`),
+      'Same helper? Keep one, and merge the other into it (dashboard Merge button, or README: "Merge two helpers").',
+      'Different helpers? Add  not_a_duplicate_of: [other-file-name]  to one of the files.',
+    ].join('\n'));
+  }
+}

@@ -1,0 +1,86 @@
+---
+/*
+  /admin/import/ : add or update many helpers at once from a spreadsheet (CSV).
+  Check the file first (nothing is saved), pick the rows, then import them all in one go.
+  The back end is worker/import.js. The lists below come from src/data/helpers.yaml.
+*/
+import AdminShell from '../../components/admin/AdminShell.astro';
+import { settings } from '../../lib/helpers';
+const lists = [
+  { col: 'categories', note: 'One or more. Required.', items: settings.categories },
+  { col: 'tags', note: 'Only ones you\'ve checked. Each tag is a promise.', items: settings.tags },
+  { col: 'access', note: 'Any that apply.', items: settings.access },
+  { col: 'cost', note: 'One, or leave it blank.', items: settings.cost },
+];
+---
+<AdminShell title="Import a spreadsheet" page="import">
+  <noscript><p class="a-status">The dashboard needs JavaScript switched on.</p></noscript>
+  <ol class="a-steps">
+    <li>Download the <a href="/helpers/helpers-template.csv">blank template</a>, or the <a href="/helpers/helpers.csv">whole list as it is now</a> to fix things in bulk.</li>
+    <li>Fill it in with any spreadsheet app, then save or export it as <b>CSV</b>.</li>
+    <li>Check it here. Nothing is saved until you press Import, and everything you pick goes live in one go.</li>
+  </ol>
+
+  <form class="h-form a-upload" id="upload" novalidate>
+    <div class="field">
+      <label for="i-file">Your CSV file</label>
+      <input id="i-file" name="file" type="file" accept=".csv,text/csv" aria-describedby="i-file-hint">
+      <p class="hint" id="i-file-hint">Up to 500 rows. Same-looking helpers (same name or web page) are pointed out, never added twice by accident.</p>
+    </div>
+    <div class="h-actions"><button class="btn" type="submit">Check it</button></div>
+  </form>
+
+  <section class="a-results" id="results" hidden aria-labelledby="results-h">
+    <h2 id="results-h" tabindex="-1">Check these over</h2>
+    <p id="results-sum"></p>
+    <div class="a-problems" id="import-problems" role="alert" tabindex="-1" hidden><h3>Not imported yet:</h3><ul></ul></div>
+    <ol class="a-list" id="rows"></ol>
+    <template id="import-row">
+      <li class="a-row">
+        <p class="a-kind">Row <span data-f="row"></span> · <span data-f="id"></span>.yaml</p>
+        <h3 data-f="name"></h3>
+        <p class="a-meta" data-f="sum"></p>
+        <ul class="a-issues" data-f="issues" hidden></ul>
+        <div class="a-pick" data-f="pick">
+          <label class="check"><input type="checkbox" data-pick><span>Import this one</span></label>
+        </div>
+        <fieldset class="a-pick" data-f="twin" hidden>
+          <legend class="a-dupe">Looks like it's already listed as <a data-f="twin-link" href="/admin/listing/"></a>.</legend>
+          <div class="checks">
+            <label class="check"><input type="radio" value="skip" checked><span>Skip this row</span></label>
+            <label class="check"><input type="radio" value="replace"><span>Replace the listing with this row</span></label>
+            <label class="check"><input type="radio" value="new"><span>It's a different helper: add it</span></label>
+          </div>
+        </fieldset>
+      </li>
+    </template>
+    <div class="h-actions"><button class="btn" type="button" id="import-go">Import</button></div>
+  </section>
+
+  <section class="a-done" id="import-done" tabindex="-1" hidden aria-labelledby="import-done-h">
+    <h2 id="import-done-h">Imported.</h2>
+    <p id="import-done-sum"></p>
+    <p><a href="/admin/listings/">See the listings</a> (they show up there after the rebuild, in a couple of minutes).</p>
+  </section>
+
+  <details class="a-ref">
+    <summary>What goes in each column</summary>
+    <dl class="facts-list">
+      <dt>id</dt><dd>The file name and address: <code>/helpers/<b>id</b>/</code>. Leave it blank to make one from the name.</dd>
+      <dt>name, what</dt><dd>Required. <b>what</b> is 1 to 3 plain sentences: what help, and who it's for.</dd>
+      <dt>url, phone, text</dt><dd>At least one. The website starts with https://. <b>text</b> is a textable number, if it's different.</dd>
+      <dt>places</dt><dd>Required. Separate them with semicolons: <code>everywhere</code>, <code>online</code>, a state like <code>WI</code> or <code>Wisconsin</code>, or <code>Milwaukee, WI</code>.</dd>
+      <dt>languages</dt><dd>Besides English, with semicolons: <code>Spanish; Hmong</code></dd>
+      <dt>hours, address</dt><dd>Optional. An address only if it's safe. Never a shelter or safe house.</dd>
+      <dt>checked</dt><dd>The day someone made sure it's true, as <code>2026-12-08</code>. Blank means today.</dd>
+      <dt>source</dt><dd>Where it came from. It's kept as a comment in the file, never shown on the site.</dd>
+      {lists.map(l => (
+        <>
+          <dt>{l.col}</dt>
+          <dd>{l.note} With semicolons, as the word or the short id: {l.items.map((i, n) => <>{n > 0 && ', '}<code>{i.id}</code> ({i.label})</>)}</dd>
+        </>
+      ))}
+      <dt>marks</dt><dd>Never imported. Add a mark through the listing's own form, with its source.</dd>
+    </dl>
+  </details>
+</AdminShell>

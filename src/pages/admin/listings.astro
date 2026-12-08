@@ -10,7 +10,15 @@ const helpers = await getHelpers();
 ---
 <AdminShell title="Listings" page="listings">
   <p><a class="btn" href="/admin/listing/">Add a helper yourself</a></p>
-  <p>{helpers.length} on the site. Hidden ones aren't shown here: edit their file in <code>src/content/helpers/</code> to bring them back.</p>
+  <section class="a-broken" id="broken" hidden aria-labelledby="broken-h">
+    <h2 id="broken-h">Links that stopped working</h2>
+    <p>Each of these failed two checks in a row. Find their new site, or hide or merge the listing.</p>
+    <ul id="broken-list"></ul>
+    <template id="broken-row">
+      <li><a data-f="edit" href="/admin/listing/"></a>: <span data-f="url"></span> <span class="a-meta" data-f="detail"></span></li>
+    </template>
+  </section>
+  <p>{helpers.length} on the site. Download them all: <a href="/helpers/helpers.csv">CSV</a> · <a href="/helpers/helpers.json">JSON</a>. Hidden ones aren't shown here: edit their file in <code>src/content/helpers/</code> to bring them back.</p>
   <ul class="a-list">
     {helpers.map(h => (
       <li class="a-row">

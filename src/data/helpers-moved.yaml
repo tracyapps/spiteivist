@@ -1,0 +1,6 @@
+# The Helpers: listings that were merged into another one.
+# Each line is  old-file-name: the-file-it-lives-in-now
+# The old address keeps working: /helpers/old-file-name/ sends people on to the new one.
+# The dashboard's Merge button adds lines here for you. You can add them by hand too:
+# delete the old .yaml file from src/content/helpers/ and add its line here, in the same commit.
+{}

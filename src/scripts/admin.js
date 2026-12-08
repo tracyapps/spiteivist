@@ -7,7 +7,9 @@
   Which page this is comes from <main data-admin="..."> (see src/components/admin/AdminShell.astro):
     inbox     /admin/                   the list of suggestions and reports
     item      /admin/item/?id=12        one of them, with the listing form for a suggestion
-    listing   /admin/listing/?id=wheap  edit a listing (no id: add a new one yourself)
+    listings  /admin/listings/          every listing (made at build time), plus links that stopped working
+    listing   /admin/listing/?id=wheap  edit a listing (no id: add a new one yourself), or merge it into another
+    import    /admin/import/            add or update many helpers from a spreadsheet (CSV)
     log       /admin/log/               who did what
 */
 const main = document.querySelector('[data-admin]');
@@ -301,6 +303,58 @@ async function listing() {
   $('#see a').href = `/helpers/${out.id}/`;
   fillEditor(out.listing, { editing: out.id, inboxId: from });
   say('');
+  merge(out.id);
+}
+
+// "Same helper as another listing?": merge this one into the one you keep
+async function merge(id) {
+  const box = $('#merge');
+  const form = $('#merge-form');
+  const lists = await (await fetch('/helpers/lists.json')).json();
+  form.elements.from.value = id;
+  for (const h of lists.helpers) {
+    if (h.id !== id) form.elements.into.append(new Option(`${h.name} (${h.id})`, h.id));
+  }
+  box.hidden = false;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const problems = $('#merge-problems');
+    const show = list => {
+      $('ul', problems).replaceChildren(...list.map(p => Object.assign(document.createElement('li'), { textContent: p })));
+      problems.hidden = false;
+      problems.focus();
+    };
+    if (!form.elements.into.value) return show(['Pick the listing to keep.']);
+    if (!form.elements.sure.checked) return show(['Tick the box to say yes, delete this one.']);
+    say('Merging…');
+    const out = await api('merge', { method: 'POST', body: new FormData(form) }).catch(() => null);
+    if (!out) return;
+    if (!out.ok) { say(''); return show(out.problems || [out.error]); }
+    problems.hidden = true;
+    box.replaceChildren(Object.assign(document.createElement('h2'), { textContent: 'Merged.' }));
+    const p = document.createElement('p');
+    p.append('Its old address will send people to ', Object.assign(document.createElement('a'), { href: out.page, textContent: `spiteivist.com${out.page}` }), ' once the site rebuilds, in a couple of minutes.');
+    box.append(p);
+    $('#editor').hidden = true;
+    box.tabIndex = -1;
+    box.focus();
+    say('Merged.');
+  });
+}
+
+async function listings() {
+  const out = await api('links');
+  if (!out.ok || !out.links.length) return;
+  const list = $('#broken-list');
+  for (const l of out.links) {
+    const { node, f } = stamp('broken-row');
+    f('edit').href = `/admin/listing/?id=${encodeURIComponent(l.helper)}`;
+    f('edit').textContent = l.helper;
+    f('url').textContent = l.url;
+    f('detail').textContent = `(${l.detail}, last checked ${when(l.checked_at)})`;
+    list.append(node);
+  }
+  $('#broken').hidden = false;
 }
 
 async function log() {
@@ -320,7 +374,90 @@ async function log() {
   say(`${out.log.length} things in the log.`);
 }
 
-const pages = { inbox, item, listing, log };
+// Import: check the file (nothing saved), show each row, then send the picked ones
+async function importer() {
+  const upload = $('#upload');
+  const results = $('#results');
+  const problems = $('#import-problems');
+  const showProblems = list => {
+    $('ul', problems).replaceChildren(...list.map(p => Object.assign(document.createElement('li'), { textContent: p })));
+    problems.hidden = false;
+    problems.focus();
+  };
+  let rows = [];
+
+  upload.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!upload.elements.file.files.length) return say('Pick a CSV file first.');
+    say('Checking…');
+    const out = await api('import/preview', { method: 'POST', body: new FormData(upload) }).catch(() => null);
+    if (!out) return;
+    if (!out.ok) return say(out.error);
+    rows = out.rows;
+    const list = $('#rows');
+    list.replaceChildren();
+    problems.hidden = true;
+    for (const r of rows) {
+      const { node, f } = stamp('import-row');
+      const d = r.data;
+      f('row').textContent = r.row;
+      f('id').textContent = r.id;
+      f('name').textContent = d.name || '(no name)';
+      f('sum').textContent = [d.places.join(' · '), d.categories.join(', '), d.tags.length ? `tags: ${d.tags.join(', ')}` : '', d.url || d.phone].filter(Boolean).join(' — ');
+      if (r.issues.length) {
+        f('issues').hidden = false;
+        f('issues').append(...r.issues.map(i => Object.assign(document.createElement('li'), { textContent: i })));
+        node.classList.add('is-urgent');
+        f('pick').hidden = true;
+      } else if (r.dupe) {
+        f('pick').hidden = true;
+        f('twin').hidden = false;
+        f('twin-link').textContent = r.dupe.name;
+        f('twin-link').href = `/admin/listing/?id=${encodeURIComponent(r.dupe.id)}`;
+        for (const radio of node.querySelectorAll('input[type=radio]')) radio.name = `row-${r.row}`;
+      } else {
+        const box = $('[data-pick]', node);
+        box.checked = true;
+        box.setAttribute('aria-label', `Import ${d.name}`);
+      }
+      node.dataset.row = r.row;
+      list.append(node);
+    }
+    const fine = rows.filter(r => !r.issues.length && !r.dupe).length;
+    const twins = rows.filter(r => !r.issues.length && r.dupe).length;
+    const broken = rows.filter(r => r.issues.length).length;
+    $('#results-sum').textContent = `${rows.length} rows: ${fine} ready, ${twins} look already listed, ${broken} need fixing in the spreadsheet first.`;
+    results.hidden = false;
+    $('#results-h').focus();
+    say($('#results-sum').textContent);
+  });
+
+  $('#import-go').addEventListener('click', async () => {
+    const picked = [];
+    for (const r of rows) {
+      const node = $(`#rows [data-row="${r.row}"]`);
+      if (r.issues.length) continue;
+      if (r.dupe) {
+        const choice = $(`input[name="row-${r.row}"]:checked`, node)?.value;
+        if (choice === 'replace') picked.push({ row: r.row, replace: r.dupe.id, data: r.data, source: r.source });
+        if (choice === 'new') picked.push({ row: r.row, id: r.id, data: r.data, source: r.source });
+      } else if ($('[data-pick]', node).checked) picked.push({ row: r.row, id: r.id, data: r.data, source: r.source });
+    }
+    if (!picked.length) return showProblems(['Pick at least one row to import.']);
+    say(`Importing ${picked.length}…`);
+    const out = await api('import/commit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rows: picked }) }).catch(() => null);
+    if (!out) return;
+    if (!out.ok) { say(''); return showProblems(out.problems || [out.error]); }
+    results.hidden = true;
+    upload.hidden = true;
+    $('#import-done-sum').textContent = `${out.added} new${out.replaced ? ` and ${out.replaced} replaced` : ''}. The site rebuilds by itself, so they're live in a couple of minutes.`;
+    $('#import-done').hidden = false;
+    $('#import-done').focus();
+    say('Imported.');
+  });
+}
+
+const pages = { inbox, item, listings, listing, import: importer, log };
 pages[page]?.().catch(err => {
   if (!['locked', 'offline'].includes(err.message)) say(`Something broke: ${err.message}`);
 });

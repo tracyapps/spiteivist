@@ -11,4 +11,19 @@ import ListingEditor from '../../components/admin/ListingEditor.astro';
   <p class="a-from" id="from" hidden>Editing because of <a href="/admin/">a report</a>. Saving closes it.</p>
   <p id="see" hidden><a href="/helpers/">See it on the site</a></p>
   <ListingEditor />
+
+  <section class="a-merge" id="merge" hidden aria-labelledby="merge-h">
+    <h2 id="merge-h">Same helper as another listing?</h2>
+    <p>Copy anything worth keeping into the other one first. Merging deletes this listing, and its address sends people to the one you keep. Reports about it move over too.</p>
+    <form class="h-form" id="merge-form" novalidate>
+      <input type="hidden" name="from" value="">
+      <div class="field">
+        <label for="m-into">Keep this one instead</label>
+        <select id="m-into" name="into"><option value="">Pick a listing</option></select>
+      </div>
+      <label class="check big"><input type="checkbox" name="sure" value="1"><span>Yes, delete this listing and send its address to that one</span></label>
+      <div class="a-problems" id="merge-problems" role="alert" tabindex="-1" hidden><ul></ul></div>
+      <div class="h-actions"><button class="btn ghost" type="submit">Merge</button></div>
+    </form>
+  </section>
 </AdminShell>

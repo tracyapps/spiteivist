@@ -16,6 +16,7 @@
     - an email address only if they chose to give one, and only for 90 days at most
 */
 import { clip, goTo, sameSite, humanCheck, emailTapps, looksLikeEmail } from './lib.js';
+import { checkLinks } from './links.js';
 
 const MAX_BODY = 40000; // bytes
 const KEEP_EMAIL_DAYS = 90;
@@ -193,7 +194,7 @@ function describe(row) {
   return lines.join('\n');
 }
 
-/* ---------- once a day (the cron in wrangler.jsonc) ---------- */
+/* ---------- once a day (the cron in wrangler.jsonc): wipe old emails, check 30 links, send the digest ---------- */
 export async function daily(env) {
   if (!env.DB) return;
   await tables(env.DB);
@@ -204,17 +205,25 @@ export async function daily(env) {
     env.DB.prepare(`DELETE FROM inbox WHERE status = 'spam' AND created_at < datetime('now', '-30 days')`),
   ]);
 
+  // the link check: 30 listings a day (worker/links.js). A problem here never stops the digest.
+  const broken = await checkLinks(env).catch(err => { console.error('link check failed', err?.message || err); return []; });
+
   // one digest email with everything new since the last one (urgent reports were already sent, but repeat them here too)
   const last = (await env.DB.prepare(`SELECT value FROM meta WHERE key = 'digest'`).first('value')) || '1970-01-01 00:00:00';
   const { results } = await env.DB.prepare(`SELECT * FROM inbox WHERE created_at > ? AND status = 'open' ORDER BY id`).bind(last).all();
-  if (results.length) {
+  if (results.length || broken.length) {
     const reports = results.filter(r => r.kind === 'report').length;
     const text = [
-      `${results.length - reports} new helper${results.length - reports === 1 ? '' : 's'} suggested, ${reports} report${reports === 1 ? '' : 's'}.`,
+      `${results.length - reports} new helper${results.length - reports === 1 ? '' : 's'} suggested, ${reports} report${reports === 1 ? '' : 's'}${broken.length ? `, ${broken.length} broken link${broken.length === 1 ? '' : 's'}` : ''}.`,
       ...results.map(r => '\n────────────\n' + describe(r)),
+      ...(broken.length ? [
+        '\n────────────\nLINKS THAT STOPPED WORKING (failed two checks in a row):',
+        ...broken.map(b => `- ${b.name}: ${b.url} (${b.detail})\n  Fix it: https://spiteivist.com/admin/listing/?id=${b.helper}`),
+      ] : []),
       '\n-- The Helpers on spiteivist.com. Nothing here is public until you publish it. Your dashboard: https://spiteivist.com/admin/',
     ].join('\n');
-    const sent = await emailTapps(env, { fromName: 'The Helpers', subject: `[Helpers] ${results.length} new in the inbox`, text }).catch(err => {
+    const subject = results.length ? `[Helpers] ${results.length} new in the inbox` : `[Helpers] ${broken.length} broken link${broken.length === 1 ? '' : 's'}`;
+    const sent = await emailTapps(env, { fromName: 'The Helpers', subject, text }).catch(err => {
       console.error('digest email failed', err?.message || err);
       return false;
     });
