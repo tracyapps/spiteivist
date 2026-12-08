@@ -107,6 +107,15 @@ const zines = defineCollection({
     summary: z.string(),
     colour: hex.default('#ff86cc'),
     cover: image().optional(),
+    artPages: z.array(z.object({
+      id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      label: z.string().min(1),
+      description: z.string().optional(),
+      decorativeText: z.boolean().default(false),
+    })).default([]).refine(
+      pages => new Set(pages.map(page => page.id)).size === pages.length,
+      'Give every zine art page a unique id.',
+    ),
     draft: z.boolean().default(false),
   }),
 });

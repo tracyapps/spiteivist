@@ -1,0 +1,52 @@
+---
+import { artUrl, getArtPages, hasZineFile } from '../../lib/zine-art';
+import type { CollectionEntry } from 'astro:content';
+import ArtPage from './ArtPage.astro';
+
+const { zine } = Astro.props as { zine: CollectionEntry<'zines'> };
+const { id, data } = zine;
+const pages = getArtPages(zine);
+const layouts = [
+  { key: 'reading', label: 'Reading order', note: 'One page at a time, front to back.' },
+  ...(pages.length > 1 ? [{ key: 'booklet', label: 'Folded booklet', note: 'Paired for double-sided printing. Flip on the short edge.' }] : []),
+];
+---
+<link rel="stylesheet" href={artUrl(id, 'fonts.css')} />
+<div class="zine-reader" data-zine-reader>
+  <header class="reader-top">
+    <a href="/zines/" class="reader-back">← Zine shelf</a>
+    <div class="reader-title">
+      {(data.issue || data.draft) && <p>{data.issue}{data.issue && data.draft ? ' · ' : ''}{data.draft ? 'Draft' : ''}</p>}
+      <h1>{data.title}</h1>
+    </div>
+    <a class="reader-pdf" href="#zine-downloads">PDF &amp; print</a>
+    <button type="button" data-zine-pause aria-pressed="false" hidden>Pause motion</button>
+  </header>
+  <div class="reader-pages">
+    {pages.map((page, index) => (
+      <section class="reader-sheet" id={`page-${page.id}`} aria-label={page.label}>
+        <ArtPage issue={id} page={page} eager={index === 0} />
+      </section>
+    ))}
+  </div>
+  <section class="reader-downloads" aria-labelledby="zine-downloads">
+    <h2 id="zine-downloads">Take a copy</h2>
+    <ul>
+      {layouts.map(({ key, label, note }) => (
+        <li>
+          <h3>{label}</h3>
+          <p>{note}</p>
+          <div>
+            {hasZineFile(id, `${key}.pdf`) && (
+              <a class="b" href={artUrl(id, `${key}.pdf`)} download={`${id}-${key}.pdf`}>Download PDF<span class="sr"> · {label}</span></a>
+            )}
+            <a class="b alt" href={`/zines/${id}/print/${key}/`}>Print layout<span class="sr"> · {label}</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+<script>
+  import '../../scripts/zine-motion.js';
+</script>

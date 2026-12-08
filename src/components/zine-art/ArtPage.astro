@@ -1,0 +1,25 @@
+---
+import { artUrl, type getArtPages } from '../../lib/zine-art';
+
+interface Props {
+  issue: string;
+  page: ReturnType<typeof getArtPages>[number];
+  mode?: 'reader' | 'print';
+  eager?: boolean;
+}
+const { issue, page, mode = 'reader', eager = false } = Astro.props;
+const print = mode === 'print';
+let html = page.html.replace(/\bsrc="assets\//g, `src="${artUrl(issue, `${page.id}/assets/`)}`);
+if (!print && !eager) html = html.replace(/<img\b/g, '<img loading="lazy"');
+if (page.decorativeText) {
+  html = html.replace(/<([\w-]+)(?=[^>]*data-exp-content="text")/g, '<$1 aria-hidden="true"');
+}
+---
+<link rel="stylesheet" href={artUrl(issue, `${page.id}/art.css`)} />
+<link rel="stylesheet" href={artUrl(issue, `${page.id}/layers.css`)} />
+<div class="zine-art" data-zine-art={`${issue}/${page.id}`} data-zine-motion={print ? undefined : ''}
+  data-art-width={page.width} data-art-height={page.height}>
+  {page.description && <span class="sr">{page.description}</span>}
+  <Fragment set:html={html} />
+  {!print && page.hotspots && <div class="zine-hotspots" set:html={page.hotspots} />}
+</div>

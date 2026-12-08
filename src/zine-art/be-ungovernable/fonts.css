@@ -1,0 +1,16 @@
+/* Keep the names from EXP here. The src is the licensed browser face. */
+@font-face {
+  font-family: "BBHBartle-Regular";
+  src: url("fonts/bbh-bartle.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "PeckhamPress-Trial";
+  src: url("fonts/big-shoulders-display.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Autography";
+  src: url("fonts/caveat.woff2") format("woff2");
+  font-display: swap;
+}
