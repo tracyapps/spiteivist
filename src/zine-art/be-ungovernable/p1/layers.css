@@ -1,0 +1,29 @@
+/* Keep the lettering, highlights, and paper steady underneath the moving cutouts. */
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > [data-exp-name="Paper 3000+ Vintage Collage Bundle  503"] {
+  --depth: -.24;
+  --scroll-depth: -.3;
+}
+
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > :is(
+  [data-exp-name="People 11"],
+  [data-exp-name="Food 31"]
+) {
+  --depth: .28;
+  --scroll-depth: .35;
+}
+
+/* The octopus shifts gently behind the title. */
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > [data-exp-name="animalbugsetc (67)"] {
+  --depth: -.42;
+  --scroll-depth: -.48;
+}
+
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > [data-exp-name="Animals 497"] {
+  --depth: .72;
+  --scroll-depth: .8;
+}
+
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > [data-exp-name="butterfly"] {
+  --depth: .95;
+  --scroll-depth: .94;
+}

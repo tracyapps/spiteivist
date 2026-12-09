@@ -1,5 +1,5 @@
 ---
-import { artUrl, getArtPages, hasZineFile } from '../../lib/zine-art';
+import { artUrl, getArtPages, hasZinePdf } from '../../lib/zine-art';
 import type { CollectionEntry } from 'astro:content';
 import ArtPage from './ArtPage.astro';
 
@@ -7,8 +7,8 @@ const { zine } = Astro.props as { zine: CollectionEntry<'zines'> };
 const { id, data } = zine;
 const pages = getArtPages(zine);
 const layouts = [
-  { key: 'reading', label: 'Reading order', note: 'One page at a time, front to back.' },
-  ...(pages.length > 1 ? [{ key: 'booklet', label: 'Folded booklet', note: 'Paired for double-sided printing. Flip on the short edge.' }] : []),
+  { key: 'reading' as const, label: 'Reading order', note: 'One page at a time, front to back.' },
+  ...(pages.length > 1 ? [{ key: 'booklet' as const, label: 'Folded booklet', note: 'Paired for double-sided printing. Flip on the short edge.' }] : []),
 ];
 ---
 <link rel="stylesheet" href={artUrl(id, 'fonts.css')} />
@@ -37,7 +37,7 @@ const layouts = [
           <h3>{label}</h3>
           <p>{note}</p>
           <div>
-            {hasZineFile(id, `${key}.pdf`) && (
+            {hasZinePdf(zine, key) && (
               <a class="b" href={artUrl(id, `${key}.pdf`)} download={`${id}-${key}.pdf`}>Download PDF<span class="sr"> · {label}</span></a>
             )}
             <a class="b alt" href={`/zines/${id}/print/${key}/`}>Print layout<span class="sr"> · {label}</span></a>

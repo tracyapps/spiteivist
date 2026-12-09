@@ -1,0 +1,35 @@
+/* The planet and blue flower drift behind the fish rider. */
+[data-zine-art="be-ungovernable/p3"] > .exp-artboard > [data-exp-name="Galaxy 21"] {
+  --depth: -.47;
+  --scroll-depth: -.58;
+}
+
+[data-zine-art="be-ungovernable/p3"] > .exp-artboard > [data-exp-name="Botanicals 29"] {
+  --depth: -.24;
+  --scroll-depth: -.34;
+}
+
+[data-zine-art="be-ungovernable/p3"] > .exp-artboard > :is(
+  [data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  535"],
+  [data-exp-name="People 7"]
+) {
+  --depth: .29;
+  --scroll-depth: .39;
+}
+
+[data-zine-art="be-ungovernable/p3"] > .exp-artboard > :is(
+  [data-exp-name="Puck Illustrations 22"],
+  [data-exp-name="animalbugsetc (45)"]
+) {
+  --depth: .52;
+  --scroll-depth: .59;
+}
+
+/* The seahorse and moth sit closest to the reader. */
+[data-zine-art="be-ungovernable/p3"] > .exp-artboard > :is(
+  [data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  593"],
+  [data-exp-name="Butterflies 20"]
+) {
+  --depth: .9;
+  --scroll-depth: .94;
+}

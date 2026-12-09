@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import zineAssets from './src/integrations/zine-assets.mjs';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
@@ -11,7 +12,7 @@ const moved = parse(readFileSync('./src/data/helpers-moved.yaml', 'utf8')) ?? {}
 export default defineConfig({
   site: 'https://spiteivist.com',
   trailingSlash: 'always',
-  integrations: [mdx()],
+  integrations: [mdx(), zineAssets()],
   // old addresses that moved. The Receipt's local help list grew into The Helpers.
   redirects: {
     '/toolkit/local/': '/helpers/',

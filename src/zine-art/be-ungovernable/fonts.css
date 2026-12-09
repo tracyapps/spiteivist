@@ -6,11 +6,31 @@
 }
 @font-face {
   font-family: "PeckhamPress-Trial";
-  src: url("fonts/big-shoulders-display.woff2") format("woff2");
+  src: url("fonts/PeckhamPress-Trial.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Autography";
-  src: url("fonts/caveat.woff2") format("woff2");
+  src: url("fonts/Autography.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "RealisticNature";
+  src: url("fonts/RealisticNature.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "WickedGrit";
+  src: url("fonts/WickedGrit.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "GoogleSansFlex-Thin";
+  src: url("fonts/GoogleSansFlex_Thin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "RubikWetPaint-Regular";
+  src: url("fonts/RubikWetPaint-Regular.woff2") format("woff2");
   font-display: swap;
 }

@@ -1,0 +1,31 @@
+/* The paper stays fixed while the mineral and ghosted leaf recede. */
+[data-zine-art="be-ungovernable/p2"] > .exp-artboard > :is(
+  [data-exp-name="Minerals 32"],
+  [data-exp-name="Botanicals 3000+ Vintage Collage Bundle  227"]
+) {
+  --depth: -.32;
+  --scroll-depth: -.43;
+}
+
+[data-zine-art="be-ungovernable/p2"] > .exp-artboard > :is(
+  [data-exp-name="Oil Paintings  341"],
+  [data-exp-name="6Vintage People"]
+) {
+  --depth: .26;
+  --scroll-depth: .36;
+}
+
+/* Keep the two figures in the foreground moving as one cutout. */
+[data-zine-art="be-ungovernable/p2"] > .exp-artboard > [data-exp-name="Outer Space Cliparts  101"] {
+  --depth: .46;
+  --scroll-depth: .54;
+}
+
+[data-zine-art="be-ungovernable/p2"] > .exp-artboard > :is(
+  [data-exp-name="Botanicals 134"],
+  [data-exp-name="Vintage Cars 258"],
+  [data-exp-name="animalbugsetc (80)"]
+) {
+  --depth: .76;
+  --scroll-depth: .82;
+}

@@ -9,7 +9,7 @@ npm run zine:import -- "_design/zine-001/inside.html" be-ungovernable opening
 
 The output lives in `src/zine-art/<issue>/<page>/`. Open its `index.html` for a standalone proof, or use the site reader to see motion and hotspots. `art.html` holds the layers, `art.css` holds the responsive layout, and `art.json` records the canvas size and font names. Importing again replaces those generated files and assets. Put lasting edits in `fonts.css`, `layers.css`, or `hotspots.html`.
 
-In `src/content/zines/<issue>/index.mdx`, list pages in reading order. The first page is the shelf cover and the last page is the back cover for a folded booklet. Use the same page IDs as the import commands. `draft: true` shows the issue in development and keeps its pages, PDFs and artwork out of production. Plain Markdown below the frontmatter can hold an introduction or transcript for text-heavy artwork.
+The importer adds each page to `artPages` in `src/content/zines/<issue>/index.mdx`. The reader uses that list in order. Edit it to reorder pages or improve their labels. To register pages from earlier imports, run `npm run zine:register -- <issue>`. The first page is the shelf cover and the last page is the back cover for a folded booklet. Use the same page IDs as the import commands. `draft: true` shows the issue in development and keeps its pages, PDFs and artwork out of production. Plain Markdown below the frontmatter can hold an introduction or transcript for text-heavy artwork.
 
 ```yaml
 draft: true
@@ -96,4 +96,4 @@ Pass the preview URL as the second argument if the port differs. Use `CHROME_PAT
 - **Reading order** prints one designed page per US Letter sheet, in the same order as the web reader.
 - **Folded booklet** arranges the front and back covers on the same outer side, pairs the remaining pages for saddle folding, and inserts blank panels before the back cover as needed. Print US Letter landscape on both sides and flip on the short edge. The booklet option appears when the issue has at least two pages.
 
-The print routes work before the downloads are generated. Generate again after changing art, type or page order so the shelf cover and downloads match the reader.
+The print layouts are available immediately. Download links appear once the PDFs match the issue’s page order. Generate again after changing art, type or page order so the shelf cover and downloads match the reader.

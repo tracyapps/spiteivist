@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os';
 import postcss from 'postcss';
 import sharp from 'sharp';
 import { ELEMENT_NODE, parse, renderSync, walkSync } from 'ultrahtml';
+import { registerPages, zineSlug } from './zine-pages.mjs';
 
 const [file, issue, page] = process.argv.slice(2);
-const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-if (!file || !slug.test(issue) || !slug.test(page)) {
+if (!file || !issue || !page || !zineSlug.test(issue) || !zineSlug.test(page)) {
   console.error('Usage: npm run zine:import -- path/to/export.html issue-slug page-slug');
   process.exit(1);
 }
@@ -212,7 +212,9 @@ ${markup}
   await mkdir(edition, { recursive: true });
   await writeFile(join(edition, 'fonts.css'), '/* Map EXP font names to self-hosted web fonts here. */\n', { flag: 'wx' }).catch(ignoreExisting);
   await installPage(scratch, output);
+  const registered = await registerPages(issue, [page]);
   console.log(`Imported ${issue}/${page}: ${width} × ${height}, ${assetJobs.size} images.`);
+  console.log(registered ? 'Added the page to the issue’s reading order.' : 'Kept the page’s existing reading-order entry.');
   console.log('Map these faces in fonts.css:', [...fonts].join(', ') || '(none exported)');
 } finally {
   await rm(scratch, { recursive: true, force: true });

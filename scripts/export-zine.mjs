@@ -60,7 +60,7 @@ try {
       if (document.body.dataset.zinePrint !== ${JSON.stringify(layout)}) throw new Error('Print layout missing.');
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, img => img.decode()));
-      return document.querySelectorAll('.print-slot .zine-art').length;
+      return Array.from(document.querySelectorAll('.print-slot .zine-art'), art => art.dataset.zineArt.split('/')[1]);
     })()`);
   }
 
@@ -72,8 +72,8 @@ try {
     return Buffer.from(result.data, 'base64');
   }
 
-  const count = await openLayout('reading');
-  if (count < 1) throw new Error('There are no pages to export.');
+  const pages = await openLayout('reading');
+  if (!pages.length) throw new Error('There are no pages to export.');
   const clip = await evaluate(`(() => {
     const { x, y, width, height } = document.querySelector('.exp-artboard').getBoundingClientRect();
     return { x: x + scrollX, y: y + scrollY, width, height, scale: 1 };
@@ -82,18 +82,19 @@ try {
   const cover = await sharp(Buffer.from(screenshot.data, 'base64')).resize({ width: 660, withoutEnlargement: true })
     .webp({ quality: 88 }).toBuffer();
   const outputs = new Map([['cover.webp', cover], ['reading.pdf', await print()]]);
-  if (count > 1) {
+  if (pages.length > 1) {
     await openLayout('booklet');
     outputs.set('booklet.pdf', await print());
   }
 
+  outputs.set('pdf-pages.json', JSON.stringify(pages) + '\n');
   for (const [name, data] of outputs) {
     const temporary = join(output, `.${name}.next`);
     await writeFile(temporary, data);
     await rename(temporary, join(output, name));
     console.log(`Saved ${issue}/${name}`);
   }
-  if (count === 1) await rm(join(output, 'booklet.pdf'), { force: true });
+  if (pages.length === 1) await rm(join(output, 'booklet.pdf'), { force: true });
 } finally {
   await browser?.close();
   if (scratch) await rm(scratch, { recursive: true, force: true });

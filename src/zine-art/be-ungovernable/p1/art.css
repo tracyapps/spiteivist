@@ -1,0 +1,430 @@
+[data-zine-art="be-ungovernable/p1"] { position: relative; container-type: inline-size; width: 100%; }
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard { width: 100%; aspect-ratio: 900 / 1000; }
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > .exp-node { translate: calc(var(--zine-x, 0px) * var(--depth, 0)) calc(var(--zine-y, 0px) * var(--depth, 0) + var(--zine-scroll, 0px) * var(--scroll-depth, 0)); }
+[data-zine-art="be-ungovernable/p1"] > .exp-artboard > .exp-node:focus-within { translate: none; }
+[data-zine-art="be-ungovernable/p1"] > svg[width="0"] { position: absolute; }
+
+/* EXP semantic HTML/CSS format 1.
+   Free-positioned nodes retain absolute geometry; managed stacks use
+   flexbox. Exact Design Language matches keep reusable token identity. */
+
+[data-zine-art="be-ungovernable/p1"] *, [data-zine-art="be-ungovernable/p1"] *::before, [data-zine-art="be-ungovernable/p1"] *::after {
+  box-sizing: border-box;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-artboard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-node {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  transform-origin: center;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-group,
+[data-zine-art="be-ungovernable/p1"] .exp-instance {
+  background: transparent;
+}
+
+[data-zine-art="be-ungovernable/p1"] button.exp-instance {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+[data-zine-art="be-ungovernable/p1"] [role="list"].exp-instance {
+  list-style: none;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-instance:focus-visible {
+  outline: 0.333333cqw solid currentColor;
+  outline-offset: 0.222222cqw;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-text {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+[data-zine-art="be-ungovernable/p1"] .exp-path-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+[data-zine-art="be-ungovernable/p1"] [hidden] {
+  display: none !important;
+}
+
+@media (prefers-contrast: more) {
+  [data-zine-art="be-ungovernable/p1"] .exp-artboard {
+    outline: 0.222222cqw solid currentColor;
+    outline-offset: -0.222222cqw;
+  }
+
+  [data-zine-art="be-ungovernable/p1"] .exp-instance:focus-visible {
+    outline-width: 0.444444cqw;
+  }
+}
+
+[data-zine-art="be-ungovernable/p1"] {
+}
+
+
+
+#be-ungovernable--p1--exp-fbc1603b-f89b-4431-b58c-31b9ca7e29df {
+  left: -8.723933%;
+  top: 4.43373%;
+  width: 109.730744%;
+  height: 89.75862%;
+  z-index: 4;
+  transform: rotate(0.5053deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-c8e46690-9dd8-4865-bb32-625597111a6a {
+  left: 11.692089%;
+  top: 40.68667%;
+  width: 26.293011%;
+  height: 66.74929%;
+  z-index: 20;
+  transform: rotate(87.9331deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-27cbd35c-4300-40f5-8cde-ede9216ad375 {
+  left: 9.362878%;
+  top: 0.87751%;
+  width: 50.667622%;
+  height: 45.60086%;
+  z-index: 24;
+  transform: rotate(6.7493deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-191c8ad2-0b09-49ae-bad6-c91b95bb2b5b {
+  left: 46.159322%;
+  top: 27.13472%;
+  width: 87.355822%;
+  height: 35.73056%;
+  z-index: 26;
+  transform: rotate(86.9277deg);
+  mix-blend-mode: color-burn;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-0d3f86e5-f1ba-4785-a5d1-3abaa9f1b468 {
+  left: 31.666667%;
+  top: 38%;
+  width: 59.222222%;
+  height: 66.6%;
+  z-index: 33;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-4d2b9536-ef38-4760-bb69-798a0fcd051d {
+  left: -7.444444%;
+  top: 70%;
+  width: 30%;
+  height: 27%;
+  z-index: 92;
+  mix-blend-mode: overlay;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-58c082ec-e5d8-43de-bc16-59533e4e2ba9 {
+  left: 26.444444%;
+  top: -4%;
+  width: 84.111111%;
+  height: 99.6%;
+  z-index: 118;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-dee58cdc-b1c7-4535-908f-775468432fad {
+  left: 68.386056%;
+  top: 45.61326%;
+  width: 30.889022%;
+  height: 22.77503%;
+  z-index: 127;
+  transform: rotate(9.4391deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-7a398f48-0c54-48bb-ab91-0547178ba714 {
+  left: 33.555556%;
+  top: 68.8%;
+  width: 29.111111%;
+  height: 31.7%;
+  z-index: 129;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-ec8f5e91-e74a-42c9-9104-bf2dde1e3ea4 {
+  left: 68.676233%;
+  top: 2.11694%;
+  width: 63.111111%;
+  height: 92.76708%;
+  z-index: 162;
+  transform: rotate(0.2367deg);
+  mix-blend-mode: difference;
+  object-fit: fill;
+}
+
+#be-ungovernable--p1--exp-81a45aad-6351-496b-9b19-2107186f24c6 {
+  left: 2.318544%;
+  top: 58.69346%;
+  width: 43.996489%;
+  height: 2.6%;
+  z-index: 186;
+  transform: rotate(2.0475deg);
+  mix-blend-mode: overlay;
+  background: rgb(241 255 0 / 1);
+}
+
+#be-ungovernable--p1--exp-74c169cc-84f2-4bc7-80ee-591d5335f7c3 {
+  left: 39.333333%;
+  top: 49.5%;
+  width: 3.777778%;
+  height: 7%;
+  z-index: 187;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-74c169cc-84f2-4bc7-80ee-591d5335f7c3 > .exp-text-run-0 {
+  font-size: 5.888889cqw;
+  color: rgb(178 3 73 / 1);
+  font-family: "SquarePeg-Regular";
+}
+
+#be-ungovernable--p1--exp-09d5a017-bf47-4eb4-920f-d285d41e2c41 {
+  left: 8.212478%;
+  top: 52.075%;
+  width: 7.333333%;
+  height: 7%;
+  z-index: 188;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-09d5a017-bf47-4eb4-920f-d285d41e2c41 > .exp-text-run-0 {
+  font-size: 5.888889cqw;
+  color: rgb(178 3 73 / 1);
+  font-family: "SquarePeg-Regular";
+}
+
+#be-ungovernable--p1--exp-45cc551d-17f4-4837-92f5-3ffc69b6f7b0 {
+  left: 16.457511%;
+  top: 52.325%;
+  width: 16.666667%;
+  height: 7%;
+  z-index: 189;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-45cc551d-17f4-4837-92f5-3ffc69b6f7b0 > .exp-text-run-0 {
+  font-size: 5.888889cqw;
+  color: rgb(178 3 73 / 1);
+  font-family: "SquarePeg-Regular";
+}
+
+#be-ungovernable--p1--exp-90dc19c0-d789-4673-adb1-9b0ee16c1cd6 {
+  left: 9.962644%;
+  top: 67.49635%;
+  width: 37.489811%;
+  height: 18.7%;
+  z-index: 190;
+  transform: rotate(1.0365deg);
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.8;
+}
+
+#be-ungovernable--p1--exp-90dc19c0-d789-4673-adb1-9b0ee16c1cd6 > .exp-text-run-0 {
+  font-size: 4.333333cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "RealisticNature";
+}
+
+#be-ungovernable--p1--exp-1e301996-7232-4756-b3e3-8c6f0db685f6 {
+  left: 7.807133%;
+  top: 48.38737%;
+  width: 39.293267%;
+  height: 18.15551%;
+  z-index: 191;
+  transform: rotate(1.2625deg);
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.8;
+}
+
+#be-ungovernable--p1--exp-1e301996-7232-4756-b3e3-8c6f0db685f6 > .exp-text-run-0 {
+  font-size: 3.777778cqw;
+  color: rgb(12 0 59 / 1);
+  font-family: "RealisticNature";
+}
+
+#be-ungovernable--p1--exp-443802c9-7045-49cc-a59c-0406fc558bc2 {
+  left: 69.777778%;
+  top: 32%;
+  width: 23.333333%;
+  height: 2.8%;
+  z-index: 192;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-443802c9-7045-49cc-a59c-0406fc558bc2 > .exp-text-run-0 {
+  font-size: 4.222222cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "WickedGrit";
+}
+
+#be-ungovernable--p1--exp-7490dd5d-14d0-40b9-8382-a78da789be87 {
+  left: 36.630378%;
+  top: 15.2%;
+  width: 19.444444%;
+  height: 39.8%;
+  z-index: 193;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-7490dd5d-14d0-40b9-8382-a78da789be87 > .exp-text-run-0 {
+  font-size: 35.333333cqw;
+  color: rgb(222 255 0 / 1);
+  font-family: "GoogleSansFlex-Thin";
+}
+
+#be-ungovernable--p1--exp-fa015619-a7d3-4c9e-b6a2-d67b22883afe {
+  left: 4.777778%;
+  top: 33.4%;
+  width: 12.777778%;
+  height: 2.8%;
+  z-index: 194;
+  mix-blend-mode: color-burn;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-fa015619-a7d3-4c9e-b6a2-d67b22883afe > .exp-text-run-0 {
+  font-size: 4.222222cqw;
+  color: rgb(173 35 35 / 1);
+  font-family: "WickedGrit";
+}
+
+#be-ungovernable--p1--exp-6765338b-cce4-42d4-a3b6-d049752c46ba {
+  left: 4.111111%;
+  top: 24%;
+  width: 84.333333%;
+  height: 7.9%;
+  z-index: 195;
+}
+
+#be-ungovernable--p1--exp-654d26cf-e868-4260-8229-494d42d5996a {
+  left: 42.666667cqw;
+  top: 1cqw;
+  width: 41.666667cqw;
+  height: 7.777778cqw;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-654d26cf-e868-4260-8229-494d42d5996a > .exp-text-run-0 {
+  font-size: 6.473033cqw;
+  color: rgb(0 0 0 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c72387ec-146c-4042-bf24-de36106016e6 {
+  left: 0.3526cqw;
+  top: 0.222222cqw;
+  width: 83.777778cqw;
+  height: 7.777778cqw;
+  z-index: 2;
+  mix-blend-mode: difference;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-c72387ec-146c-4042-bf24-de36106016e6 > .exp-text-run-0 {
+  font-size: 6.473033cqw;
+  color: rgb(177 0 88 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c72387ec-146c-4042-bf24-de36106016e6 > .exp-text-run-1 {
+  font-size: 6.473033cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c60d29fc-2188-45cf-8a27-a8ae4c5e0d0a {
+  left: 0;
+  top: 0.555556cqw;
+  width: 83.777778cqw;
+  height: 7.777778cqw;
+  z-index: 3;
+  mix-blend-mode: color-burn;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-c60d29fc-2188-45cf-8a27-a8ae4c5e0d0a > .exp-text-run-0 {
+  font-size: 6.473033cqw;
+  color: rgb(177 0 88 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c60d29fc-2188-45cf-8a27-a8ae4c5e0d0a > .exp-text-run-1 {
+  font-size: 6.473033cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c6a0b62b-f368-4c74-933b-dc51644c4ca5 {
+  left: 0;
+  top: 0;
+  width: 83.777778cqw;
+  height: 7.777778cqw;
+  z-index: 4;
+  mix-blend-mode: screen;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+#be-ungovernable--p1--exp-c6a0b62b-f368-4c74-933b-dc51644c4ca5 > .exp-text-run-0 {
+  font-size: 6.473033cqw;
+  color: rgb(177 0 88 / 1);
+  font-family: "BBHBartle-Regular";
+}
+
+#be-ungovernable--p1--exp-c6a0b62b-f368-4c74-933b-dc51644c4ca5 > .exp-text-run-1 {
+  font-size: 6.473033cqw;
+  color: rgb(255 255 255 / 1);
+  font-family: "BBHBartle-Regular";
+}

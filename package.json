@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "zine:import": "node scripts/import-zine.mjs",
+    "zine:register": "node scripts/zine-pages.mjs",
     "zine:pdf": "node scripts/export-zine.mjs"
   },
   "dependencies": {

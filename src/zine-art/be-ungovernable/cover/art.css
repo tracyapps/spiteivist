@@ -76,16 +76,14 @@
 [data-zine-art="be-ungovernable/cover"] {
 }
 
-#be-ungovernable--cover--exp-artboard-4615529c-800b-47b8-b60c-5ed57904da89 {
-  background: rgb(33 33 33 / 1);
-}
+
 
 #be-ungovernable--cover--exp-578376eb-3b67-42e3-b571-ce6b8d382b8b {
   left: -5.656411%;
   top: -2.12678%;
   width: 108.111111%;
   height: 104.3%;
-  z-index: 29;
+  z-index: 16;
   background: rgb(0 0 0 / 0);
 }
 
@@ -94,7 +92,7 @@
   top: -2.22938%;
   width: 77.996478%;
   height: 70.19683%;
-  z-index: 63;
+  z-index: 35;
   transform: rotate(304.4918deg);
   object-fit: fill;
 }
@@ -104,7 +102,7 @@
   top: 0%;
   width: 53.006311%;
   height: 63.33341%;
-  z-index: 64;
+  z-index: 36;
   object-fit: fill;
 }
 
@@ -113,7 +111,7 @@
   top: 34.34732%;
   width: 85.313933%;
   height: 76.78254%;
-  z-index: 66;
+  z-index: 38;
   object-fit: fill;
 }
 
@@ -122,7 +120,7 @@
   top: 35.15236%;
   width: 40.941911%;
   height: 28.11764%;
-  z-index: 79;
+  z-index: 51;
   transform: rotate(348.1427deg);
   object-fit: fill;
 }
@@ -132,7 +130,7 @@
   top: 31.42443%;
   width: 103.015267%;
   height: 66.25104%;
-  z-index: 81;
+  z-index: 53;
   transform: rotate(184.7308deg);
   object-fit: fill;
 }
@@ -142,7 +140,7 @@
   top: 28.95566%;
   width: 43.156533%;
   height: 58.26132%;
-  z-index: 83;
+  z-index: 55;
   transform: rotate(149.7845deg);
   object-fit: fill;
 }
@@ -152,7 +150,7 @@
   top: -0.76126%;
   width: 26.1453%;
   height: 23.90124%;
-  z-index: 84;
+  z-index: 56;
   transform: rotate(359.3372deg);
   object-fit: fill;
 }
@@ -162,7 +160,7 @@
   top: 2.9595%;
   width: 22.860722%;
   height: 16.45972%;
-  z-index: 91;
+  z-index: 63;
   object-fit: fill;
 }
 
@@ -171,7 +169,7 @@
   top: 9.86188%;
   width: 59.043033%;
   height: 35.42228%;
-  z-index: 93;
+  z-index: 65;
   transform: rotate(352.1508deg);
   object-fit: fill;
 }
@@ -181,7 +179,7 @@
   top: 18.67322%;
   width: 66.666667%;
   height: 74.5%;
-  z-index: 107;
+  z-index: 79;
   mix-blend-mode: difference;
   object-fit: fill;
 }
@@ -191,7 +189,7 @@
   top: 3.58679%;
   width: 37.195422%;
   height: 23.98623%;
-  z-index: 109;
+  z-index: 81;
   object-fit: fill;
 }
 
@@ -200,7 +198,7 @@
   top: 15.81837%;
   width: 33.0348%;
   height: 29.73132%;
-  z-index: 117;
+  z-index: 89;
   transform: rotate(22.9768deg);
   object-fit: fill;
 }
@@ -210,7 +208,7 @@
   top: 12.34816%;
   width: 41.260289%;
   height: 50.98525%;
-  z-index: 126;
+  z-index: 98;
   object-fit: fill;
 }
 
@@ -219,7 +217,7 @@
   top: 45.56739%;
   width: 37.188578%;
   height: 40.47724%;
-  z-index: 147;
+  z-index: 119;
   transform: rotate(358.0917deg);
   object-fit: fill;
 }
@@ -229,7 +227,7 @@
   top: 29.44114%;
   width: 23.229722%;
   height: 23.57904%;
-  z-index: 148;
+  z-index: 120;
   object-fit: fill;
 }
 
@@ -238,7 +236,7 @@
   top: 35.43886%;
   width: 76.786378%;
   height: 19.46873%;
-  z-index: 149;
+  z-index: 121;
   transform: rotate(89.4092deg);
   mix-blend-mode: overlay;
   object-fit: fill;
@@ -249,7 +247,7 @@
   top: 44.28712%;
   width: 47.781744%;
   height: 40.52567%;
-  z-index: 151;
+  z-index: 123;
   mix-blend-mode: difference;
   object-fit: fill;
 }
@@ -259,7 +257,7 @@
   top: 30.17322%;
   width: 15.666667%;
   height: 42%;
-  z-index: 152;
+  z-index: 124;
   object-fit: fill;
 }
 
@@ -268,7 +266,7 @@
   top: 57.37322%;
   width: 92.111111%;
   height: 7.8%;
-  z-index: 182;
+  z-index: 154;
   text-align: left;
   letter-spacing: 0;
   line-height: 0.9;
@@ -285,7 +283,7 @@
   top: 39.7183%;
   width: 31.2988%;
   height: 28.16892%;
-  z-index: 201;
+  z-index: 172;
   transform: rotate(353.3092deg);
   object-fit: fill;
 }
@@ -295,7 +293,7 @@
   top: 70.61665%;
   width: 21.444444%;
   height: 19.3%;
-  z-index: 206;
+  z-index: 177;
   transform: rotate(50.086deg);
   mix-blend-mode: difference;
   object-fit: fill;
@@ -306,7 +304,7 @@
   top: 24.06765%;
   width: 103.160111%;
   height: 63.2267%;
-  z-index: 207;
+  z-index: 178;
   transform: rotate(11.3384deg);
   opacity: 0.7;
   mix-blend-mode: multiply;
@@ -346,7 +344,7 @@
   top: 54.12322%;
   width: 37.444444%;
   height: 46.1%;
-  z-index: 208;
+  z-index: 179;
   transform: rotate(355.3972deg);
   object-fit: fill;
 }
@@ -356,7 +354,7 @@
   top: 56.34995%;
   width: 16.777778%;
   height: 8.2%;
-  z-index: 209;
+  z-index: 180;
   mix-blend-mode: overlay;
   text-align: left;
   letter-spacing: 0;
@@ -374,7 +372,7 @@
   top: 57.57322%;
   width: 16.333333%;
   height: 8.1%;
-  z-index: 212;
+  z-index: 183;
   opacity: 0.9;
   mix-blend-mode: multiply;
   text-align: left;
@@ -393,7 +391,7 @@
   top: 50.97322%;
   width: 25.333333%;
   height: 8.2%;
-  z-index: 213;
+  z-index: 184;
   mix-blend-mode: difference;
   text-align: left;
   letter-spacing: 0;
@@ -411,7 +409,7 @@
   top: 63.77322%;
   width: 49.666667%;
   height: 6.8%;
-  z-index: 214;
+  z-index: 185;
   text-align: left;
   letter-spacing: 0;
   line-height: normal;
