@@ -3,6 +3,11 @@
   "domain": "spiteivist.com",
   "url": "https://spiteivist.com",
   "description": "An operating system for people who are done asking nicely. Tools, zines and a podcast network, built out of spite and care.",
+  "share": {
+    "_readme": "The picture social sites show when someone posts a link. Made from scripts/share-card/card.html with `npm run share:image`. A page can use its own picture: <Page image=\"/my-picture.png\" imageAlt=\"...\">",
+    "image": "/share.png",
+    "alt": "Spiteivist: spite + activist = spiteivist. A SpiteOS desktop window with a lit bottle logo says: An operating system for people who are done asking nicely. Tools, Zines, Podcast. Capitalism.exe, Patriarchy.exe and WhiteSupremacy.exe sit next to the Dustbin of History."
+  },
   "wordmark": {
     "bold": "Spite",
     "thin": "ivist",

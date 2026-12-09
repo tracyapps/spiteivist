@@ -25,6 +25,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Footer/taskbar text, site description | `src/data/site.json`                     |
 | Logo wordmark and tagline          | `src/data/site.json` → `wordmark`           |
 | Logo icon (the lit bottle)         | `src/icons/spite-bottle.svg`, tab icon `public/favicon.svg` |
+| Social share picture (link previews) | `scripts/share-card/card.html`, then `npm run share:image` → `public/share.png`; alt text in `src/data/site.json` → `share` |
 | "Want your desktop to stick around?" toast | `src/data/site.json` → `memory`     |
 | Taskbar, link status line, tooltips | `src/scripts/taskbar.js`                   |
 | Outside site shown on a desktop icon's tooltip | `src/data/desktop.json` → `site` |

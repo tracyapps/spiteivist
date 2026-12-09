@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  The social share image (the picture that shows up when someone posts a spiteivist.com link).
+  This is plain HTML + CSS at exactly 1200 x 630. Edit it like any page, then run:
+      npm run share:image
+  which saves a screenshot of it to public/share.png.
+  Preview it by opening this file in a browser (fonts load once `npm install` has run).
+  Marks like "icon:capitalism" (inside HTML comments below) are swapped for src/icons/capitalism.svg when the picture is made.
+  If you change what the picture says, update its alt text too: src/data/site.json -> share.alt
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spiteivist share image</title>
+<style>
+  /* fonts: the same self-hosted files the site uses */
+  @font-face{font-family:"Unbounded";font-weight:200;src:url(../../node_modules/@fontsource/unbounded/files/unbounded-latin-200-normal.woff2)}
+  @font-face{font-family:"Unbounded";font-weight:900;src:url(../../node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2)}
+  @font-face{font-family:"Unbounded";font-weight:700;src:url(../../node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2)}
+  @font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2)}
+  @font-face{font-family:"Atkinson";font-weight:400;src:url(../../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2)}
+  @font-face{font-family:"Atkinson";font-weight:700;src:url(../../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2)}
+
+  :root{
+    --wall:#ff5f1f; --wall-2:#ff7a3d; --ink:#111; --paper:#fffdf8; --beige:#e9e1cf;
+    --lilac:#b9a3ff; --mint:#5be3b5; --pink:#ff86cc; --sun:#ffd60a;
+    --display:"Unbounded", sans-serif; --chrome:"Archivo", sans-serif; --text:"Atkinson", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{position:relative;color:var(--ink);font-family:var(--text);background:
+    radial-gradient(circle at 1040px 150px, var(--sun) 0 92px, transparent 93px),
+    radial-gradient(circle at 1040px 150px, transparent 0 126px, rgba(255,214,10,.45) 127px 136px, transparent 137px),
+    repeating-linear-gradient(-35deg, transparent 0 26px, rgba(0,0,0,.05) 26px 28px), var(--wall)}
+
+  /* the giant pale name printed on the wallpaper */
+  .paper-name{position:absolute;right:-30px;bottom:-14px;font:900 250px/.8 var(--display);letter-spacing:-.05em;color:var(--wall-2)}
+
+  /* menu bar */
+  .menubar{position:absolute;inset:0 0 auto;height:52px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:26px;padding:0 28px;font:700 19px/1 var(--chrome);font-stretch:82%}
+  .menubar svg{width:30px;height:30px}
+
+  /* the window */
+  .win{position:absolute;left:52px;top:94px;width:790px;background:var(--paper);border:5px solid var(--ink);border-radius:16px;box-shadow:12px 12px 0 var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 10px 0 24px;background:var(--lilac);border-bottom:5px solid var(--ink);border-radius:11px 11px 0 0;font:800 23px/1 var(--chrome);font-stretch:90%}
+  .x{display:grid;place-items:center;width:40px;height:40px;background:var(--paper);border:4px solid var(--ink);border-radius:9px;font:900 20px/1 var(--display)}
+  .inner{display:grid;grid-template-columns:140px 1fr;gap:26px;align-items:center;padding:30px 36px 34px 30px}
+  .logo svg{width:140px;height:140px;display:block;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.85))}
+  .wm{font-size:88px;line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+  .wm b{font:900 1em/1 var(--display);letter-spacing:-.02em}
+  .wm span{font:200 1em/1 var(--display);letter-spacing:-.02em}
+  .tag{margin-top:12px;font:600 27px/1 var(--chrome);letter-spacing:.02em;color:#333}
+  .line{grid-column:1/-1;font:700 33px/1.22 var(--text);padding-top:20px;border-top:3px dashed #888}
+  .pills{grid-column:1/-1;display:flex;gap:14px;margin-top:-4px}
+  .pill{font:700 22px/1 var(--display);padding:13px 24px;border:4px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink)}
+
+  /* the junk waiting for the bin */
+  .junk{position:absolute;right:34px;top:262px;display:grid;gap:18px;justify-items:center;width:310px}
+  .ico{display:grid;justify-items:center;gap:6px}
+  .ico svg{width:72px;height:72px;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.85))}
+  .ico span{font:700 18px/1.15 ui-monospace,Menlo,monospace;background:var(--beige);padding:3px 8px;border-radius:5px;text-align:center}
+  .row{display:flex;gap:18px;align-items:end;justify-content:center;width:100%}
+  .bin span{background:var(--paper);font-family:var(--text)}
+  .bin svg{width:84px;height:84px}
+
+  /* taskbar */
+  .taskbar{position:absolute;inset:auto 0 0;height:48px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:700 20px/1 var(--chrome);font-stretch:86%}
+  .taskbar strong{color:var(--sun);font:700 21px/1 var(--display)}
+</style>
+</head>
+<body>
+  <div class="paper-name" aria-hidden="true">Spiteivist</div>
+
+  <header class="menubar">
+    <!--icon:spite-bottle-->
+    <span>Manifesto</span><span>Toolkit</span><span>Podcast</span><span>Zine</span><span>Take action</span><span>Pull up a chair</span>
+  </header>
+
+  <section class="win">
+    <div class="bar">Welcome to SpiteOS <span class="x">×</span></div>
+    <div class="inner">
+      <div class="logo"><!--icon:spite-bottle--></div>
+      <div>
+        <h1 class="wm"><b>Spite</b><span>ivist</span></h1>
+        <p class="tag">spite + activist = spiteivist</p>
+      </div>
+      <p class="line">An operating system for people who are done asking nicely.</p>
+      <div class="pills">
+        <span class="pill" style="background:var(--sun)">Tools</span>
+        <span class="pill" style="background:var(--pink)">Zines</span>
+        <span class="pill" style="background:var(--mint)">Podcast</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="junk">
+    <div class="row">
+      <div class="ico"><!--icon:capitalism--><span>Capitalism<br>.exe</span></div>
+      <div class="ico"><!--icon:patriarchy--><span>Patriarchy<br>.exe</span></div>
+    </div>
+    <div class="row">
+      <div class="ico"><!--icon:white-supremacy--><span>WhiteSupremacy<br>.exe</span></div>
+      <div class="ico bin"><!--icon:dustbin--><span>Dustbin of<br>History</span></div>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <strong>spiteivist.com</strong>
+    <span>No trackers. No ads. All power to the people.</span>
+  </footer>
+</body>
+</html>

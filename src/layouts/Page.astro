@@ -8,13 +8,16 @@
 import site from '../data/site.json';
 import PhoneTop from '../components/os/PhoneTop.astro';
 import PhoneNav from '../components/os/PhoneNav.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import '../styles/standalone.scss';
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;      // optional share picture for this page (in public/, 1200 x 630); site.json -> share is the default
+  imageAlt?: string;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, image, imageAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!DOCTYPE html>
@@ -27,6 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="canonical" href={canonical}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title={site.podcast.title} href="/podcast/feed.xml">
+  <SocialMeta title={`${title} · ${site.name}`} description={description} image={image} imageAlt={imageAlt} />
   <script is:inline>
     // runs before paint: inside SpiteOS, hide the standalone bar; follow the OS motion setting
     if (window.parent !== window) document.documentElement.classList.add('framed');

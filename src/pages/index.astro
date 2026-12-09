@@ -30,6 +30,7 @@ import Wallpaper from '../windows/Wallpaper.astro';
 import Zine from '../windows/Zine.astro';
 import Chair from '../windows/Chair.astro';
 import Bin from '../windows/Bin.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import '../fonts/os.js';
 const bottle = icon('spite-bottle');
 import '../fonts/lcd.js';
@@ -45,8 +46,7 @@ import '../styles/spiteos.scss';
   <link rel="canonical" href={site.url + '/'}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title={site.podcast.title} href="/podcast/feed.xml">
-  <meta property="og:title" content={site.name}>
-  <meta property="og:description" content={site.description}>
+  <SocialMeta title={`${site.name}: ${site.wordmark.tagline}`} />
   <script is:inline>
     // runs before paint: if motion was switched off (remembered) or the device asks for less motion, start calm
     var calm = null; try { calm = (JSON.parse(localStorage.getItem('spiteos') || '{}') || {}).calm; } catch (e) {}
