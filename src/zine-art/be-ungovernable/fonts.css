@@ -34,3 +34,8 @@
   src: url("fonts/RubikWetPaint-Regular.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "SquarePeg-Regular";
+  src: url("fonts/SquarePeg.woff2") format("woff2");
+  font-display: swap;
+}

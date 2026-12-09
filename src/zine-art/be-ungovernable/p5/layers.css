@@ -1,0 +1,84 @@
+/* Use --depth and --scroll-depth on the layers you want to move. */
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="animalbugsetc (91)"],
+	[data-exp-name="40Vintage People"]
+	) {
+	--depth: -.87;
+	--scroll-depth: -.96;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Botanicals 127"],
+	[data-exp-name="Animals 21"],
+	[data-exp-name="animalbugsetc (59)"]
+	) {
+	--depth: -.81;
+	--scroll-depth: -.92;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Galaxy 18"],
+	[data-exp-name="element39"],
+	[data-exp-name="element38"]
+	) {
+	--depth: -.73;
+	--scroll-depth: -.81;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Animals 68"],
+	[data-exp-name="Statues 12"]
+	) {
+	--depth: -.61;
+	--scroll-depth: -.51;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Food 53"],
+	[data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  260"]
+	) {
+	--depth: .21;
+	--scroll-depth: .11;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  134"],
+	[data-exp-name="Animals 21"]
+	) {
+	--depth: -.42;
+	--scroll-depth: -.31;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="animalbugsetc (79)"],
+	[data-exp-name="animalbugsetc (78)"]
+	) {
+	--depth: -.36;
+	--scroll-depth: -.29;
+}
+
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="animalbugsetc (40)"],
+	[data-exp-name="Paintings 16"]
+	) {
+	--depth: .62;
+	--scroll-depth: .79;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  134"],
+	[data-exp-name="Dinosaurs 36"],
+	[data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  519"]
+	) {
+	--depth: -.22;
+	--scroll-depth: -.39;
+}
+
+[data-zine-art="be-ungovernable/p5"] :is(
+	[data-exp-name="animalbugsetc (74)"],
+	[data-exp-name="Paper 3000+ Vintage Collage Bundle  125"]
+	) {
+	--depth: -.32;
+	--scroll-depth: -.49;
+}

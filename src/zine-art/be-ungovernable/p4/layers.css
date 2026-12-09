@@ -1,1 +1,57 @@
 /* Use --depth and --scroll-depth on the layers you want to move. */
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-name="Paper 3000+ Vintage Collage Bundle  255"],
+	[data-exp-name="Paper 3000+ Vintage Collage Bundle  476"]
+	) {
+	--depth: -.48;
+	--scroll-depth: -.6;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-name="Aimals Illustrations 3000+ Vintage Collage Bundle  425"],
+	[data-exp-name="Paper 3000+ Vintage Collage Bundle  430"]
+	) {
+	--depth: .28;
+	--scroll-depth: .76;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-name="Botanicals 3000+ Vintage Collage Bundle  91"],
+	[data-exp-name="Vintage Cars 167"]
+	) {
+	--depth: .83;
+	--scroll-depth: .96;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-id="2bb7f884-c4b2-4a55-acb2-4df247531a85"],
+	[data-exp-id="30775f4f-3303-40d5-bac1-d2a7d09bffed"]
+	) {
+	--depth: -.29;
+	--scroll-depth: -.36;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-id="20257e13-696b-40da-92da-56b516755102"],
+	[data-exp-id="2b8eaf63-9b2d-49d6-b945-6f0ca98df180"]
+	) {
+	--depth: -.33;
+	--scroll-depth: -.39;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-id="ce4f8b71-0886-444d-a69d-2a097aa73b5c"],
+	[data-exp-id="dd7c718f-d634-47e0-8e43-b39ae8d60d17"]
+	) {
+	--depth: -.37;
+	--scroll-depth: -.42;
+}
+
+[data-zine-art="be-ungovernable/p4"] :is(
+	[data-exp-id="577d8c2d-0186-4525-8b8f-f8ad2d526615"],
+	[data-exp-id="29d5da9f-bcbe-4752-ae69-0b1a1c8c4fb2"],
+	[data-exp-id="f7b7a04e-0fa0-4289-b4a0-de247fc462be"]
+	) {
+	--depth: .17;
+	--scroll-depth: .12;
+}

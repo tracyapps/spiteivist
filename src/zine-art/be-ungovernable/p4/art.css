@@ -76,14 +76,98 @@
 [data-zine-art="be-ungovernable/p4"] {
 }
 
+#be-ungovernable--p4--exp-6e751b85-cc17-41a6-9d18-c6789f85258f {
+  left: -4.002411%;
+  top: -12.87132%;
+  width: 231.052111%;
+  height: 116.54167%;
+  z-index: 1;
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-dda4fd96-f2ce-42ab-8975-3f8396fe2707 {
+  left: -1.887544%;
+  top: -0.53122%;
+  width: 55.125556%;
+  height: 68.71533%;
+  z-index: 2;
+  transform: rotate(359.183deg);
+  mix-blend-mode: hard-light;
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-fcaac9da-569b-49ca-be02-5213f9eaf904 {
+  left: -8.704133%;
+  top: -6.39008%;
+  width: 68.758733%;
+  height: 89.01447%;
+  z-index: 3;
+  transform: rotate(341.3787deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-12b7cc10-57ef-4005-9269-74dcc25bf178 {
+  left: 43.314456%;
+  top: -39.25904%;
+  width: 91.177922%;
+  height: 106.46281%;
+  z-index: 4;
+  transform: rotate(314.7763deg);
+  mix-blend-mode: multiply;
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-940adaeb-ec2a-4c35-a3f5-79b56a7c4815 {
+  left: 13.778%;
+  top: -9.91382%;
+  width: 72.444011%;
+  height: 38.62543%;
+  z-index: 5;
+  transform: rotate(67.7495deg);
+  mix-blend-mode: color-dodge;
+  object-fit: fill;
+}
 
 #be-ungovernable--p4--exp-6461c5f1-e68a-4e73-8413-3f1897f33180 {
   left: -39.667389%;
   top: -6.96605%;
   width: 202.666467%;
   height: 141.87882%;
-  z-index: 84;
+  z-index: 10;
   object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-2b8eaf63-9b2d-49d6-b945-6f0ca98df180 {
+  left: 1.585878%;
+  top: 50.75419%;
+  width: 49.726378%;
+  height: 4.1496%;
+  z-index: 11;
+  transform: rotate(353.5758deg);
+  mix-blend-mode: overlay;
+  background: rgb(21 31 25 / 1);
+}
+
+#be-ungovernable--p4--exp-2bb7f884-c4b2-4a55-acb2-4df247531a85 {
+  left: 7.962789%;
+  top: 56.78226%;
+  width: 29.229522%;
+  height: 4.1496%;
+  z-index: 12;
+  transform: rotate(358.948deg);
+  mix-blend-mode: overlay;
+  background: rgb(84 15 13 / 1);
+}
+
+#be-ungovernable--p4--exp-dd7c718f-d634-47e0-8e43-b39ae8d60d17 {
+  left: 3.515922%;
+  top: 65.33549%;
+  width: 34.508267%;
+  height: 4.1496%;
+  z-index: 13;
+  transform: rotate(338.2014deg);
+  mix-blend-mode: overlay;
+  background: rgb(68 77 49 / 1);
 }
 
 #be-ungovernable--p4--exp-f7b7a04e-0fa0-4289-b4a0-de247fc462be {
@@ -91,7 +175,7 @@
   top: 49.95686%;
   width: 44.666667%;
   height: 5.2%;
-  z-index: 199;
+  z-index: 14;
   transform: rotate(352.5952deg);
   text-align: left;
   letter-spacing: 0;
@@ -105,11 +189,11 @@
 }
 
 #be-ungovernable--p4--exp-29d5da9f-bcbe-4752-ae69-0b1a1c8c4fb2 {
-  left: 9.316811%;
-  top: 56.27598%;
+  left: 9.261689%;
+  top: 55.73186%;
   width: 27.888889%;
   height: 5.2%;
-  z-index: 200;
+  z-index: 15;
   text-align: left;
   letter-spacing: 0;
   line-height: normal;
@@ -126,7 +210,7 @@
   top: 63.3343%;
   width: 28.222222%;
   height: 5.2%;
-  z-index: 201;
+  z-index: 16;
   transform: rotate(337.7092deg);
   text-align: left;
   letter-spacing: 0;
@@ -137,4 +221,116 @@
   font-size: 4.888889cqw;
   color: rgb(255 255 255 / 1);
   font-family: "RubikWetPaint-Regular";
+}
+
+#be-ungovernable--p4--exp-0c036429-72e5-40f6-b8b5-5bcde2b8545d {
+  left: 63.624189%;
+  top: 0.05481%;
+  width: 58.456711%;
+  height: 33.04084%;
+  z-index: 17;
+  transform: rotate(40.3499deg) scaleX(-1);
+  mix-blend-mode: difference;
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-b4adf74b-93a4-4adf-acd5-bd531ecf6bb2 {
+  left: 64.315311%;
+  top: 63.17866%;
+  width: 32.740367%;
+  height: 46.12499%;
+  z-index: 19;
+  transform: rotate(328.0631deg);
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-cda81b23-8636-4b8f-9491-e87d3025867f {
+  left: 15.518733%;
+  top: 72.07128%;
+  width: 64.979667%;
+  height: 30.77984%;
+  z-index: 20;
+  object-fit: fill;
+}
+
+#be-ungovernable--p4--exp-b4015ccd-da7a-4edd-b7ec-9be9470c87c5 {
+  left: 35.443556%;
+  top: 85.01595%;
+  width: 16.524244%;
+  height: 4.73594%;
+  z-index: 21;
+  transform: rotate(352.2361deg);
+  opacity: 0.6;
+  mix-blend-mode: color-burn;
+  --exp-path-stroke: rgb(249 83 32 / 1);
+}
+
+#be-ungovernable--p4--exp-85239a77-c42f-4032-8155-f534e09be03a {
+  left: 37.150578%;
+  top: 92.84078%;
+  width: 33.291367%;
+  height: 4.70423%;
+  z-index: 22;
+  --exp-path-stroke: rgb(255 0 209 / 1);
+}
+
+#be-ungovernable--p4--exp-f55db79b-8439-47b2-873b-0646c9143eac {
+  left: 64.397756%;
+  top: 85.30623%;
+  width: 26.656044%;
+  height: 4.30994%;
+  z-index: 23;
+  transform: rotate(2.211deg);
+  mix-blend-mode: difference;
+  --exp-path-stroke: rgb(255 0 0 / 1);
+}
+
+#be-ungovernable--p4--exp-0164418c-e820-4759-9197-bd7c97392571 {
+  left: 25.450444%;
+  top: 80.24736%;
+  width: 56.691633%;
+  height: 20.95549%;
+  z-index: 24;
+  transform: rotate(2.0893deg);
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 0.74;
+}
+
+#be-ungovernable--p4--exp-0164418c-e820-4759-9197-bd7c97392571 > .exp-text-run-0 {
+  font-size: 4.555556cqw;
+  color: rgb(0 0 0 / 1);
+  font-family: "Autography";
+}
+
+#be-ungovernable--p4--exp-ce4f8b71-0886-444d-a69d-2a097aa73b5c {
+  left: 73.1018%;
+  top: 75.71226%;
+  width: 16.982644%;
+  height: 11.67166%;
+  z-index: 25;
+  mix-blend-mode: difference;
+  --exp-path-stroke: rgb(83 255 151 / 1);
+}
+
+#be-ungovernable--p4--exp-20257e13-696b-40da-92da-56b516755102 {
+  left: 80.694733%;
+  top: 69.91253%;
+  width: 3.467911%;
+  height: 16.12813%;
+  z-index: 26;
+  transform: rotate(133.9319deg);
+  mix-blend-mode: color-burn;
+  --exp-path-stroke: rgb(255 0 85 / 1);
+}
+
+#be-ungovernable--p4--exp-30775f4f-3303-40d5-bac1-d2a7d09bffed {
+  left: 68.063644%;
+  top: 76.16871%;
+  width: 20.790444%;
+  height: 14.8064%;
+  z-index: 27;
+  transform: rotate(292.9277deg);
+  mix-blend-mode: difference;
+  --exp-path-stroke: rgb(255 247 0 / 1);
 }
