@@ -42,7 +42,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | The Receipt's look                 | `src/styles/receipt.scss`, `src/components/receipt/` |
 | The Helpers (resource directory)   | `src/content/helpers/<helper>.yaml`         |
 | The Helpers' categories, tags, places | `src/data/helpers.yaml`                  |
-| The Helpers' ZIP table (generated) | `src/data/places.json`                      |
+| The Helpers' ZIP table (generated) | `src/data/us-zips.json` (`npm run zips`)     |
 | The Helpers' tag and badge icons   | `src/icons/helpers/<name>.svg`              |
 | The Helpers' rules page            | `src/content/helpers-rules.mdx`             |
 | The Helpers' look                  | `src/styles/helpers.scss`, `src/components/helpers/` |
@@ -94,7 +94,7 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 
 **Add a helper.** Copy `src/content/helpers/_template.yaml`, rename it for the group (`tenant-union-federation.yaml`), and fill it in. The file name becomes its address (`/helpers/tenant-union-federation/`). `places` can be `everywhere`, `online`, a state code like `WI`, or a city with its state like `Milwaukee, WI` (put quotes around a city inside `[ ]`). Categories, tags, access facts and costs come from the lists in `src/data/helpers.yaml`. Only add a tag you've checked: each one is a promise. Set `added` and `checked` to today, and `updated` when something worth an Updated badge changes. A receipt shows a helper in its "Help near you" box when the receipt's `topics` match one of the helper's `categories`.
 
-**Make a place findable by ZIP or nickname.** Add it under `places` in `src/data/helpers.yaml`, with `zips` (ZIP codes or their first 3 digits) and `names` (like `MKE`). Statewide help shows up for a ZIP only once its state's ZIP prefixes are listed there; Wisconsin's are in already.
+**Make a place findable by ZIP or nickname.** Any US state, city or county a listing names (`"Detroit, MI"`, `"Vernon County, WI"`) is findable by ZIP on its own: the ZIPs come from `src/data/us-zips.json`, built from GeoNames postal codes (CC BY 4.0). Refresh that table once in a while with `npm run zips` and commit it; never edit it by hand. If the build warns that nobody can find a place by ZIP, check the spelling, or add it under `places` in `src/data/helpers.yaml` with `zips` (ZIP codes or their first 3 digits). Nicknames (like `MKE`) and regions the table can't know (`Silicon Valley, CA`) go there too.
 
 **Have helpers researched in bulk.** Give the researchers (people or agents) `docs/helpers-research-brief.md`. They send one YAML file per helper as a pull request, and merging it publishes them.
 

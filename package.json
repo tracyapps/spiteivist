@@ -11,7 +11,8 @@
     "zine:import": "node scripts/import-zine.mjs",
     "zine:register": "node scripts/zine-pages.mjs",
     "zine:pdf": "node scripts/export-zine.mjs",
-    "share:image": "node scripts/share-image.mjs"
+    "share:image": "node scripts/share-image.mjs",
+    "zips": "node scripts/zips.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

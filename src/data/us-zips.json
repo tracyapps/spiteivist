@@ -1,0 +1,5 @@
+{
+  "about": "Which ZIP codes belong to each US state, city and county, for The Helpers' ZIP search. Made by `npm run zips` (scripts/zips.mjs). Don't edit by hand. Empty until someone runs it once; until then the older src/data/places.json is used.",
+  "source": "GeoNames postal codes (https://www.geonames.org), CC BY 4.0",
+  "states": {}
+}

@@ -4,7 +4,7 @@
 */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { parse } from 'yaml';
-import { settings, parsePlace, stateNames, category, type Place } from './helpers';
+import { settings, parsePlace, stateNames, category, placeInfo, zipTableReady, type Place } from './helpers';
 import movedRaw from '../data/helpers-moved.yaml?raw';
 
 export type Helper = CollectionEntry<'helpers'>;
@@ -47,13 +47,13 @@ export function groupHelpers(helpers: Helper[]): Group[] {
     for (const st of states) {
       const statewide = places.some(p => p.kind === 'state' && p.state === st);
       const cities = places.filter((p): p is Extract<Place, { kind: 'city' }> => p.kind === 'city' && p.state === st);
-      const extra = cities.map(c => settings.places[c.key] ?? {});
+      const extra = cities.map(c => placeInfo(c.key));
       get(st, stateNames[st], st).entries.push({
         helper, where,
         scope: statewide ? 'state' : 'city',
         cities: cities.map(c => c.label),
         names: [...cities.map(c => clean(c.city)), ...extra.flatMap(x => (x.names ?? []).map(clean))],
-        zips: [...(statewide ? settings.places[st]?.zips ?? [] : []), ...extra.flatMap(x => x.zips ?? [])],
+        zips: [...(statewide ? placeInfo(st).zips ?? [] : []), ...extra.flatMap(x => x.zips ?? [])],
       });
     }
   }
@@ -79,7 +79,7 @@ export function forLocalHelp(helpers: Helper[]) {
     for (const p of placesOf(h)) {
       if (p.kind !== 'state' && p.kind !== 'city') continue;
       if (!places.has(p.key)) {
-        const extra = settings.places[p.key] ?? {};
+        const extra = placeInfo(p.key);
         places.set(p.key, { place: p.kind === 'state' ? stateNames[p.state] : p.city, state: p.state, names: extra.names ?? [], zips: extra.zips ?? [], resources: [] });
       }
       places.get(p.key)!.resources.push(resource(h));
@@ -126,6 +126,16 @@ async function checkDuplicates() {
   for (const [from, into] of Object.entries(moved)) {
     if (ids.has(from)) problems.push(`helpers-moved.yaml sends ${from} to ${into}, but ${from}.yaml still exists. Delete it, or take its line out.`);
     if (!ids.has(into) && !moved[into]) problems.push(`helpers-moved.yaml sends ${from} to ${into}, but there's no ${into}.yaml.`);
+  }
+  // a city the ZIP table doesn't know (a typo, a neighbourhood, a region) still works by name, just not by ZIP
+  if (zipTableReady) {
+    const lost = new Map<string, string[]>();
+    for (const h of all) for (const p of h.data.places.map(x => parsePlace(x)!)) {
+      if (p.kind === 'city' && !placeInfo(p.key).zips?.length) lost.set(p.key, [...(lost.get(p.key) ?? []), h.id]);
+    }
+    for (const [place, ids] of lost) {
+      console.warn(`The Helpers: nobody can find "${place}" by ZIP (${ids.join(', ')}). Check the spelling, or add its ZIPs under places: in src/data/helpers.yaml.`);
+    }
   }
   if (problems.length) {
     throw new Error([

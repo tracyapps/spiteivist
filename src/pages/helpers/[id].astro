@@ -68,7 +68,7 @@ const groups = ['Trans people', 'Queer people', 'Immigrants', 'Black people', 'I
             {d.address && <><dt>Address</dt><dd>{d.address}</dd></>}
             {d.hours && <><dt>Hours</dt><dd>{d.hours}</dd></>}
             <dt>Kind of help</dt>
-            <dd class="links">{d.categories.map(c => <a href={`/helpers/?kind=${c}`}>{category[c].label}</a>)}</dd>
+            <dd class="links">{d.categories.map(c => <a href={`/helpers/?${category[c].who ? "for" : "kind"}=${c}`}>{category[c].label}</a>)}</dd>
             {d.tags.length > 0 && <>
               <dt>Safe for, or led by</dt>
               <dd><ul class="tag-row">{d.tags.map(t => <li><a class="pin" href={`/helpers/?tag=${t}`}><Fragment set:html={helperIcon(tag[t].icon!)} />{tag[t].label}</a> <span class="note">{tag[t].note}</span></li>)}</ul></dd>
