@@ -1,0 +1,117 @@
+/* THE ISSUE  /issues/, /issues/<issue>/   A spiteful publication.
+   VOICE   a broadsheet that's had enough. Plain words, sharp headlines, every fact sourced.
+   IDEA    a newspaper front page: nameplate, column rules, a lead story, and a side column that walks you to the fridge.
+   COLOUR  newsprint and ink; one spot red for the TIME SENSITIVE stamp and Act by dates.
+   TYPE    Unbounded for the nameplate (900 "The" + 200 "Issue"), Big Shoulders for headlines (condensed, like
+           a real paper), Atkinson Hyperlegible Next for reading.
+   MOTION  none. This is the part you read.
+   Contrast checked: ink, red and grey text are all 4.5:1 or better on newsprint. */
+
+:root{
+  color-scheme:light;
+  --news:#f4efe4;
+  --news-2:#e9e2d2;
+  --ink:#161412;
+  --grey:#4a4540;      /* 8:1 on newsprint */
+  --red:#b0001c;       /* 6.6:1 on newsprint */
+  --sun:#ffd60a;
+  --mint:#d3eee0;
+  --paper:#fffdf8;
+  --mast:"Unbounded", "Arial Black", sans-serif;
+  --hed:"Big Shoulders Display", Impact, sans-serif;
+  --text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--news);color:var(--ink);font:18px/1.6 var(--text);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 8px var(--sun)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:50;font-weight:700}
+.skip:focus{top:12px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:28px}
+.small{font-size:16px}
+.where{font-weight:400;color:var(--grey)}
+.draft-flag{display:inline-block;background:var(--sun);font-weight:700;padding:3px 12px;border-radius:999px;margin:0 0 10px}
+#front:focus,#story:focus{outline:none}
+
+.btn{display:inline-block;font:700 19px/1.15 var(--text);background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:999px;
+  padding:12px 24px;min-height:50px;text-decoration:none;box-shadow:0 5px 0 var(--red);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--red)}
+.btn.small{font-size:16px;padding:9px 16px;min-height:44px}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- the nameplate ---------- */
+.masthead{text-align:center;padding:clamp(18px,3vw,34px) 0 14px;border-bottom:6px double var(--ink);margin-bottom:clamp(18px,3vw,32px)}
+.mast-rule{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:700;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:5px 2px;text-transform:uppercase;letter-spacing:.06em}
+.nameplate{margin:12px 0 0;font:200 clamp(54px,11vw,150px)/.95 var(--mast);letter-spacing:-.02em}
+.nameplate b{font-weight:900}
+.nameplate a{text-decoration:none}
+.motto{margin:8px 0 0;font-style:italic;font-size:clamp(16px,1.6vw,19px)}
+.masthead.small .nameplate{font-size:clamp(36px,6vw,64px)}
+.masthead.small{padding-top:14px;margin-bottom:14px}
+.crumbs{font-weight:700;margin:0 0 18px}
+
+/* ---------- headlines ---------- */
+.kicker{font:900 15px/1.2 var(--text);text-transform:uppercase;letter-spacing:.1em;margin:28px 0 12px;padding-top:8px;border-top:3px solid var(--ink)}
+.hed{font:900 clamp(30px,3.6vw,44px)/1 var(--hed);margin:0 0 12px;text-wrap:balance}
+.hed.big{font-size:clamp(44px,6.6vw,92px);line-height:.92;text-transform:uppercase;letter-spacing:.005em}
+.hed a{text-decoration:none}
+.hed a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.deck{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:0 0 16px;max-width:62ch}
+.status{background:var(--news-2);border-left:6px solid var(--ink);padding:10px 14px;margin:0 0 8px;max-width:72ch}
+
+/* the stamp */
+.stamp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:14px}
+.stamp{display:inline-block;margin:0;color:var(--red);border:4px solid var(--red);border-radius:6px;padding:4px 12px;
+  font:900 22px/1 var(--hed);text-transform:uppercase;letter-spacing:.08em;transform:rotate(-2.5deg)}
+.stamp.small{font-size:16px;border-width:3px;margin-bottom:8px}
+.stamp-why{margin:0;color:var(--red);font-weight:700;max-width:60ch}
+
+/* facts set in newspaper columns */
+.facts{margin:0;padding:0 0 0 20px}
+.facts li{margin:0 0 10px;break-inside:avoid}
+.facts.cols{columns:2 300px;column-gap:36px;column-rule:1px solid var(--grey)}
+.src{font-weight:700;text-decoration:none;white-space:nowrap}
+.more{font-weight:700}
+
+/* ---------- front page ---------- */
+.lead,.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:900px){.lead,.story{grid-template-columns:minmax(0,1fr)}}
+.lead{padding-bottom:28px;border-bottom:3px solid var(--ink)}
+.rest{margin-top:8px}
+.stories{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0}
+.stories li{padding:6px 20px 18px;border-right:1px solid var(--grey)}
+.stories li p{margin:0 0 10px}
+.empty{padding:20px 0 40px}
+
+/* ---------- the fridge column ---------- */
+.fridge-col{position:sticky;top:14px;background:var(--mint);border:3px solid var(--ink);border-radius:18px;padding:18px 18px 8px}
+@media (max-width:900px){.fridge-col{position:static}}
+.fridge-col .kicker{margin-top:0;border-top:0;padding-top:0}
+.fridge-col p{margin:0 0 14px}
+.mini-fridge{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 14px}
+.mini-mag{display:inline-flex;align-items:center;gap:8px;background:var(--paper);padding:6px 10px 6px 8px;border-radius:4px;font-size:16px;line-height:1.3;
+  box-shadow:0 2px 0 rgba(0,0,0,.28),0 8px 14px -8px rgba(0,0,0,.5);transform:rotate(var(--tilt,0deg))}
+.mini-mag::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#ff4545}
+.mini-mag[data-tray=ask]::before{background:#ffd60a}
+
+/* ---------- videos and articles ---------- */
+.ctx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ctx{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.ctx p{margin:0 0 8px}
+.ctx h3{font:900 26px/1.05 var(--hed);margin:0 0 4px}
+.ctx-kind{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:15px;font-weight:700;color:var(--grey)}
+.ctx-kind .badge{background:var(--ink);color:var(--paper);padding:2px 10px;border-radius:999px}
+.ctx-by{color:var(--grey)}
+.ctx-warn{background:#fff3b0;padding:6px 10px;border-radius:8px}
+.ctx-go a{font-weight:700}
+
+/* ---------- sources and footers ---------- */
+.sources ol{padding-left:22px;max-width:90ch}
+.sources li{margin-bottom:8px}
+.paper-foot{border-top:6px double var(--ink);margin-top:36px;padding:16px 0 30px}
+.paper-foot p{max-width:80ch}
+.site-foot{background:var(--ink);color:var(--paper);font-size:16px}

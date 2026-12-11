@@ -1,0 +1,205 @@
+---
+/*
+  /magnetivism/ : Magnetivism. Magnet activism: build a message to the people who work for you out of
+  phrase magnets on a fridge, then send it however your spoons allow (email, their web form, a text, a phone script).
+
+  Where things live:
+    the magnets everybody gets  -> src/data/magnets.yaml
+    issues (and their magnets)  -> src/content/issues/<issue>.yaml   (open one with /magnetivism/?issue=<issue>)
+    who's in Congress           -> src/data/congress.json            (made by `npm run congress`, refreshed weekly)
+    the look                    -> src/styles/magnetivism.scss
+    moving magnets              -> src/scripts/magnets.js
+    the letter, who, sending    -> src/scripts/magnetivism.js
+  Nothing anyone types is stored or sent anywhere. The letter only leaves when they copy it or press a send button.
+*/
+import Page from '../../layouts/Page.astro';
+import { settings, starter, liveIssues, forFridge } from '../../lib/magnets';
+import states from '../../data/states.json';
+import congress from '../../data/congress.json';
+import site from '../../data/site.json';
+import '../../fonts/fridge.js';
+import '../../styles/magnetivism.scss';
+
+const issues = await liveIssues();
+const { trays, blankLabels, script } = settings;
+// a blank shows as a line in the no-JavaScript version: "I live in ___ and I vote."
+const plain = (t: string) => t.replace(/\{[a-z-]+\}/g, '___');
+const starterMagnets = starter.map(([tray, n]) => ({ tray, text: trays.find(t => t.id === tray)!.magnets[n] }));
+const data = {
+  trays, starter, blankLabels, script,
+  issues: issues.map(forFridge),
+  states,
+};
+const usStates = Object.entries(states as Record<string, string>);
+---
+<Page title="Magnetivism" description="Magnet activism. Build a message to the people who work for you out of word magnets, then send it however your spoons allow: email, their web form, a text, or a phone script you can read word for word.">
+  <a class="skip" href="#fridge-h">Skip to the fridge</a>
+  <main class="mv">
+    <header class="mv-hero">
+      <div class="wrap">
+        <h1 class="mv-name"><span class="bold">Magnet</span><span class="thin">ivism</span></h1>
+        <p class="mv-tag">magnet + activism. Stick it to them.</p>
+        <p class="mv-lede">Build a message to the people who work for you out of magnets, then send it however your spoons allow: email, their web form, a text, or a phone script you can read word for word. Nothing you type here is stored or sent anywhere.</p>
+      </div>
+    </header>
+
+    <section class="mv-about band" aria-labelledby="about-h">
+      <div class="wrap about-row">
+        <div class="field">
+          <h2 id="about-h"><label for="mv-issue">What's this about?</label></h2>
+          <select id="mv-issue">
+            <option value="">My own thing</option>
+            {issues.map(i => <option value={i.id}>{i.data.title}{i.data.draft ? ' (draft)' : ''}</option>)}
+          </select>
+        </div>
+        <p class="about-note" id="mv-issue-note">
+          <span data-when="own">Pick an issue to get its magnets, or write about your own thing with the blanks. <a href="/issues/">The Issue</a> has the stories we've written up.</span>
+          <a data-when="issue" hidden href="/issues/">Read the whole story in The Issue</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="mv-board band">
+      <div class="wrap board">
+        <section class="mv-fridge" aria-labelledby="fridge-h" tabindex="-1">
+          <h2 id="fridge-h">The fridge</h2>
+          <p class="help" id="fridge-help">Press a magnet in the trays to stick it on. Press a magnet on the fridge to pick it up, then move it, swap it, or put it back. Top to bottom, left to right is the order it reads.</p>
+          <div class="fridge">
+            <span class="handle" aria-hidden="true"></span>
+            <ol class="door" id="mv-door" aria-labelledby="fridge-h" aria-describedby="fridge-help">
+              {starterMagnets.map(m => <li class="mag" data-tray={m.tray}><span class="words">{plain(m.text)}</span></li>)}
+            </ol>
+            <p class="door-empty" id="mv-door-empty" hidden>A clean fridge. Grab a magnet from a tray.</p>
+          </div>
+
+          <div class="picked-bar" id="mv-picked" hidden>
+            <p class="picked-what" id="mv-picked-what"></p>
+            <div class="picked-btns">
+              <button type="button" data-act="earlier">Move earlier</button>
+              <button type="button" data-act="later">Move later</button>
+              <button type="button" data-act="swap" aria-expanded="false" aria-controls="mv-swap">Swap</button>
+              <button type="button" data-act="back">Back to its tray</button>
+              <button type="button" data-act="drop">Done</button>
+            </div>
+            <div class="swap-list" id="mv-swap" hidden>
+              <p id="mv-swap-h">Swap it for:</p>
+              <ul aria-labelledby="mv-swap-h"></ul>
+            </div>
+          </div>
+
+          <div class="door-btns" data-needs-js hidden>
+            <button type="button" id="mv-start-over">Start over</button>
+            <button type="button" id="mv-clear">Clear all</button>
+            <button type="button" id="mv-undo" hidden>Undo</button>
+          </div>
+          <details class="keys" data-needs-js hidden>
+            <summary>Keyboard moves</summary>
+            <ul>
+              <li><kbd>Enter</kbd> or <kbd>Space</kbd> on a magnet's pin picks it up or sets it down.</li>
+              <li>While it's picked up, the <kbd>arrow</kbd> keys move it earlier or later.</li>
+              <li><kbd>Delete</kbd> puts it back in its tray. <kbd>Escape</kbd> sets it down.</li>
+              <li>Blanks are text boxes: <kbd>Tab</kbd> into them and type.</li>
+            </ul>
+          </details>
+          <noscript><p class="help">Moving magnets needs JavaScript. You can still copy any phrase from the trays.</p></noscript>
+          <p class="sr" role="status" aria-live="polite" id="mv-say"></p>
+        </section>
+
+        <section class="mv-trays" id="mv-trays" aria-labelledby="trays-h">
+          <h2 id="trays-h">Magnet trays</h2>
+          <p class="help">Open a tray and press a magnet to stick it on the fridge.</p>
+          {trays.map((t, n) => (
+            <details class="tray" data-tray={t.id} open={n < 2 || undefined}>
+              <summary><span class="pin" aria-hidden="true"></span>{t.label} <span class="count">{t.magnets.length}</span></summary>
+              <p class="hint">{t.hint}</p>
+              <ul class="tray-list">
+                {t.magnets.map(m => <li><button type="button" class="mag" data-tray={t.id} data-text={m}><span class="words">{plain(m)}</span></button></li>)}
+              </ul>
+              <button type="button" class="own-btn" data-own={t.id} data-needs-js hidden>+ Write your own</button>
+            </details>
+          ))}
+        </section>
+      </div>
+    </div>
+
+    <section class="mv-letter band" aria-labelledby="letter-h">
+      <div class="wrap">
+        <h2 id="letter-h">Your letter</h2>
+        <p class="blanks-left" id="mv-blanks" hidden></p>
+        <label for="mv-text" class="lbl">The finished letter. You can edit it right here too.</label>
+        <textarea id="mv-text" rows="12" spellcheck="true"></textarea>
+        <p class="hand" id="mv-hand" hidden>You changed the text by hand, so moving magnets won't overwrite it. <button type="button" id="mv-rebuild" class="link-btn">Rebuild it from the fridge</button></p>
+        <p class="letter-btns"><button type="button" class="btn" id="mv-copy">Copy the letter</button></p>
+      </div>
+    </section>
+
+    <section class="mv-who band" aria-labelledby="who-h">
+      <div class="wrap">
+        <h2 id="who-h">Who's this going to?</h2>
+        <div class="field state-field">
+          <label for="mv-state">Your state</label>
+          <select id="mv-state">
+            <option value="">Pick your state</option>
+            {usStates.map(([code, name]) => <option value={code}>{name}</option>)}
+          </select>
+        </div>
+        <div id="mv-officials" class="officials" aria-live="polite"></div>
+        <p class="small">Not sure which House district you're in? <a href="https://ziplookup.house.gov/" target="_blank" rel="noopener">Look it up on the House's own site (ziplookup.house.gov, opens a new tab)</a>. Congress list from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators (github.com, opens a new tab)</a>, checked {congress.updated}.</p>
+      </div>
+    </section>
+
+    <section class="mv-send band" aria-labelledby="send-h">
+      <div class="wrap">
+        <h2 id="send-h">Send it your way</h2>
+        <p class="lede">Same letter, four ways out. Pick the one you've got the spoons for today. Every one counts.</p>
+        <div class="exits">
+          <article class="exit">
+            <h3>Their web form</h3>
+            <p>Members of Congress almost never publish an email address, only a contact form on their website. Pick your state above, then use <b>Copy and open their form</b> under their name, and paste. The form asks for your address so they can check you're a constituent.</p>
+          </article>
+          <article class="exit">
+            <h3>Email</h3>
+            <p>For officials who do list an email (lots of state and city officials), or to send it to a friend to steal.</p>
+            <p><a class="btn small" id="mv-mailto" href="mailto:">Open it in your email app</a></p>
+            <p class="small">Some email apps cut off long letters. If yours does, use Copy the letter instead.</p>
+          </article>
+          <article class="exit">
+            <h3>Text it</h3>
+            <p><a href="https://resist.bot/" target="_blank" rel="noopener">Resistbot (resist.bot, opens a new tab)</a> is a free service that turns a text into a letter or fax to your officials. It's not us, and it has its own privacy policy.</p>
+            <p><a class="btn small" id="mv-sms" href="sms:50409?&body=RESIST" data-copy-letter>Copy the letter and text RESIST to 50409</a></p>
+            <p class="small">Not on your phone? Text RESIST to 50409 from it, and paste the letter when Resistbot asks what you want to say.</p>
+          </article>
+          <article class="exit script" aria-labelledby="script-h">
+            <h3 id="script-h">Phone script</h3>
+            <p>Read it word for word. Staffers hear nervous callers all day. Call after hours and you get voicemail on purpose.</p>
+            <div class="script-fields">
+              <label>Your first name <input type="text" data-blank="name" autocomplete="off"></label>
+              <label>Your ZIP code <input type="text" data-blank="zip" inputmode="numeric" autocomplete="off" maxlength="10"></label>
+            </div>
+            <h4>If a person answers</h4>
+            <p class="script-text" id="mv-script-call"></p>
+            <h4>If it's voicemail</h4>
+            <p class="script-text" id="mv-script-vm"></p>
+            <ul class="small tips">
+              <li>If they ask for your address, it's to count you as a constituent. Your ZIP is usually enough.</li>
+              <li>Deaf, hard of hearing, or calls are hard for your speech? Dial 711 for relay, then the number.</li>
+              <li>Already use <a href="https://5calls.org/" target="_blank" rel="noopener">5 Calls (5calls.org, opens a new tab)</a>? It has numbers and scripts too.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-rules band">
+      <div class="wrap">
+        <p><b>Turn it up, but keep it legal.</b> Sharp, angry and honest works. Threats and slurs don't, and they land on you, not the politician.</p>
+        <p>Got an issue we should magnetize? <button class="link-btn" type="button" data-ask="link" data-about="Magnetivism: an issue">Tip us off.</button></p>
+      </div>
+    </section>
+  </main>
+  <footer class="band mv-foot"><div class="wrap">{site.footer[0]}</div></footer>
+  <script type="application/json" id="mv-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+  <script>
+    import '../../scripts/magnetivism.js';
+  </script>
+</Page>

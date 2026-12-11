@@ -1,0 +1,76 @@
+---
+/*
+  /issues/ : The Issue, a spiteful publication. The front page of the issues we've written up for Magnetivism.
+  The first story (lowest `order`) leads; time-sensitive stories get the red stamp.
+  Stories: src/content/issues/<issue>.yaml. Look: src/styles/issues.scss.
+*/
+import Page from '../../layouts/Page.astro';
+import Masthead from '../../components/issues/Masthead.astro';
+import Stamp from '../../components/issues/Stamp.astro';
+import FridgeColumn from '../../components/issues/FridgeColumn.astro';
+import { liveIssues, isUrgent, sayDate } from '../../lib/magnets';
+import site from '../../data/site.json';
+import '../../fonts/concrete.js';
+import '../../fonts/fridge.js';
+import '../../styles/issues.scss';
+
+const issues = await liveIssues();
+// time-sensitive stories go first, then by `order`
+const sorted = [...issues].sort((a, b) => Number(isUrgent(b)) - Number(isUrgent(a)));
+const [lead, ...rest] = sorted;
+---
+<Page title="The Issue" description="A spiteful publication. The issues they hoped you'd scroll past, in plain words with sources, videos and articles. Read up, then magnetize it.">
+  <a class="skip" href="#front">Skip to the stories</a>
+  <main class="paper">
+    <div class="wrap">
+      <Masthead />
+      <div id="front" tabindex="-1">
+        {!lead ? (
+          <section class="empty">
+            <h2 class="hed">Nothing written up yet.</h2>
+            <p class="deck">That doesn't mean nothing's burning. Write about your own thing in <a href="/magnetivism/">Magnetivism</a>, or tip us off below.</p>
+          </section>
+        ) : (
+          <>
+            <article class="lead" aria-labelledby={`h-${lead.id}`}>
+              <div class="lead-story">
+                {lead.data.draft && <p class="draft-flag">Draft: only visible while you run npm run dev</p>}
+                {isUrgent(lead) && <Stamp note={lead.data.urgentNote} deadline={lead.data.deadline} />}
+                <h2 class="hed big" id={`h-${lead.id}`}><a href={`/issues/${lead.id}/`}>{lead.data.title}</a></h2>
+                <p class="deck">{lead.data.summary}</p>
+                {lead.data.bill && <p class="status"><b>{lead.data.bill.number}.</b> {lead.data.bill.status}</p>}
+                <ul class="facts cols">
+                  {lead.data.facts.slice(0, 4).map(f => <li>{f.text}</li>)}
+                </ul>
+                <p class="more"><a href={`/issues/${lead.id}/`}>The whole story, sources, and videos</a></p>
+              </div>
+              <FridgeColumn i={lead} />
+            </article>
+            {rest.length > 0 && (
+              <section class="rest" aria-labelledby="rest-h">
+                <h2 class="kicker" id="rest-h">Also burning</h2>
+                <ul class="stories">
+                  {rest.map(i => (
+                    <li>
+                      {i.data.draft && <p class="draft-flag">Draft</p>}
+                      {isUrgent(i) && <p class="stamp small">Time sensitive</p>}
+                      <h3 class="hed"><a href={`/issues/${i.id}/`}>{i.data.title}</a></h3>
+                      <p>{i.data.summary}</p>
+                      {i.data.deadline && <p class="small">Act by <b>{sayDate(i.data.deadline)}</b></p>}
+                      <p><a class="btn small" href={`/magnetivism/?issue=${i.id}`}>Magnetize it</a></p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+      <footer class="paper-foot">
+        <p><b>Letters to the editor.</b> Nobody can keep up with every bill and every story. Seeing something in your feed that belongs here? <button class="link-btn" type="button" data-ask="link" data-about="The Issue: a story">Tip us off</button>, with links.</p>
+        <p>Every fact in The Issue has a source. Spite is stronger when it's correct.</p>
+      </footer>
+    </div>
+  </main>
+  <footer class="band site-foot"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

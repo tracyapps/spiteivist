@@ -205,6 +205,66 @@ const helpers = defineCollection({
     }),
 });
 
+/* Issues for Magnetivism (/issues/ and /magnetivism/): one .yaml file per issue, in src/content/issues/.
+   The file name becomes the address: snap-cuts.yaml -> /issues/snap-cuts/ and /magnetivism/?issue=snap-cuts
+   Like The Receipt, every fact and every magnet that states a fact needs a `source` (the id of one of the file's sources).
+   Copy sample.yaml to start one. Files starting with _ are skipped. */
+const sourcedLine = z.object({
+  text: z.string(),
+  source: z.string().optional(), // id of a source below. Leave out only for opinions and demands.
+});
+const contextCard = z.object({
+  kind: z.enum(['tiktok', 'youtube', 'instagram', 'article', 'podcast', 'other']),
+  title: z.string(),
+  by: z.string(),                        // who made it
+  url: z.url(),
+  says: z.string(),                      // what it says, in a sentence or two. This is the version for people who can't watch.
+  length: z.string().optional(),         // like "3 min" or "12 min read"
+  captions: z.boolean().optional(),      // videos: true if it has captions you checked
+  warning: z.string().optional(),        // content warning, like "police violence"
+  archive: z.url().optional(),           // a saved copy (web.archive.org), because posts vanish
+});
+const issues = defineCollection({
+  loader: glob({ pattern: '[!_]*.{yaml,yml}', base: './src/content/issues' }),
+  schema: z.object({
+    title: z.string(),                   // the headline
+    short: z.string(),                   // a few words for the phone script: "I'm calling about ___."
+    summary: z.string(),                 // what's happening, in plain words. 1 to 3 sentences.
+    level: z.enum(['congress']).default('congress'), // who can do something about it. State and local come later.
+    bill: z.object({
+      number: z.string(),                // like "H.R. 1234"
+      name: z.string().optional(),
+      status: z.string(),                // like "Passed the House. Senate vote expected in January."
+      url: z.url(),                      // its page on congress.gov
+    }).optional(),
+    deadline: z.coerce.date().optional(),// "Act by" date. After it, the issue hides itself at the next rebuild (the file stays)
+    urgent: z.boolean().default(false),  // true: a TIME SENSITIVE stamp, whatever the deadline. It also shows by itself in the last 7 days before a deadline.
+    urgentNote: z.string().optional(),   // why it's urgent, in one sentence
+    checked: z.coerce.date(),            // when someone last made sure it's still true
+    order: z.number().default(100),
+    facts: z.array(sourcedLine).min(1),  // what's happening, one fact per line
+    magnets: z.object({
+      issue: z.array(sourcedLine).min(1),// for The issue tray. The first one goes on the starter letter.
+      ask: z.array(z.string()).min(1),   // for The ask tray. The first one goes on the starter letter.
+      story: z.array(z.string()).default([]), // extra My story magnets, if this issue needs them
+    }),
+    context: z.array(contextCard).default([]), // videos and articles that explain it
+    sources: z.array(z.object({
+      id: z.string(),
+      title: z.string(),
+      publisher: z.string(),
+      date: z.string(),                  // as written, like "2026" or "December 2026"
+      url: z.url(),
+    })).min(1),
+    draft: z.boolean().default(false),   // true: only shows on your own computer (npm run dev)
+  }).superRefine((r, ctx) => {
+    const ids = new Set(r.sources.map(s => s.id));
+    for (const line of [...r.facts, ...r.magnets.issue]) {
+      if (line.source && !ids.has(line.source)) ctx.addIssue({ code: 'custom', message: `No source with id "${line.source}". Add it under sources, or fix the spelling.` });
+    }
+  }),
+});
+
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
 const pages = defineCollection({
   loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
@@ -215,4 +275,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, helpers };
+export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, helpers, issues };

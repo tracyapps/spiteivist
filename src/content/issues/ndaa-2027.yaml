@@ -1,0 +1,98 @@
+# The 2027 defense bill (NDAA) and "Section 219". Written 2026-12-10 from tapps' TikTok tip.
+# Re-check before every edit: this bill is moving fast. Official status: https://rules.house.gov/bill/119/NDAA-FY-27
+
+title: "They said Section 219 was dead. They just spread it through a 4,000-page bill."
+short: "the defense bill, H.R. 11244, and the US-Israel military provisions in it"
+summary: >-
+  The 2027 defense bill is over 4,000 pages, and House leaders want a vote on it within days of posting it.
+  The Section 219 that people fought out of it is gone by name, but US-Israel military cooperation
+  programs are still in the bill under other section numbers, and House leaders want to bolt warrantless
+  surveillance (FISA Section 702) onto it too.
+bill:
+  number: "H.R. 11244"
+  name: "National Defense Authorization Act for Fiscal Year 2027"
+  status: "The House voted down the rule for debating it on December 10, 197 to 224. The Rules Committee meets on it again Monday, December 14."
+  url: "https://rules.house.gov/bill/119/NDAA-FY-27"
+deadline: 2026-12-18
+urgent: true
+urgentNote: "The Rules Committee meets Monday, December 14, and a House vote could follow that week."
+checked: 2026-12-10
+order: 1
+
+facts:
+  - text: "The bill is more than 4,000 pages long. Its text went up on a Tuesday evening, and the Rules Committee took it up at noon the next day."
+    source: caller
+  - text: "Section 219, in an earlier version, would have tied the US and Israeli weapons industries closer together: joint weapons development, Israeli technology inside US weapons, and partnerships between their contractors."
+    source: commondreams
+  - text: "After public pressure, The Washington Post reported on December 8 that Section 219 would be stripped. Opponents called it AIPAC's top priority in this Congress."
+    source: commondreams
+  - text: "The version on the table still has sections on a war reserve stockpile for Israel (Section 1216), US-Israel underground (subterranean) cooperation (1217), counter-drone cooperation (1218), and Iron Dome co-development (1657). Reps. Massie and Khanna filed amendments to strike each one."
+    source: rules
+  - text: "The Daily Caller reports that existing US-Israel cooperation programs covering the same ground stayed in the bill, and were expanded."
+    source: caller
+  - text: "Need to Know reports the programs were renamed, not removed. It says the new Section 1219 is a \"US Abraham Accords Defense Cooperation Initiative\" reaching beyond Israel."
+    source: needtoknow
+  - text: "House leaders want to attach a reauthorization of FISA Section 702, the warrantless surveillance program that can sweep up Americans too."
+    source: caller
+  - text: "On December 10, the House voted down the rule for debating the bill, 197 to 224. Leadership is bringing it back."
+    source: rules
+
+magnets:
+  issue:
+    - text: "H.R. 11244 is over 4,000 pages, and you want to vote on it before anyone can read it."
+      source: caller
+    - text: "Section 219 isn't dead. Its programs are still in H.R. 11244 under new section numbers."
+      source: needtoknow
+    - text: "Sections 1216, 1217, 1218, 1219 and 1657 tie our military even closer to Israel's."
+      source: rules
+    - text: "Warrantless surveillance doesn't belong in a defense bill, or anywhere."
+  ask:
+    - "Vote NO on H.R. 11244 unless Sections 1216, 1217, 1218, 1219 and 1657 are stripped."
+    - "Support the Massie and Khanna amendments to strike the US-Israel military sections."
+    - "Don't vote on a 4,000-page bill until the public has had time to read it."
+    - "Vote NO on attaching FISA Section 702 to the defense bill."
+  story:
+    - "I found out about this on TikTok, not from you. Why is that?"
+
+context:
+  # tapps' tip. tapps: check the title, length and summary match the video.
+  - kind: tiktok
+    title: "How Section 219 got \"killed\" without dying"
+    by: "@theleahfiles"
+    url: "https://www.tiktok.com/@theleahfiles/video/7717351153838738702"
+    length: "8 min"
+    says: "Breaks down the move: a hated section gets \"killed\" in public, then its pieces get sprinkled through a 4,000-page bill, with small-looking edits that take guardrails off programs that already exist. And the vote is rushed so nobody can read it first."
+  - kind: article
+    title: "Grassroots advocates celebrate as US-Israel military integration stripped from defense bill"
+    by: "Common Dreams"
+    url: "https://www.commondreams.org/news/us-israel-military-integration-dead"
+    length: "5 min read"
+    says: "What Section 219 would have done, who fought it (Reps. Khanna, Tlaib and Massie, plus CODEPINK and others), and the warning that its provisions could come back in another bill."
+  - kind: article
+    title: "Congress didn't kill the US-Israel military merger. They just renamed it."
+    by: "Need to Know"
+    url: "https://needtoknow.news/2026/12/congress-didnt-kill-the-us-israel-military-merger-they-just-renamed-it/"
+    length: "6 min read"
+    says: "Walks through Sections 1217, 1218 and 1219 of the new text and argues they carry Section 219's programs forward under new names."
+
+sources:
+  - id: rules
+    title: "H.R. 11244, Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027"
+    publisher: "House Committee on Rules"
+    date: "December 2026"
+    url: "https://rules.house.gov/bill/119/NDAA-FY-27"
+  - id: commondreams
+    title: "'We've Won': Grassroots Advocates Celebrate as US-Israel Military Integration Stripped From Defense Bill"
+    publisher: "Common Dreams"
+    date: "December 8, 2026"
+    url: "https://www.commondreams.org/news/us-israel-military-integration-dead"
+  - id: caller
+    title: "State of Thursday: Congress' 4,000-Page Pentagon Con"
+    publisher: "The Daily Caller"
+    date: "December 10, 2026"
+    url: "https://dailycaller.com/2026/12/10/state-of-thursday-pentagon-ndaa-section-219-fisa-702-military-funding/"
+  - id: needtoknow
+    title: "Congress Didn't Kill the US-Israel Military Merger. They Just Renamed It."
+    publisher: "Need to Know"
+    date: "December 2026"
+    url: "https://needtoknow.news/2026/12/congress-didnt-kill-the-us-israel-military-merger-they-just-renamed-it/"

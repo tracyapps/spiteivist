@@ -1,0 +1,18 @@
+---
+/* The side column on every story: a peek at the fridge with this issue's magnets, and the way in. */
+import type { CollectionEntry } from 'astro:content';
+import { sayDate } from '../../lib/magnets';
+interface Props { i: CollectionEntry<'issues'> }
+const { i } = Astro.props;
+const d = i.data;
+const peek = [d.magnets.issue[0].text, d.magnets.ask[0]];
+---
+<aside class="fridge-col" aria-labelledby={`fridge-${i.id}`}>
+  <h2 id={`fridge-${i.id}`} class="kicker">Now tell them</h2>
+  <div class="mini-fridge" aria-hidden="true">
+    {peek.map((t, n) => <span class="mini-mag" style={`--tilt:${n ? 1.5 : -1.5}deg`} data-tray={n ? 'ask' : 'issue'}>{t}</span>)}
+  </div>
+  <p>Build your message out of magnets, then send it by email, their web form, a text, or a phone script you can read word for word.</p>
+  <p><a class="btn" href={`/magnetivism/?issue=${i.id}`}>Magnetize it</a></p>
+  {d.deadline && <p class="small">Act by <b>{sayDate(d.deadline)}</b>.</p>}
+</aside>

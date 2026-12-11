@@ -1,0 +1,57 @@
+# A SAMPLE ISSUE, so you can see how it all fits together. It's a draft, so it only shows on your own computer.
+# To start a real one: copy this file, rename it (the name becomes the address: snap-cuts.yaml -> /issues/snap-cuts/),
+# replace every line, and delete `draft: true` when it's ready.
+# Rules (same as The Receipt): every fact needs a `source:` that matches a source id at the bottom.
+
+title: "Sample: they want to cut the thing that keeps people fed"
+short: "the cuts in H.R. 0000"        # finishes "I'm calling about ___." in the phone script
+summary: >-
+  This is a sample issue. Say what's happening in one to three plain sentences: who it hurts,
+  who's doing it, and when it happens.
+bill:
+  number: "H.R. 0000"
+  name: "The Sample Cruelty Act"
+  status: "Passed the House. The Senate votes in January."
+  url: "https://www.congress.gov/"
+deadline: 2027-01-31                   # after this day the issue hides itself
+checked: 2026-12-10
+draft: true
+
+facts:
+  - text: "A fact goes here, with its source."
+    source: congress
+  - text: "Another fact. One per line keeps it readable."
+    source: congress
+
+magnets:
+  issue:                               # the first one goes on the starter letter
+    - text: "H.R. 0000 cuts food help for millions of people."
+      source: congress
+    - text: "This bill takes groceries from kids to pay for tax cuts."
+  ask:                                 # the first one goes on the starter letter
+    - "Vote NO on H.R. 0000."
+    - "Promise you'll vote against any bill that cuts food help."
+  story:
+    - "My family uses SNAP, and {what-happened}."
+
+context:
+  - kind: tiktok
+    title: "A video that explains it"
+    by: "@someone"
+    url: "https://www.tiktok.com/"
+    length: "2 min"
+    captions: true
+    says: "Two sentences on what the video says, so people who can't watch still get it."
+  - kind: article
+    title: "An article that explains it"
+    by: "An outlet"
+    url: "https://www.congress.gov/"
+    length: "6 min read"
+    says: "Two sentences on what the article says."
+
+sources:
+  - id: congress
+    title: "The bill's page"
+    publisher: "Congress.gov"
+    date: "2026"
+    url: "https://www.congress.gov/"

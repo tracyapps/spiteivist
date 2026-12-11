@@ -1,0 +1,10 @@
+---
+/* The red TIME SENSITIVE stamp, with the reason and the Act by date. */
+import { sayDate } from '../../lib/magnets';
+interface Props { note?: string; deadline?: Date }
+const { note, deadline } = Astro.props;
+---
+<div class="stamp-row">
+  <p class="stamp">Time sensitive</p>
+  <p class="stamp-why">{note}{deadline && <> <b>Act by {sayDate(deadline)}.</b></>}</p>
+</div>

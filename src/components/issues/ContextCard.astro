@@ -1,0 +1,30 @@
+---
+/*
+  A video or article about an issue, as a card we write ourselves (no TikTok, YouTube or Instagram player:
+  those load the platform's tracking scripts). The `says` line is the version for anyone who can't watch.
+  Fields: src/content.config.ts -> contextCard.
+*/
+interface Props {
+  card: {
+    kind: 'tiktok' | 'youtube' | 'instagram' | 'article' | 'podcast' | 'other';
+    title: string; by: string; url: string; says: string;
+    length?: string; captions?: boolean; warning?: string; archive?: string;
+  };
+}
+const { card } = Astro.props;
+const PLATFORM = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', article: 'Article', podcast: 'Podcast', other: 'Link' };
+const VERB = { tiktok: 'Watch it on TikTok', youtube: 'Watch it on YouTube', instagram: 'See it on Instagram', article: 'Read it', podcast: 'Listen', other: 'Open it' };
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const isVideo = ['tiktok', 'youtube', 'instagram'].includes(card.kind);
+---
+<article class="ctx" data-kind={card.kind}>
+  <p class="ctx-kind"><span class="badge">{PLATFORM[card.kind]}</span>{card.length && <span>{card.length}</span>}{isVideo && card.captions != null && <span>{card.captions ? 'Captions' : 'No captions'}</span>}</p>
+  <h3>{card.title}</h3>
+  <p class="ctx-by">by {card.by}</p>
+  {card.warning && <p class="ctx-warn"><b>Heads up:</b> {card.warning}</p>}
+  <p class="ctx-says"><b>What it says:</b> {card.says}</p>
+  <p class="ctx-go">
+    <a href={card.url} target="_blank" rel="noopener">{VERB[card.kind]} <span class="where">({host(card.url)}, opens a new tab)</span></a>
+    {card.archive && <> · <a href={card.archive} target="_blank" rel="noopener">Saved copy <span class="where">({host(card.archive)}, opens a new tab)</span></a></>}
+  </p>
+</article>

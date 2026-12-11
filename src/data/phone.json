@@ -25,6 +25,14 @@
       "page": "/toolkit/receipt/"
     },
     {
+      "label": "Magnetivism",
+      "page": "/magnetivism/"
+    },
+    {
+      "label": "The Issue",
+      "page": "/issues/"
+    },
+    {
       "label": "Network",
       "page": "/network/"
     },
@@ -38,6 +46,16 @@
     }
   ],
   "findOnly": [
+    {
+      "label": "Magnetivism: write to Congress",
+      "page": "/magnetivism/",
+      "words": "write letter email call phone script congress senator representative official elected text resistbot magnets fridge"
+    },
+    {
+      "label": "The Issue: news to act on",
+      "page": "/issues/",
+      "words": "issues bills news newspaper act action vote time sensitive"
+    },
     {
       "label": "Tell us about a helper",
       "page": "/helpers/add/",
