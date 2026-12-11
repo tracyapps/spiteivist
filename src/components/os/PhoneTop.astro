@@ -38,7 +38,7 @@ desktop.icons.forEach(i => add(i, i.icon));
 menu.forEach(m => add(m));
 phone.findOnly.forEach(f => add(f, f.words));
 const helpWords = phone.helpWords as Record<string, string>;
-settings.categories.forEach((c: { id: string; label: string }) => add({ label: phone.helpPrefix + c.label, href: `/helpers/?kind=${c.id}` }, `help helpers ${helpWords[c.id] ?? ''}`));
+settings.categories.forEach((c: { id: string; label: string; who?: string }) => add({ label: phone.helpPrefix + c.label, href: `/helpers/?${c.who ? "for" : "kind"}=${c.id}` }, `help helpers ${helpWords[c.id] ?? ''}`));
 add({ label: phone.wallpaper, window: 'w-paper' }, 'background colour color');
 
 const chevron = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';

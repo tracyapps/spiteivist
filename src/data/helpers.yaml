@@ -8,15 +8,21 @@
 badgeDays: 30
 
 # What a group does. A listing needs at least one.
-# The first eight ids also tie the Receipt's "Help near you" box to the right help (a receipt's `topics:`).
-# Do not change or reorder those eight ids. Labels can change; ids can't.
+# The Receipt's "Help near you" box picks helpers by these ids too (a receipt's `topics:`).
+# Labels can change; ids can't, because listings and receipts use them.
 # Order: what people need first, then care, then the systems that decide, then who it's for.
 # Five of these are finer than the national 211 taxonomy on purpose: dental, repro, gender-care,
 # harm-reduction and mutual-aid. Big directories file teeth under health and abortion under family
 # planning, which is exactly how both get lost. People type the words. Keep them.
+# shelter vs housing: shelter is a bed tonight (emergency shelter, street outreach, a line for people
+# sleeping outside). housing is keeping or finding a home (rent help, eviction, tenants, repairs).
+# A group that does both gets both.
+# `who:` marks the ones that are about who a group is set up for, not what it does. They leave the
+# "Kind of help" menu and fill the "Who it's for" menu instead, with the `who:` words as their label there.
 categories:
   - { id: food, label: "Food" }
-  - { id: housing, label: "Housing and shelter" }
+  - { id: housing, label: "Housing" }
+  - { id: shelter, label: "Shelter tonight" }
   - { id: utilities, label: "Utilities and bills" }
   - { id: health, label: "Health" }
   - { id: dental, label: "Teeth" }
@@ -31,16 +37,16 @@ categories:
   - { id: immigration, label: "Immigration and detention" }
   - { id: dv-safety, label: "Domestic violence and safety" }
   - { id: money, label: "Money and benefits" }
-  - { id: disability, label: "Disability" }
   - { id: transport, label: "Getting around" }
   - { id: internet, label: "Phone and internet" }
   - { id: mutual-aid, label: "Mutual aid" }
   - { id: organizing, label: "Organizing and action" }
   - { id: pregnancy, label: "Pregnancy, birth and babies" }
   - { id: education, label: "School and learning" }
-  - { id: youth, label: "Youth on their own" }
-  - { id: elders, label: "Older people" }
-  - { id: veterans, label: "Veterans" }
+  - { id: youth, label: "Youth on their own", who: "Young people on their own" }
+  - { id: elders, label: "Older people", who: "Older people" }
+  - { id: veterans, label: "Veterans", who: "Veterans" }
+  - { id: disability, label: "Disability", who: "Disabled people" }
 # Who a group is safe for, or led by. Each one is a promise: only add a tag you've checked.
 # The icon is src/icons/helpers/<icon>.svg. The label always shows next to it, so the icon is never the only clue.
 tags:
@@ -84,13 +90,18 @@ marks:
   - { id: other, label: "Heads up" }
 # Places that need more than their name to be found.
 # A key is a state code ("WI") or "City, ST". `names` are other things people type, like MKE.
-# ZIP prefixes live in src/data/places.json, which is generated from the US ZIP dataset: every state, and
-# every city or county a listing names. You don't need to touch it, and a `zips:` line here still works for
-# one-off places. A listing can use any place, listed here or not; listing it here just makes it findable
-# by ZIP or by nickname.
+# ZIP codes come from src/data/us-zips.json, the whole country's ZIP table (npm run zips makes it), so every
+# state, city and county a listing names is findable by ZIP with nothing added here. A `zips:` line here
+# adds to it, for regions and neighbourhoods the table can't know. If the build warns that nobody can find
+# a place by ZIP, check its spelling first.
 places:
   WI:
     zips: ["530", "531", "532", "534", "535", "537", "538", "539", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549"]
   "Milwaukee, WI":
     names: [MKE, Milwaukee County]
     zips: ["532"]
+  # Regions aren't cities or counties, so the ZIP table can't know them. Their ZIP prefixes go here by hand.
+  "Silicon Valley, CA":
+    zips: ["940", "943", "950", "951"]
+  "Hampton Roads, VA":
+    zips: ["233", "234", "235", "236"]

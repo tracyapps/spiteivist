@@ -57,7 +57,8 @@
   "helpWords": {
     "_about": "Extra words the menu search knows for each kind of help (ids from src/data/helpers.yaml). Add the words people actually type.",
     "food": "hungry pantry groceries meals snap ebt",
-    "housing": "rent eviction homeless tenant landlord home",
+    "housing": "rent eviction tenant landlord home repair",
+    "shelter": "shelter homeless unhoused bed sleep tonight warming outreach",
     "utilities": "power electric heat gas water shutoff",
     "health": "doctor clinic medical sick hospital",
     "dental": "dentist tooth",

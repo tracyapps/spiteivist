@@ -18,7 +18,8 @@
 /* ---------- the search form ---------- */
 .h-find{background:var(--soil);color:var(--paper)}
 .h-form{background:var(--soil-2);border-radius:16px;padding:clamp(18px,3vw,28px);border-top:10px solid var(--leaf);margin-bottom:clamp(28px,4vw,44px)}
-.h-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px 18px}
+.h-fields{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px 18px}
+@media (max-width:1100px){.h-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .field label{display:block;font-weight:700;font-size:18px;margin-bottom:6px}
 .h-form input[type=search],.h-form input[type=text],.h-form select{
   width:100%;min-height:56px;padding:10px 14px;font:700 19px/1.2 var(--text);

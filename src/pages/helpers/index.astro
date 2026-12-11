@@ -20,6 +20,9 @@ const groups = groupHelpers(helpers);
 const suggestions = whereSuggestions(helpers);
 const used = (list: string[]) => new Set(list);
 const usedCats = used(helpers.flatMap(h => h.data.categories));
+// "Kind of help" is what a group does; "Who it's for" is the categories marked `who:` in helpers.yaml
+const kinds = settings.categories.filter(c => usedCats.has(c.id) && !c.who);
+const whos = settings.categories.filter(c => usedCats.has(c.id) && c.who);
 const data = { states: stateNames };
 ---
 <Page title="The Helpers" description="Look for the helpers. Groups and programs doing the work, place by place, checked by people.">
@@ -54,11 +57,19 @@ const data = { states: stateNames };
               <label for="h-cat">Kind of help</label>
               <select id="h-cat" name="h-cat">
                 <option value="">Any kind</option>
-                {settings.categories.filter(c => usedCats.has(c.id)).map(c => <option value={c.id}>{c.label}</option>)}
+                {kinds.map(c => <option value={c.id}>{c.label}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="h-who">Who it's for</label>
+              <select id="h-who" name="h-who" aria-describedby="h-who-hint">
+                <option value="">Anyone</option>
+                {whos.map(c => <option value={c.id}>{c.who}</option>)}
               </select>
             </div>
           </div>
           <p class="hint" id="h-where-hint">City, state or ZIP. Everything you type here stays in your browser. We don't store it or send it anywhere.</p>
+          <p class="hint" id="h-who-hint">“Who it's for” shows groups set up for those people. Most of the others welcome them too.</p>
 
           <details class="more">
             <summary>Safe for, led by, and getting in the door</summary>

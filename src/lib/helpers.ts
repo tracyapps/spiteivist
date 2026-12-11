@@ -4,10 +4,10 @@
 */
 import { parse } from 'yaml';
 import raw from '../data/helpers.yaml?raw';
-import placeZips from '../data/places.json';
+import zipTable from '../data/us-zips.json';
 import states from '../data/states.json';
 
-type Item = { id: string; label: string; note?: string; icon?: string };
+type Item = { id: string; label: string; note?: string; icon?: string; who?: string };
 export type PlaceInfo = { names?: string[]; zips?: string[] };
 export const settings = parse(raw) as {
   badgeDays: number;
@@ -18,17 +18,46 @@ export const settings = parse(raw) as {
 export const stateNames = states as Record<string, string>;
 
 /*
-  ZIP search needs a prefix list for every place a listing names: a state code, a city, a county.
-  The hand-written lists in helpers.yaml carry the nicknames and notes ("MKE", "Milwaukee County");
-  src/data/places.json carries the ZIP prefixes, generated from the public US ZIP dataset. Keeping them
-  apart means helpers.yaml stays something you can read and edit, and the ZIP table stays something you
-  never have to.
+  ZIP search: which ZIP codes count as each place a listing names.
+  src/data/us-zips.json is the whole country's ZIP table (made by `npm run zips`, never hand-edited), so any
+  state, city or county a listing names ("Detroit, MI", "Vernon County, WI") is findable by ZIP with no extra step.
+  The hand-written `places:` in helpers.yaml add to it: nicknames ("MKE"), and ZIPs for regions the table
+  can't know about ("Silicon Valley, CA").
 */
-const places: Record<string, PlaceInfo> = { ...settings.places };
-for (const [key, list] of Object.entries(placeZips as Record<string, string[]>)) {
-  places[key] = { ...(places[key] ?? {}), zips: list };
+type ZipState = { prefixes: string; cities: Record<string, string>; counties: Record<string, string> };
+const zipStates = (zipTable as { states: Record<string, ZipState> }).states;
+// the older hand-made table, used only until us-zips.json has been filled in for the first time
+const oldTable = Object.values(import.meta.glob('../data/places.json', { eager: true, import: 'default' }))[0] as Record<string, string[]> | undefined;
+// the same tidying scripts/zips.mjs does, so "St. Paul" and "Saint Paul" (or "Kitsap County" and "Kitsap") match
+const placeKey = (s: string) => s.toLowerCase()
+  .replace(/\s(city and borough|census area|municipality|county|parish|borough)$/, '')
+  .replace(/^st\.?\s/, 'saint ').replace(/^ft\.?\s/, 'fort ').replace(/^mt\.?\s/, 'mount ')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+
+function tableZips(key: string): string[] {
+  const m = key.match(/^(.+),\s*([A-Z]{2})$/);
+  const st = m ? m[2] : key;
+  const table = zipStates[st];
+  if (!table) return oldTable?.[key] ?? [];
+  if (!m) return table.prefixes.split(' ').filter(Boolean);
+  const name = m[1].trim();
+  const isCounty = /\s(county|parish|borough|census area)$/i.test(name);
+  const found = (isCounty ? table.counties : table.cities)[placeKey(name)] ?? (isCounty ? undefined : table.counties[placeKey(name)]);
+  return found ? found.split(' ') : [];
 }
-settings.places = places;
+
+const handPlaces = settings.places ?? {};
+const placeCache = new Map<string, PlaceInfo>();
+/* everything we know about a place: its nicknames and its ZIPs */
+export function placeInfo(key: string): PlaceInfo {
+  if (!placeCache.has(key)) {
+    const hand = handPlaces[key] ?? {};
+    const zips = [...new Set([...(hand.zips ?? []), ...tableZips(key)])];
+    placeCache.set(key, { names: hand.names ?? [], zips });
+  }
+  return placeCache.get(key)!;
+}
+export const zipTableReady = Object.keys(zipStates).length > 0;
 const ids = (list: Item[]) => list.map(i => i.id) as [string, ...string[]];
 export const categoryIds = ids(settings.categories);
 export const tagIds = ids(settings.tags);

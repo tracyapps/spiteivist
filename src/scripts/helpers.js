@@ -64,6 +64,7 @@ if (form && raw) {
     const words = clean(f.get('h-words') || '').split(' ').filter(Boolean);
     const where = readPlace(f.get('h-place') || '');
     const cat = f.get('h-cat');
+    const who = f.get('h-who');   // who it's for: youth, elders, veterans, disability (also kinds of help, in data-cats)
     const tags = f.getAll('h-tag');
     const access = f.getAll('h-access');
     const fresh = f.has('h-fresh');
@@ -79,6 +80,7 @@ if (form && raw) {
       const fits =
         words.every(w => c.dataset.search.includes(w)) &&
         (!cat || list(c.dataset.cats).includes(cat)) &&
+        (!who || list(c.dataset.cats).includes(who)) &&
         tags.every(t => list(c.dataset.tags).includes(t)) &&
         access.every(a => list(c.dataset.access).includes(a)) &&
         (!fresh || c.dataset.fresh !== '') &&
@@ -91,7 +93,7 @@ if (form && raw) {
 
     if (announce) {
       const n = shown.size;
-      const busy = words.length || where || cat || tags.length || access.length || fresh;
+      const busy = words.length || where || cat || who || tags.length || access.length || fresh;
       const local = cards.some(c => !c.hidden && c.dataset.scope !== 'all');
       status.textContent = !busy ? `Showing all ${n} helpers.`
         : !n ? 'Nobody fits all of that yet. Try fewer filters, or your state instead of your city.'
@@ -109,12 +111,20 @@ if (form && raw) {
   form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(wait); apply(); });
   form.addEventListener('reset', () => setTimeout(apply, 0));
 
-  // links like /helpers/?kind=food or ?tag=trans (from a listing's own page) start with that filter on
+  // links like /helpers/?kind=food, ?for=veterans or ?tag=trans (from a listing's own page) start with that filter on.
+  // ?kind= works for "who it's for" ids too (veterans, youth…), since those used to be in the kinds menu.
   const start = new URLSearchParams(location.search);
-  if (start.get('kind')) form.elements['h-cat'].value = start.get('kind');
+  const pick = (menu, value) => {
+    const box = form.elements[menu];
+    if (value && [...box.options].some(o => o.value === value)) { box.value = value; return true; }
+    return false;
+  };
+  const kind = start.get('kind');
+  if (!pick('h-cat', kind)) pick('h-who', kind);
+  pick('h-who', start.get('for'));
   for (const t of start.getAll('tag')) {
     const box = form.querySelector(`input[name="h-tag"][value="${CSS.escape(t)}"]`);
     if (box) { box.checked = true; form.querySelector('details.more').open = true; }
   }
-  apply(start.has('kind') || start.has('tag'));
+  apply(start.has('kind') || start.has('for') || start.has('tag'));
 }

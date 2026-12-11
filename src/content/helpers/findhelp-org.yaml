@@ -4,7 +4,7 @@
 name: Find help near you (findhelp.org)
 url: https://www.findhelp.org/
 what: Type a ZIP code and what you need — food, rent, bills, health care — and it lists nearby programs with contact details.
-categories: [food, housing, utilities, health, money]
+categories: [food, housing, shelter, utilities, health, money]
 places: [everywhere, online]
 tags: []
 added: 2026-12-08
