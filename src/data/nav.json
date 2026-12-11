@@ -1,8 +1,8 @@
 [
-  { "label": "Manifesto", "window": "w-man" },
   { "label": "Toolkit", "page": "/toolkit/" },
+  { "label": "The Issue", "page": "/issues/" },
+  { "label": "The Helpers", "page": "/helpers/" },
+  { "label": "Zine", "page": "/zines/" },
   { "label": "Podcast", "window": "w-player" },
-  { "label": "Zine", "window": "w-zine" },
-  { "label": "Take action", "window": "w-act" },
   { "label": "Pull up a chair", "chair": "other" }
 ]
