@@ -1,0 +1,12 @@
+---
+/* The Issue's nameplate, at the top of the front page (big) and every story (small). */
+import { edition } from '../../lib/magnets';
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+const Tag = small ? 'p' : 'h1';
+---
+<header class:list={['masthead', { small }]}>
+  <div class="mast-rule"><span>Vol. 1</span><span>{edition()}</span><span>Free, like everything should be</span></div>
+  <Tag class="nameplate">{small ? <a href="/issues/"><b>The</b> Issue</a> : <><b>The</b> Issue</>}</Tag>
+  <p class="motto">A spiteful publication. All the news they hoped you'd scroll past.</p>
+</header>

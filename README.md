@@ -62,6 +62,12 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | The Helpers' CSV import, link check | `worker/import.js`, `worker/links.js` (repo writes: `worker/repo.js`) |
 | Helpers merged into another one   | `src/data/helpers-moved.yaml`               |
 | The Helpers' form pages and thank-yous | `src/pages/helpers/add.astro`, `thanks.astro`, `reported.astro`, `oops.astro`, `not-yet.astro` |
+| Magnetivism: the magnets everybody gets, starter letter, phone script lines | `src/data/magnets.yaml` |
+| Magnetivism: page words | `src/pages/magnetivism/index.astro` |
+| Magnetivism: look, moving magnets, letter + sending | `src/styles/magnetivism.scss`, `src/scripts/magnets.js`, `src/scripts/magnetivism.js` |
+| Who's in Congress (for Magnetivism) | `src/data/congress.json`, made by `npm run congress` (GitHub refreshes it every Monday) |
+| The Issue (stories to act on, with their own magnets) | `src/content/issues/<story>.yaml` (copy `sample.yaml`) |
+| The Issue: look, nameplate, fridge column | `src/styles/issues.scss`, `src/components/issues/` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
 
@@ -111,6 +117,10 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 **Use the dashboard.** Once setup step 9 is done, `spiteivist.com/admin/` is your inbox: open a suggestion, check the filled-in form, and press Publish. It writes the helper's `.yaml` file into this repo for you, and the site rebuilds by itself. Editing a listing there only changes the lines you changed, so your comments in the file stay. Hand-editing the files still works exactly the same.
 
 **Mark a helper.** Add a `marks:` entry to its file: `kind` (apartheid, unsafe, lost-plot or other), one or two sentences of `text`, a `source` link and a `date`. It shows as a public notice on the listing. To take a helper off the site but keep its file, add `hidden: true`.
+
+**Write up a story for The Issue.** Copy `src/content/issues/sample.yaml` and rename it (the name becomes the address: `snap-cuts.yaml` -> `/issues/snap-cuts/`). Every fact gets a `source:` that matches one of the file's `sources`, like a receipt. Its `magnets:` show up at the top of Magnetivism's The issue, The ask and My story trays, and its first issue and ask magnets go on the starter letter. Videos and articles go under `context:` as cards: write `says:` as what it says, for people who can't watch. Set `deadline:` and the story hides itself after that day; `urgent: true` (or a deadline 7 days away or less) adds the red TIME SENSITIVE stamp, with `urgentNote:` saying why. `draft: true` keeps it on your computer only. The "Magnetize it" link for any story is `/magnetivism/?issue=file-name`.
+
+**Change the magnets.** Everything in Magnetivism's trays that isn't from a story is in `src/data/magnets.yaml`: add a line to a tray, add a whole tray, or change the starter letter. Words in `{curly brackets}` become blanks people type into, and blanks with the same name fill in together.
 
 **Add a network show.** Copy a file in `src/content/network/`. Give it a `frequency` between 88 and 108. Add `feed:` with the show's RSS link, and its newest episodes appear on the network page every time the site builds.
 

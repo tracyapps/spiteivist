@@ -1,0 +1,31 @@
+# Keeps the list of who's in Congress fresh for Magnetivism (src/data/congress.json).
+# Every Monday it runs `npm run congress`; if anyone joined or left, it commits the new list to main,
+# and the push makes Cloudflare rebuild the site. You can also run it by hand: Actions > Congress list > Run workflow.
+# The next new Congress is seated January 3, 2027: run it by hand that week too.
+name: Congress list
+on:
+  schedule:
+    - cron: '41 10 * * 1'   # Mondays 10:41 UTC, about 4:41 AM in Chicago
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run congress
+      - name: Commit if it changed
+        run: |
+          # the list's date line changes every run, so only commit when a member actually changed
+          if git diff --quiet -I '"updated":' -- src/data/congress.json; then echo "No changes in Congress."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/congress.json
+          git commit -m "Update the Congress list for Magnetivism"
+          git push

@@ -1,0 +1,65 @@
+---
+/*
+  /issues/<issue>/ : one story in The Issue, from src/content/issues/<issue>.yaml.
+  Headline, the red TIME SENSITIVE stamp when it applies, what's happening (every fact numbered to its source),
+  videos and articles as cards, and the fridge column: "Magnetize it" opens /magnetivism/?issue=<issue>.
+*/
+import Page from '../../layouts/Page.astro';
+import Masthead from '../../components/issues/Masthead.astro';
+import Stamp from '../../components/issues/Stamp.astro';
+import FridgeColumn from '../../components/issues/FridgeColumn.astro';
+import ContextCard from '../../components/issues/ContextCard.astro';
+import { liveIssues, isUrgent, sayDate } from '../../lib/magnets';
+import site from '../../data/site.json';
+import '../../fonts/concrete.js';
+import '../../fonts/fridge.js';
+import '../../styles/issues.scss';
+
+export async function getStaticPaths() {
+  const issues = await liveIssues();
+  return issues.map(i => ({ params: { id: i.id }, props: { i } }));
+}
+const { i } = Astro.props;
+const d = i.data;
+const srcNo = (id?: string) => (id ? d.sources.findIndex(s => s.id === id) + 1 : 0);
+---
+<Page title={d.title} description={d.summary}>
+  <a class="skip" href="#story">Skip to the story</a>
+  <main class="paper">
+    <div class="wrap">
+      <Masthead small />
+      <nav class="crumbs" aria-label="You are here"><a href="/issues/">Front page</a> <span aria-hidden="true">/</span> <span aria-current="page">This story</span></nav>
+      <article class="story" id="story" tabindex="-1" aria-labelledby="hed">
+        <div class="story-main">
+          {d.draft && <p class="draft-flag">Draft: only visible while you run npm run dev</p>}
+          {isUrgent(i) && <Stamp note={d.urgentNote} deadline={d.deadline} />}
+          <h1 class="hed big" id="hed">{d.title}</h1>
+          <p class="deck">{d.summary}</p>
+          {d.bill && (
+            <p class="status"><b>{d.bill.number}{d.bill.name && `, ${d.bill.name}`}.</b> {d.bill.status} <a href={d.bill.url} target="_blank" rel="noopener">Official page <span class="where">({new URL(d.bill.url).hostname}, opens a new tab)</span></a></p>
+          )}
+          <h2 class="kicker">What's happening</h2>
+          <ul class="facts cols">
+            {d.facts.map(f => <li>{f.text}{f.source && <> <a class="src" href={`#source-${f.source}`}><span class="sr">source </span>[{srcNo(f.source)}]</a></>}</li>)}
+          </ul>
+          {d.context.length > 0 && (
+            <section aria-labelledby="ctx-h">
+              <h2 class="kicker" id="ctx-h">Get the whole picture</h2>
+              <p class="small">Videos and articles, with what each one says, for anyone who can't watch or doesn't have the data. Links open the site that made them.</p>
+              <div class="ctx-list">{d.context.map(c => <ContextCard card={c} />)}</div>
+            </section>
+          )}
+          <section class="sources" aria-labelledby="src-h">
+            <h2 class="kicker" id="src-h">Sources</h2>
+            <ol>
+              {d.sources.map(s => <li id={`source-${s.id}`}><a href={s.url} target="_blank" rel="noopener">{s.title}</a>, {s.publisher}, {s.date} <span class="where">({new URL(s.url).hostname.replace(/^www\./, '')}, opens a new tab)</span></li>)}
+            </ol>
+            <p class="small">Checked {sayDate(d.checked)}. Spot something wrong or out of date? <button class="link-btn" type="button" data-ask="correction" data-about={`The Issue: ${d.title}`}>Send a correction.</button></p>
+          </section>
+        </div>
+        <FridgeColumn i={i} />
+      </article>
+    </div>
+  </main>
+  <footer class="band site-foot"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

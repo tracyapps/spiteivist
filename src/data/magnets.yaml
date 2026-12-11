@@ -1,0 +1,121 @@
+# MAGNETIVISM: the magnets everybody gets (/magnetivism/).
+# Issue-specific magnets (The issue, The ask) live in each issue's file in src/content/issues/.
+#
+# How a magnet works:
+#   - Words in {curly brackets} become a little blank people type into, like {city}.
+#     Blanks with the same name share what's typed: fill in {city} once and every {city} on the fridge fills in.
+#     {official} fills itself in when someone picks who they're writing to. {name} and {zip} also feed the phone script.
+#   - Keep magnets short: one sentence each. People stack them.
+#   - Sharp is good. Threats and slurs are not (they land on the sender, not the politician).
+#
+# Trays are listed in the order they sit on the page. `own_line: true` means that tray's magnets start their own
+# line in the finished letter (greetings and sign-offs). Everything else flows together as the body.
+
+blankLabels: # what each blank is called for screen readers and in the "still empty" list. Add new blanks here.
+  official: who you're writing to
+  city: your city or town
+  zip: your ZIP code
+  name: your name
+  job: your job
+  nation: the nation whose land you're on
+  issue: the issue
+  bill: the bill
+  yes-or-no: YES or NO
+  one-thing: one thing
+  another-thing: another thing
+  what-happened: what happened
+  your-story: your story
+  why: why
+  their-priority: what they found money for
+
+trays:
+  - id: hello
+    label: Hello
+    hint: How you open.
+    own_line: true
+    magnets:
+      - "Dear {official},"
+      - "{official}, it's your boss."
+      - "Hi {official}. I'm a constituent, and I'm paying attention."
+      - "To {official} and whoever opens the mail:"
+
+  - id: who
+    label: Who I am
+    hint: Optional. Staffers count constituents, so this part matters more than you'd think.
+    magnets:
+      - "I live in {city} and I vote."
+      - "I'm a {job} in {city}."
+      - "I'm disabled, and I'm tired of being treated like a line item."
+      - "I'm a parent, and my kids are watching what you do."
+      - "I'm a caregiver. I know exactly what this costs."
+      - "I rent, and I'm one bad month away from losing my home."
+      - "I'm a union member."
+      - "I'm Black, and I'm not asking permission to be safe."
+      - "I'm trans, and I'm not going anywhere."
+      - "I'm Indigenous. This is {nation} land, and we remember."
+      - "I'm the child of immigrants, and this country runs on us."
+
+  - id: issue
+    label: The issue
+    hint: What this is about. Pick an issue above to get its own magnets.
+    magnets:
+      - "I'm writing about {issue}."
+      - "{issue} is hurting people in {city} right now."
+      - "This isn't abstract. It's rent, groceries, insulin and childcare."
+
+  - id: ask
+    label: The ask
+    hint: One clear thing you want them to do. This is the part that gets counted.
+    magnets:
+      - "Vote {yes-or-no} on {bill}."
+      - "Say publicly where you stand on {issue}."
+      - "Don't trade our healthcare for a donor's tax cut."
+      - "Fund it fully. No paperwork traps, no work requirements."
+
+  - id: story
+    label: My story
+    hint: Your own words hit hardest. Fill in the blanks.
+    magnets:
+      - "Last month I had to choose between {one-thing} and {another-thing}."
+      - "Someone I love {what-happened}."
+      - "Here's what this looks like at my kitchen table: {your-story}"
+      - "I've called before. I'm writing now because {why}."
+
+  - id: louder
+    label: Turn it up
+    hint: Sharp, angry and legal.
+    magnets:
+      - "Your donors don't vote in {city}. I do."
+      - "You work for us. Act like it."
+      - "If you can find money for {their-priority}, you can find it for us."
+      - "People over profit isn't a slogan. It's the job."
+      - "History is watching, and so am I."
+      - "I will remember this when I vote."
+
+  - id: bye
+    label: Goodbye
+    hint: How you sign off.
+    own_line: true
+    magnets:
+      - "I'll be watching how you vote."
+      - "Thank you for your time. Now do the right thing."
+      - "Sincerely, {name}, {city}"
+      - "In solidarity and spite, {name}"
+
+# What's on the fridge before anyone touches it, so nobody starts at a blank door.
+# Each pick is tray id + the magnet's number in that tray, counting from 1.
+# When an issue is picked, its own first "issue" and "ask" magnets replace the ones listed here.
+starter:
+  - hello 1
+  - who 1
+  - issue 2
+  - ask 2
+  - bye 3
+
+# The phone script is built from the fridge: these lines go around your Who I am, The issue and The ask magnets.
+# {topic} is the issue's `short` words (or "this" when it's your own thing).
+script:
+  open: "Hi, my name is {name}, and I'm a constituent from {zip}."
+  topic: "I'm calling about {topic}."
+  callClose: "Can you tell me where {official} stands on this? Thank you for your time."
+  voicemailClose: "Please count my call. I'm asking {official} to do this. Thank you."
