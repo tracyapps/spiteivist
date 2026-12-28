@@ -164,6 +164,9 @@ kbd{font:700 15px/1 var(--text);background:var(--paper);color:var(--ink);border-
 /* ---------- who it's going to ---------- */
 .state-field label,.officials .field label{display:block;font-weight:700;margin-bottom:6px}
 .officials{margin-top:18px}
+/* the "new Congress" heads-up above the state picker (src/pages/magnetivism/index.astro decides when it shows) */
+.congress-note{max-width:72ch;margin:0 0 18px;padding:14px 18px;background:var(--hi);color:var(--ink);border-left:10px solid var(--t-who);border-radius:0 12px 12px 0}
+.congress-note a{color:var(--ink);font-weight:700}
 .officials .group{font-size:22px;margin:22px 0 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:12px}
 .official{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 20px;border-top:10px solid var(--t-who)}

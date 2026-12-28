@@ -8,7 +8,10 @@
   DC phone number, website and contact form, plus each member's district office phone numbers.
 
   A new Congress is seated every other January 3rd (next: January 3, 2027), and members come and go in between.
-  GitHub runs this every week by itself (.github/workflows/congress.yml), and you can run it any time.
+  GitHub runs this every week by itself, and every few hours in early January of odd years while the new
+  Congress lands (.github/workflows/congress.yml). You can also run it any time.
+  It also writes which Congress the list is (`congress`, like 119) and the day the House terms in it end
+  (`termEnds`). After that day the Magnetivism page says the list is catching up, until the new members arrive.
   Nothing to edit here.
 */
 import { writeFileSync } from 'node:fs';
@@ -60,10 +63,22 @@ const members = people.map(p => {
   };
 }).sort((a, b) => a.state.localeCompare(b.state) || (a.chamber === b.chamber ? (a.district ?? 0) - (b.district ?? 0) : a.chamber === 'senate' ? -1 : 1));
 
+/* Which Congress is this? Every House term in a Congress ends on the same day (January 3rd of an odd year),
+   so take the end date most House members share. 2027-01-03 means the 119th Congress (2025 to 2027). */
+const ends = {};
+for (const p of people) {
+  const t = p.terms.at(-1);
+  if (t.type === 'rep') ends[t.end] = (ends[t.end] || 0) + 1;
+}
+const termEnds = Object.entries(ends).sort((a, b) => b[1] - a[1])[0][0];
+const congressNumber = (Number(termEnds.slice(0, 4)) - 1791) / 2 + 1;
+
 const data = {
   _about: 'Made by `npm run congress` from github.com/unitedstates/congress-legislators (public domain). Do not edit by hand: changes are overwritten.',
   updated: new Date().toISOString().slice(0, 10),
+  congress: congressNumber,
+  termEnds,
   members,
 };
 writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
-console.log(`Wrote ${members.length} members of Congress to ${OUT}.`);
+console.log(`Wrote ${members.length} members of the ${congressNumber}th Congress to ${OUT}.`);

@@ -65,7 +65,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Magnetivism: the magnets everybody gets, starter letter, phone script lines | `src/data/magnets.yaml` |
 | Magnetivism: page words | `src/pages/magnetivism/index.astro` |
 | Magnetivism: look, moving magnets, letter + sending | `src/styles/magnetivism.scss`, `src/scripts/magnets.js`, `src/scripts/magnetivism.js` |
-| Who's in Congress (for Magnetivism) | `src/data/congress.json`, made by `npm run congress` (GitHub refreshes it every Monday) |
+| Who's in Congress (for Magnetivism) | `src/data/congress.json`, made by `npm run congress` (GitHub refreshes it every Monday, and every 4 hours January 1st to 15th so a new Congress shows up fast). The "New Congress" note on /magnetivism/ shows and hides itself. |
 | The Issue (stories to act on, with their own magnets) | `src/content/issues/<story>.yaml` (copy `sample.yaml`) |
 | The Issue: look, nameplate, fridge column | `src/styles/issues.scss`, `src/components/issues/` |
 

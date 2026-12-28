@@ -1,14 +1,17 @@
 # Keeps the list of who's in Congress fresh for Magnetivism (src/data/congress.json).
 # Every Monday it runs `npm run congress`; if anyone joined or left, it commits the new list to main,
 # and the push makes Cloudflare rebuild the site. You can also run it by hand: Actions > Congress list > Run workflow.
-# The next new Congress is seated January 3, 2027: run it by hand that week too.
+# A new Congress is seated January 3rd of every odd year (next: January 3, 2027). The volunteer list usually
+# catches up within a few days, so every January 1st to 15th it also checks every 4 hours. Nothing to do by hand.
 name: Congress list
 on:
   schedule:
-    - cron: '41 10 * * 1'   # Mondays 10:41 UTC, about 4:41 AM in Chicago
+    - cron: '41 10 * * 1'      # Mondays 10:41 UTC, about 4:41 AM in Chicago
+    - cron: '17 */4 1-15 1 *'  # January 1st to 15th, every 4 hours (catches a new Congress fast)
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: congress-list   # never two at once
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -28,4 +31,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/congress.json
           git commit -m "Update the Congress list for Magnetivism"
+          git pull --rebase origin main   # in case someone pushed while this ran
           git push

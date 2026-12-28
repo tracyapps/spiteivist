@@ -1,6 +1,8 @@
 {
  "_about": "Made by `npm run congress` from github.com/unitedstates/congress-legislators (public domain). Do not edit by hand: changes are overwritten.",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
+ "congress": 119,
+ "termEnds": "2027-01-03",
  "members": [
   {
    "id": "M001153",
@@ -1402,23 +1404,6 @@
    ]
   },
   {
-   "id": "G000585",
-   "name": "Jimmy Gomez",
-   "chamber": "house",
-   "state": "CA",
-   "district": 34,
-   "party": "Democrat",
-   "phone": "202-225-6235",
-   "site": "https://gomez.house.gov/",
-   "form": "https://gomez.house.gov/",
-   "offices": [
-    {
-     "city": "Los Angeles",
-     "phone": "213-481-1425"
-    }
-   ]
-  },
-  {
    "id": "T000474",
    "name": "Norma J. Torres",
    "chamber": "house",
@@ -1904,27 +1889,6 @@
     {
      "city": "Durango",
      "phone": "970-317-6167"
-    }
-   ]
-  },
-  {
-   "id": "B000825",
-   "name": "Lauren Boebert",
-   "chamber": "house",
-   "state": "CO",
-   "district": 4,
-   "party": "Republican",
-   "phone": "202-225-4761",
-   "site": "https://boebert.house.gov/",
-   "form": "https://boebert.house.gov/",
-   "offices": [
-    {
-     "city": "Castle Rock",
-     "phone": "720-639-9165"
-    },
-    {
-     "city": "Eaton",
-     "phone": "970-702-2136"
     }
    ]
   },
