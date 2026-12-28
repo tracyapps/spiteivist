@@ -31,6 +31,19 @@ const data = {
   states,
 };
 const usStates = Object.entries(states as Record<string, string>);
+
+/* New Congress notice. A new Congress is sworn in every other January 3rd. The list updates itself
+   (.github/workflows/congress.yml), and the site rebuilds every night, so these notes come and go on their own:
+   - in the 3 weeks before the switch: a heads-up that the list changes over soon
+   - after the switch, until the new members are in the list: "this is still the old Congress, double-check" */
+const nth = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); // like 2027-01-03
+const switchDay = new Date(congress.termEnds + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const daysToSwitch = (Date.parse(congress.termEnds) - Date.parse(today)) / 864e5;
+const listIsOld = daysToSwitch <= 0;
+const switchSoon = !listIsOld && daysToSwitch <= 21;
+const thisCongress = nth(congress.congress);
+const nextCongress = nth(congress.congress + 1);
 ---
 <Page title="Magnetivism" description="Magnet activism. Build a message to the people who work for you out of word magnets, then send it however your spoons allow: email, their web form, a text, or a phone script you can read word for word.">
   <a class="skip" href="#fridge-h">Skip to the fridge</a>
@@ -136,6 +149,12 @@ const usStates = Object.entries(states as Record<string, string>);
     <section class="mv-who band" aria-labelledby="who-h">
       <div class="wrap">
         <h2 id="who-h">Who's this going to?</h2>
+        {listIsOld && (
+          <p class="congress-note" role="note"><b>New Congress, list catching up.</b> The {nextCongress} Congress took over on {switchDay}, and this list still shows the {thisCongress}. It switches over by itself as soon as the public list we use adds the new members, usually within a few days. Until then, double-check who represents you at <a href="https://www.house.gov/representatives" target="_blank" rel="noopener">house.gov (opens a new tab)</a> and <a href="https://www.senate.gov/senators/" target="_blank" rel="noopener">senate.gov (opens a new tab)</a>.</p>
+        )}
+        {switchSoon && (
+          <p class="congress-note" role="note"><b>New Congress on {switchDay}.</b> The {nextCongress} Congress is sworn in then, and this list switches to the new crew by itself within a few days. Until then, the people below still hold the seat and still vote, lame ducks included, so they still hear from you.</p>
+        )}
         <div class="field state-field">
           <label for="mv-state">Your state</label>
           <select id="mv-state">
@@ -144,7 +163,7 @@ const usStates = Object.entries(states as Record<string, string>);
           </select>
         </div>
         <div id="mv-officials" class="officials" aria-live="polite"></div>
-        <p class="small">Not sure which House district you're in? <a href="https://ziplookup.house.gov/" target="_blank" rel="noopener">Look it up on the House's own site (ziplookup.house.gov, opens a new tab)</a>. Congress list from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators (github.com, opens a new tab)</a>, checked {congress.updated}.</p>
+        <p class="small">Not sure which House district you're in? <a href="https://ziplookup.house.gov/" target="_blank" rel="noopener">Look it up on the House's own site (ziplookup.house.gov, opens a new tab)</a>. {thisCongress} Congress list from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators (github.com, opens a new tab)</a>, checked {congress.updated}.</p>
       </div>
     </section>
 
