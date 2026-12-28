@@ -4,19 +4,66 @@
    "fec": "H2AK01083",
    "raised": 6809422,
    "pacs": 1346677,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2136494,
+    "top": [
+     {
+      "name": "CLUB FOR GROWTH ACTION",
+      "total": 688671
+     },
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 508142
+     },
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 378246
+     }
+    ]
+   }
   },
   "M001212": {
    "fec": "S6AL00476",
    "raised": 5090302,
    "pacs": 1185198,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 16591653,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 12241219
+     },
+     {
+      "name": "ALABAMA FREEDOM FUND",
+      "total": 3106118
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 386209
+     }
+    ]
+   }
   },
   "F000481": {
    "fec": "H4AL02170",
    "raised": 3221541,
    "pacs": 1309736,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 290235,
+    "top": [
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 275000
+     },
+     {
+      "name": "PROGRESSIVE TURNOUT PROJECT",
+      "total": 15235
+     }
+    ]
+   }
   },
   "R000575": {
    "fec": "H2AL03032",
@@ -40,7 +87,16 @@
    "fec": "H4AL06098",
    "raised": 1204667,
    "pacs": 563250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 131018,
+    "top": [
+     {
+      "name": "AMERICAN CHEMISTRY COUNCIL, INC",
+      "total": 131018
+     }
+    ]
+   }
   },
   "S001185": {
    "fec": "H0AL07086",
@@ -58,7 +114,16 @@
    "fec": "H4AR02141",
    "raised": 5609101,
    "pacs": 1959367,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 418058,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 418058
+     }
+    ]
+   }
   },
   "W000809": {
    "fec": "H0AR03055",
@@ -70,7 +135,24 @@
    "fec": "S4AR00103",
    "raised": 7495514,
    "pacs": 1412350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 748352,
+    "top": [
+     {
+      "name": "AMERICA ONE",
+      "total": 665400
+     },
+     {
+      "name": "LAW ENFORCEMENT FOR A SAFER AMERICA PAC",
+      "total": 45552
+     },
+     {
+      "name": "HONORING AMERICAN LAW ENFORCEMENT PAC",
+      "total": 37400
+     }
+    ]
+   }
   },
   "W000821": {
    "fec": "H4AR04048",
@@ -88,19 +170,58 @@
    "fec": "H4AZ06045",
    "raised": 1704713,
    "pacs": 663227,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 7462,
+    "top": [
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 7462
+     }
+    ]
+   }
   },
   "C001132": {
    "fec": "H2AZ01354",
    "raised": 12793629,
    "pacs": 174000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1572224,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 941247
+     },
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 535569
+     },
+     {
+      "name": "CIVIC RENEWAL FUND INC.",
+      "total": 37656
+     }
+    ]
+   }
   },
   "A000381": {
    "fec": "H4AZ03109",
    "raised": 1844545,
    "pacs": 286533,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 3385,
+    "top": [
+     {
+      "name": "WESTERN STATES REGIONAL COUNCIL OF CARPENTERS LEGISLATIVE IMPROVEMENT CMTE UNITED BROTHERHOOD OF CARPENTERS & JOINERS OF AMERICA",
+      "total": 3375
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000574": {
    "fec": "S4AZ00139",
@@ -112,25 +233,85 @@
    "fec": "H8AZ09040",
    "raised": 2841912,
    "pacs": 889700,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 749881,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 592221
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 157560
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 90
+     }
+    ]
+   }
   },
   "B001302": {
    "fec": "H6AZ05083",
    "raised": 28246,
    "pacs": 7000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 181,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 181
+     }
+    ]
+   }
   },
   "C001133": {
    "fec": "H2AZ02360",
    "raised": 8027815,
    "pacs": 2162079,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1437541,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 356297
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 249516
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 228185
+     }
+    ]
+   }
   },
   "G000606": {
    "fec": "H6AZ07121",
    "raised": 2664051,
    "pacs": 550939,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 385292,
+    "top": [
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 134000
+     },
+     {
+      "name": "PROGRESSIVE PROMISE",
+      "total": 95000
+     },
+     {
+      "name": "CONGRESSIONAL PROGRESSIVE CAUCUS PAC",
+      "total": 80000
+     }
+    ]
+   }
   },
   "H001098": {
    "fec": "H4AZ08108",
@@ -142,67 +323,210 @@
    "fec": "H0AZ01259",
    "raised": 879254,
    "pacs": 119750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1068,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 1068
+     }
+    ]
+   }
   },
   "G000607": {
    "fec": "H6CA01285",
    "raised": 2143172,
    "pacs": 413363,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 550,
+    "top": [
+     {
+      "name": "REFORM LEADERS PAC",
+      "total": 550
+     }
+    ]
+   }
   },
   "H001068": {
    "fec": "H2CA06259",
    "raised": 1267831,
    "pacs": 460745,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2946,
+    "top": [
+     {
+      "name": "SONOMA COUNTY DEMOCRATIC PARTY",
+      "total": 2936
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "B001287": {
    "fec": "H0CA03078",
    "raised": 1562714,
    "pacs": 814550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 16312,
+    "top": [
+     {
+      "name": "CAMPAIGN FOR WORKING CLASS COMMUNITIES",
+      "total": 9689
+     },
+     {
+      "name": "PROTECT OUR WINTERS ACTION FUND",
+      "total": 5829
+     },
+     {
+      "name": "ACTIVATE AMERICA",
+      "total": 771
+     }
+    ]
+   }
   },
   "T000460": {
    "fec": "H8CA01109",
    "raised": 6273373,
    "pacs": 2754505,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1948779,
+    "top": [
+     {
+      "name": "BDA PAC",
+      "total": 1310000
+     },
+     {
+      "name": "ARTICLE ONE PAC",
+      "total": 499160
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 115157
+     }
+    ]
+   }
   },
   "M001177": {
    "fec": "H8CA04152",
    "raised": 1314670,
    "pacs": 217351,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 565,
+    "top": [
+     {
+      "name": "REFORM LEADERS PAC",
+      "total": 565
+     }
+    ]
+   }
   },
   "K000401": {
    "fec": "H2CA03157",
    "raised": 4095605,
    "pacs": 495991,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1231508,
+    "top": [
+     {
+      "name": "INDEPENDENT PAC",
+      "total": 800000
+     },
+     {
+      "name": "A STRONG INNOVATION ECONOMY REQUIRES STRONG IP PROTECTION",
+      "total": 362646
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 68057
+     }
+    ]
+   }
   },
   "M001163": {
    "fec": "H6CA05195",
    "raised": 9457867,
    "pacs": 1265910,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 466684,
+    "top": [
+     {
+      "name": "RISING TIDE COLLECTIVE",
+      "total": 400000
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 66661
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "G000559": {
    "fec": "H0CA10149",
    "raised": 649816,
    "pacs": 434800,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001090": {
    "fec": "H8CA10126",
    "raised": 4578219,
    "pacs": 608122,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1116,
+    "top": [
+     {
+      "name": "DEMOCRACY THROUGH VOTING",
+      "total": 800
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 293
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "D000623": {
    "fec": "H0CA10073",
    "raised": 754524,
    "pacs": 427042,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "P000197": {
    "fec": "H8CA05035",
@@ -214,85 +538,291 @@
    "fec": "H4CA12154",
    "raised": 1786006,
    "pacs": 359260,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 111622,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 111599
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000605": {
    "fec": "H2CA13115",
    "raised": 5517128,
    "pacs": 1688075,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 27050,
+    "top": [
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 20300
+     },
+     {
+      "name": "INDIGO PAC",
+      "total": 2321
+     },
+     {
+      "name": "FORWARD BLUE",
+      "total": 2228
+     }
+    ]
+   }
   },
   "W000832": {
    "fec": "H0CA15213",
    "raised": 1307345,
    "pacs": 279483,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 942222,
+    "top": [
+     {
+      "name": "COMMITTEE FOR WORKING FAMILIES, SPONSORED BY LABOR ORGANIZATIONS",
+      "total": 684195
+     },
+     {
+      "name": "J STREET ACTION FUND",
+      "total": 104048
+     },
+     {
+      "name": "AMERICAN PRIORITIES (AP)",
+      "total": 90200
+     }
+    ]
+   }
   },
   "M001225": {
    "fec": "H2CA14162",
    "raised": 1068948,
    "pacs": 622712,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 513,
+    "top": [
+     {
+      "name": "ALICE B. TOKLAS LGBTQ DEMOCRATIC CLUB FEDERAL PAC",
+      "total": 490
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000607": {
    "fec": "H4CA16197",
    "raised": 3984988,
    "pacs": 934343,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 23,
+    "top": [
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "K000389": {
    "fec": "H4CA12055",
    "raised": 16027173,
    "pacs": 1000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 518,
+    "top": [
+     {
+      "name": "SOUTH BAY AFL-CIO LABOR COUNCIL",
+      "total": 345
+     },
+     {
+      "name": "THE PEOPLE UNITED PAC",
+      "total": 150
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "L000397": {
    "fec": "H4CA16049",
    "raised": 2109695,
    "pacs": 582200,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 109642,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 109274
+     },
+     {
+      "name": "SOUTH BAY AFL-CIO LABOR COUNCIL",
+      "total": 345
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "P000613": {
    "fec": "H6CA20152",
    "raised": 3846432,
    "pacs": 2025456,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 599648,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 599280
+     },
+     {
+      "name": "SOUTH BAY AFL-CIO LABOR COUNCIL",
+      "total": 345
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "F000480": {
    "fec": "H4CA20181",
    "raised": 2470479,
    "pacs": 1229117,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2705,
+    "top": [
+     {
+      "name": "REFORM LEADERS PAC",
+      "total": 2705
+     }
+    ]
+   }
   },
   "C001059": {
    "fec": "H4CA20082",
    "raised": 1787004,
    "pacs": 1024717,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "BUILDING TOGETHER",
+      "total": 84
+     },
+     {
+      "name": "WE VOTE - NOSOTROS VOTAMOS - PPAMM COMMITTEE",
+      "total": 13
+     }
+    ]
+   }
   },
   "V000129": {
    "fec": "H2CA20094",
    "raised": 6827666,
    "pacs": 2423033,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 408706,
+    "top": [
+     {
+      "name": "AMERICA PAC",
+      "total": 164443
+     },
+     {
+      "name": "CLF",
+      "total": 133447
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 71491
+     }
+    ]
+   }
   },
   "O000019": {
    "fec": "H0CA08135",
    "raised": 1977224,
    "pacs": 1177371,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 259682,
+    "top": [
+     {
+      "name": "AMERICAN MISSION",
+      "total": 259682
+     }
+    ]
+   }
   },
   "C001112": {
    "fec": "H6CA24303",
    "raised": 2010286,
    "pacs": 778210,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1043,
+    "top": [
+     {
+      "name": "SOUTH COUNTY COALITION SUPPORTING PAULDING AND DANTONA FOR SUPERVISOR",
+      "total": 647
+     },
+     {
+      "name": "DEMOCRATIC WOMEN OF SANTA BARBARA COUNTY",
+      "total": 386
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "R000599": {
    "fec": "H2CA36439",
    "raised": 2613951,
    "pacs": 1299448,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 8,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD ACTION FUND OF THE PACIFIC SOUTHWEST PAC",
+      "total": 8
+     }
+    ]
+   }
   },
   "B001285": {
    "fec": "H2CA00120",
@@ -304,19 +834,62 @@
    "fec": "H4CA27111",
    "raised": 4709910,
    "pacs": 794588,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 476464,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 476254
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 200
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "C001080": {
    "fec": "H0CA32101",
    "raised": 1470315,
    "pacs": 566663,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 17,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCATES PASADENA AND SAN GABRIEL VALLEY PAC",
+      "total": 7
+     }
+    ]
+   }
   },
   "R000620": {
    "fec": "H4CA29141",
    "raised": 1214734,
    "pacs": 487290,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "S001150": {
    "fec": "S4CA00555",
@@ -328,103 +901,348 @@
    "fec": "H4CA30149",
    "raised": 1055333,
    "pacs": 384550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "C001123": {
    "fec": "H8CA39174",
    "raised": 913806,
    "pacs": 602689,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "S000344": {
    "fec": "H6CA24113",
    "raised": 3157524,
    "pacs": 943924,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 974088,
+    "top": [
+     {
+      "name": "VALLEY-WESTSIDE UNITED PAC",
+      "total": 940000
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 34078
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "A000371": {
    "fec": "H2CA31125",
    "raised": 5933436,
    "pacs": 2690810,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 39,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD OF ORANGE AND SAN BERNARDINO COUNTIES' COMMUNITY ACTION FUND PAC",
+      "total": 29
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "T000474": {
    "fec": "H4CA35031",
    "raised": 973958,
    "pacs": 605320,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 29,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD OF ORANGE AND SAN BERNARDINO COUNTIES' COMMUNITY ACTION FUND PAC",
+      "total": 29
+     }
+    ]
+   }
   },
   "L000582": {
    "fec": "H4CA33119",
    "raised": 2435853,
    "pacs": 782229,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 106358,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 106348
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "K000400": {
    "fec": "H2CA37304",
    "raised": 1800866,
    "pacs": 516534,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "T000472": {
    "fec": "H2CA43245",
    "raised": 1255770,
    "pacs": 544299,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 18,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ACTION FUND OF THE PACIFIC SOUTHWEST PAC",
+      "total": 8
+     }
+    ]
+   }
   },
   "C000059": {
    "fec": "H2CA37023",
    "raised": 7222087,
    "pacs": 1665183,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 449102,
+    "top": [
+     {
+      "name": "AMERICANS 4 SECURITY PAC",
+      "total": 411904
+     },
+     {
+      "name": "CALIFORNIA CONSERVATIVES PAC",
+      "total": 26526
+     },
+     {
+      "name": "PEACE THROUGH STRENGTH PAC",
+      "total": 7750
+     }
+    ]
+   }
   },
   "K000397": {
    "fec": "H8CA39240",
    "raised": 10550845,
    "pacs": 1886014,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1486518,
+    "top": [
+     {
+      "name": "AMERICA'S CREDIT UNIONS PAC",
+      "total": 997973
+     },
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 290054
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 132710
+     }
+    ]
+   }
   },
   "S001156": {
    "fec": "H2CA39078",
    "raised": 1997472,
    "pacs": 1499676,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 351488,
+    "top": [
+     {
+      "name": "BOLD AMERICA",
+      "total": 300000
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 51478
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000598": {
    "fec": "H2CA47188",
    "raised": 3830204,
    "pacs": 787183,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "W000187": {
    "fec": "H4CA23011",
    "raised": 1249059,
    "pacs": 603000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 12667,
+    "top": [
+     {
+      "name": "MAKING CALIFORNIA FIRST",
+      "total": 12657
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "B001300": {
    "fec": "H6CA44103",
    "raised": 1070974,
    "pacs": 842750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD ADVOCACY PROJECT LOS ANGELES COUNTY ACTION FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "T000491": {
    "fec": "H4CA45170",
    "raised": 6172026,
    "pacs": 1375954,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 106748,
+    "top": [
+     {
+      "name": "RISING TIDE COLLECTIVE",
+      "total": 100000
+     },
+     {
+      "name": "ORANGE COUNTY PAC",
+      "total": 5642
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 695
+     }
+    ]
+   }
   },
   "C001110": {
    "fec": "H6CA46116",
    "raised": 1568545,
    "pacs": 867722,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 107411,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 107387
+     },
+     {
+      "name": "PLANNED PARENTHOOD OF ORANGE AND SAN BERNARDINO COUNTIES' COMMUNITY ACTION FUND PAC",
+      "total": 14
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001241": {
    "fec": "H4CA47085",
    "raised": 3984964,
    "pacs": 686029,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 130157,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 107940
+     },
+     {
+      "name": "HMP",
+      "total": 15178
+     },
+     {
+      "name": "FORWARD BLUE",
+      "total": 3068
+     }
+    ]
+   }
   },
   "I000056": {
    "fec": "H0CA48024",
@@ -436,31 +1254,92 @@
    "fec": "H8CA49058",
    "raised": 3635846,
    "pacs": 516415,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 530,
+    "top": [
+     {
+      "name": "ACTIVATE AMERICA",
+      "total": 395
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 86
+     },
+     {
+      "name": "PLANNED PARENTHOOD OF ORANGE AND SAN BERNARDINO COUNTIES' COMMUNITY ACTION FUND PAC",
+      "total": 29
+     }
+    ]
+   }
   },
   "P000608": {
    "fec": "H2CA52089",
    "raised": 2311968,
    "pacs": 1392750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 8,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD ACTION FUND OF THE PACIFIC SOUTHWEST PAC",
+      "total": 8
+     }
+    ]
+   }
   },
   "J000305": {
    "fec": "H8CA49074",
    "raised": 1911848,
    "pacs": 291250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 8,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD ACTION FUND OF THE PACIFIC SOUTHWEST PAC",
+      "total": 8
+     }
+    ]
+   }
   },
   "V000130": {
    "fec": "H2CA50026",
    "raised": 901822,
    "pacs": 603650,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 8,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD ACTION FUND OF THE PACIFIC SOUTHWEST PAC",
+      "total": 8
+     }
+    ]
+   }
   },
   "D000197": {
    "fec": "H6CO01141",
    "raised": 1696726,
    "pacs": 1001000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 1783694,
+    "top": [
+     {
+      "name": "PRO-CHOICE MAJORITY ACTION",
+      "total": 1267653
+     },
+     {
+      "name": "MILE HIGH ACCOUNTABILITY PROJECT",
+      "total": 485000
+     },
+     {
+      "name": "AMERICAN ASSOCIATION FOR JUSTICE POLITICAL ACTION COMMITTEE (AAJ PAC)",
+      "total": 20000
+     }
+    ]
+   }
   },
   "N000191": {
    "fec": "H8CO02160",
@@ -472,13 +1351,47 @@
    "fec": "H4CO03357",
    "raised": 4539120,
    "pacs": 847601,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 433277,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 305923
+     },
+     {
+      "name": "CENTER FORWARD INITIATIVE INC (CFI)",
+      "total": 99242
+     },
+     {
+      "name": "CIVIC RENEWAL FUND INC.",
+      "total": 18112
+     }
+    ]
+   }
   },
   "C001137": {
    "fec": "H6CO05142",
    "raised": 3002472,
    "pacs": 1120350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 615558,
+    "top": [
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 255638
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 174914
+     },
+     {
+      "name": "DEFENDING MAIN STREET SUPERPAC INC.",
+      "total": 89146
+     }
+    ]
+   }
   },
   "C001121": {
    "fec": "H8CO06229",
@@ -496,37 +1409,111 @@
    "fec": "H4CO08034",
    "raised": 7802333,
    "pacs": 1856702,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1405932,
+    "top": [
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 431765
+     },
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 300133
+     },
+     {
+      "name": "PROTECT AND SERVE PAC",
+      "total": 232500
+     }
+    ]
+   }
   },
   "L000557": {
    "fec": "H8CT01046",
    "raised": 2978584,
    "pacs": 1337209,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 52810,
+    "top": [
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 51750
+     },
+     {
+      "name": "THE PEOPLE UNITED PAC",
+      "total": 1050
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "C001069": {
    "fec": "H2CT02112",
    "raised": 1028746,
    "pacs": 578250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "D000216": {
    "fec": "H0CT03072",
    "raised": 1749314,
    "pacs": 848012,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001047": {
    "fec": "H8CT04172",
    "raised": 1820504,
    "pacs": 1092500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001081": {
    "fec": "H8CT05245",
    "raised": 1799507,
    "pacs": 820120,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 140,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 130
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "N000147": {
    "fec": "H0DC00058",
@@ -538,7 +1525,24 @@
    "fec": "H4DE00045",
    "raised": 5751659,
    "pacs": 631567,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 220,
+    "top": [
+     {
+      "name": "MOMSRISING PAC",
+      "total": 200
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "B001303": {
    "fec": "S4DE00060",
@@ -550,7 +1554,24 @@
    "fec": "H6FL01390",
    "raised": 4581621,
    "pacs": 706300,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2136430,
+    "top": [
+     {
+      "name": "CONSERVATIVE FUTURE FUND",
+      "total": 1154860
+     },
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 558813
+     },
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 166600
+     }
+    ]
+   }
   },
   "D000628": {
    "fec": "H6FL02208",
@@ -562,49 +1583,145 @@
    "fec": "H0FL03175",
    "raised": 2604501,
    "pacs": 1008429,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 130870,
+    "top": [
+     {
+      "name": "PROTECT FREEDOM POLITICAL ACTION COMMITTEE",
+      "total": 100000
+     },
+     {
+      "name": "LATINOS FOR CONSERVATIVE VALUES",
+      "total": 30870
+     }
+    ]
+   }
   },
   "B001314": {
    "fec": "H2FL04211",
    "raised": 2833671,
    "pacs": 1507400,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 275,
+    "top": [
+     {
+      "name": "HUNTER ACTION FUND (HAF)",
+      "total": 275
+     }
+    ]
+   }
   },
   "R000609": {
    "fec": "H6FL04105",
    "raised": 962424,
    "pacs": 592500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 250,
+    "top": [
+     {
+      "name": "RNJ 2 SAVE AMERICA T/A RNJ 2 SA",
+      "total": 250
+     }
+    ]
+   }
   },
   "F000484": {
    "fec": "H6FL06258",
    "raised": 4862931,
    "pacs": 549110,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 3764180,
+    "top": [
+     {
+      "name": "CONSERVATIVE FIGHTER PAC",
+      "total": 1774223
+     },
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 1673736
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 76889
+     }
+    ]
+   }
   },
   "M001216": {
    "fec": "H2FL07156",
    "raised": 899203,
    "pacs": 55500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 4401,
+    "top": [
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 3641
+     },
+     {
+      "name": "BATTLEGROUND ALLIANCE PAC",
+      "total": 760
+     }
+    ]
+   }
   },
   "H001099": {
    "fec": "H4FL08168",
    "raised": 2160183,
    "pacs": 890250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10834,
+    "top": [
+     {
+      "name": "STAND FOR FREEDOM PAC",
+      "total": 10834
+     }
+    ]
+   }
   },
   "S001200": {
    "fec": "H6FL09179",
    "raised": 4193808,
    "pacs": 2340062,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 40594,
+    "top": [
+     {
+      "name": "PROGRESSIVE TURNOUT PROJECT",
+      "total": 40576
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 8
+     }
+    ]
+   }
   },
   "F000476": {
    "fec": "H2FL10259",
    "raised": 3935429,
    "pacs": 391350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "W000806": {
    "fec": "H0FL08208",
@@ -616,19 +1733,62 @@
    "fec": "H6FL09070",
    "raised": 2437414,
    "pacs": 1281450,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 160562,
+    "top": [
+     {
+      "name": "AFFORDABLE FLORIDA",
+      "total": 160562
+     }
+    ]
+   }
   },
   "L000596": {
    "fec": "H0FL13158",
    "raised": 4829048,
    "pacs": 245526,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 154444,
+    "top": [
+     {
+      "name": "LATINOS FOR CONSERVATIVE VALUES",
+      "total": 128742
+     },
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 24207
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 1122
+     }
+    ]
+   }
   },
   "C001066": {
    "fec": "H6FL11126",
    "raised": 5538809,
    "pacs": 1627775,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 77769,
+    "top": [
+     {
+      "name": "PROGRESSIVE TURNOUT PROJECT",
+      "total": 77575
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 159
+     },
+     {
+      "name": "TOGETHER WE ELECT PAC",
+      "total": 25
+     }
+    ]
+   }
   },
   "L000597": {
    "fec": "H2FL15241",
@@ -658,37 +1818,119 @@
    "fec": "H2FL14186",
    "raised": 738092,
    "pacs": 56800,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 56535,
+    "top": [
+     {
+      "name": "LATINOS FOR CONSERVATIVE VALUES",
+      "total": 56350
+     },
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 185
+     }
+    ]
+   }
   },
   "W000797": {
    "fec": "H4FL20023",
    "raised": 3790525,
    "pacs": 948532,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 423849,
+    "top": [
+     {
+      "name": "PRO-CHOICE MAJORITY ACTION",
+      "total": 250000
+     },
+     {
+      "name": "AMERICAN COLLEGE OF RADIOLOGY ASSOCIATION PAC",
+      "total": 89200
+     },
+     {
+      "name": "BLUE FLORIDA MAJORITY",
+      "total": 84649
+     }
+    ]
+   }
   },
   "M001199": {
    "fec": "H6FL18097",
    "raised": 5501671,
    "pacs": 505700,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 98400,
+    "top": [
+     {
+      "name": "PAVC PAC",
+      "total": 98400
+     }
+    ]
+   }
   },
   "F000462": {
    "fec": "H2FL14053",
    "raised": 2730405,
    "pacs": 705000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 151921,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 151713
+     },
+     {
+      "name": "BUILDING TOGETHER",
+      "total": 198
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "W000808": {
    "fec": "H0FL17068",
    "raised": 170085,
    "pacs": 120359,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001217": {
    "fec": "H2FL22171",
    "raised": 6566547,
    "pacs": 1041891,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 583036,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 309574
+     },
+     {
+      "name": "NEW DEMOCRAT MAJORITY",
+      "total": 250000
+     },
+     {
+      "name": "PROGRESSIVE TURNOUT PROJECT",
+      "total": 23076
+     }
+    ]
+   }
   },
   "D000600": {
    "fec": "H2FL25018",
@@ -700,7 +1942,16 @@
    "fec": "H8FL27185",
    "raised": 2775300,
    "pacs": 912379,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 71252,
+    "top": [
+     {
+      "name": "LATINOS FOR CONSERVATIVE VALUES",
+      "total": 71252
+     }
+    ]
+   }
   },
   "G000593": {
    "fec": "H0FL26036",
@@ -760,13 +2011,47 @@
    "fec": "H0GA09246",
    "raised": 795523,
    "pacs": 155961,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 52352,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 41836
+     },
+     {
+      "name": "HOUSE FREEDOM ACTION",
+      "total": 10014
+     },
+     {
+      "name": "GOA VICTORY FUND",
+      "total": 502
+     }
+    ]
+   }
   },
   "C001129": {
    "fec": "S6GA00390",
    "raised": 11673454,
    "pacs": 739417,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1574609,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 1055540
+     },
+     {
+      "name": "FELLOWSHIP PAC",
+      "total": 350000
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 90368
+     }
+    ]
+   }
   },
   "L000583": {
    "fec": "H4GA11061",
@@ -784,7 +2069,24 @@
    "fec": "H0GA14030",
    "raised": 2214997,
    "pacs": 397581,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2755889,
+    "top": [
+     {
+      "name": "CONSERVATIVES FOR AMERICAN EXCELLENCE INC.",
+      "total": 997896
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 686580
+     },
+     {
+      "name": "CLUB FOR GROWTH ACTION",
+      "total": 518663
+     }
+    ]
+   }
   },
   "M001219": {
    "fec": "H2GU01031",
@@ -802,25 +2104,81 @@
    "fec": "H2HI02581",
    "raised": 1095207,
    "pacs": 276349,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001215": {
    "fec": "H8IA02043",
    "raised": 9723191,
    "pacs": 2959680,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 622494,
+    "top": [
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 289664
+     },
+     {
+      "name": "INVEST IN TOMORROW COALITION PAC",
+      "total": 125000
+     },
+     {
+      "name": "CLEARPATH ACTION FUND, INC.",
+      "total": 93180
+     }
+    ]
+   }
   },
   "H001091": {
    "fec": "H0IA01174",
    "raised": 15598097,
    "pacs": 2829450,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 272207,
+    "top": [
+     {
+      "name": "HIGH PLAINS PAC",
+      "total": 257500
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 14707
+     }
+    ]
+   }
   },
   "N000193": {
    "fec": "H2IA03119",
    "raised": 6455507,
    "pacs": 2282469,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 50324,
+    "top": [
+     {
+      "name": "DEFENDING MAIN STREET SUPERPAC INC.",
+      "total": 23815
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 16676
+     },
+     {
+      "name": "THE CONSERVATIVE CAUCUS DBA AMERICANS FOR CONSTITUTIONAL LIBERTY",
+      "total": 9833
+     }
+    ]
+   }
   },
   "F000446": {
    "fec": "H0IA04145",
@@ -832,7 +2190,16 @@
    "fec": "H8ID01124",
    "raised": 962868,
    "pacs": 453675,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6366,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 6366
+     }
+    ]
+   }
   },
   "S001148": {
    "fec": "H8ID02064",
@@ -850,7 +2217,24 @@
    "fec": "S6IL00474",
    "raised": 3509919,
    "pacs": 229002,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 1277991,
+    "top": [
+     {
+      "name": "THE IMPACT FUND",
+      "total": 795256
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 285009
+     },
+     {
+      "name": "PROGRESSIVE VALUES ILLINOIS",
+      "total": 197726
+     }
+    ]
+   }
   },
   "R000617": {
    "fec": "H2IL03162",
@@ -868,13 +2252,35 @@
    "fec": "H0IL05096",
    "raised": 1029145,
    "pacs": 604292,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "C001117": {
    "fec": "H8IL06139",
    "raised": 2629553,
    "pacs": 955150,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 12097,
+    "top": [
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 12087
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "D000096": {
    "fec": "H4IL07037",
@@ -886,7 +2292,24 @@
    "fec": "S6IL00482",
    "raised": 31560943,
    "pacs": 495361,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 441568,
+    "top": [
+     {
+      "name": "PROGRESSIVE VALUES ILLINOIS",
+      "total": 197726
+     },
+     {
+      "name": "THE IMPACT FUND",
+      "total": 193622
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 30220
+     }
+    ]
+   }
   },
   "S001145": {
    "fec": "H8IL09067",
@@ -898,13 +2321,35 @@
    "fec": "H2IL10068",
    "raised": 3818064,
    "pacs": 1700621,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 11352,
+    "top": [
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 11342
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "F000454": {
    "fec": "H8IL14067",
    "raised": 2798034,
    "pacs": 1063000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "B001295": {
    "fec": "H4IL12060",
@@ -916,19 +2361,62 @@
    "fec": "H2IL13153",
    "raised": 3874202,
    "pacs": 1654036,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 84028,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 83860
+     },
+     {
+      "name": "UNITED STEELWORKERS POLITICAL ACTION FUND",
+      "total": 168
+     }
+    ]
+   }
   },
   "U000040": {
    "fec": "H8IL14174",
    "raised": 2960712,
    "pacs": 484250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 60603,
+    "top": [
+     {
+      "name": "AMERICAN ASSOCIATION OF NURSE ANESTHETISTS SEPARATE SEGREGATED FUND (CRNA-PAC)",
+      "total": 60568
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 25
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001211": {
    "fec": "H0IL15129",
    "raised": 2166007,
    "pacs": 202098,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 13197,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 9492
+     },
+     {
+      "name": "ILLINOIS AGRICULTURAL ASSOCIATION ACTIVATOR POLITICAL INVOLVEMENT FUND (FED) 'ACTIVATOR'/'ILLINOIS FARM BUREAU ACTIVATOR'",
+      "total": 3705
+     }
+    ]
+   }
   },
   "L000585": {
    "fec": "H6IL18088",
@@ -940,13 +2428,43 @@
    "fec": "H2IL17147",
    "raised": 2761534,
    "pacs": 1080282,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 167,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 157
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001214": {
    "fec": "H0IN01150",
    "raised": 3203525,
    "pacs": 1354919,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 324,
+    "top": [
+     {
+      "name": "UNITED STEELWORKERS POLITICAL ACTION FUND",
+      "total": 168
+     },
+     {
+      "name": "BUILDING TOGETHER",
+      "total": 103
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 53
+     }
+    ]
+   }
   },
   "Y000067": {
    "fec": "H2IN02295",
@@ -958,7 +2476,16 @@
    "fec": "H0IN03198",
    "raised": 1036680,
    "pacs": 486550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 15,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 15
+     }
+    ]
+   }
   },
   "B001299": {
    "fec": "S4IN00196",
@@ -970,7 +2497,24 @@
    "fec": "H8IN04199",
    "raised": 634041,
    "pacs": 317200,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 537421,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 513868
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 11777
+     },
+     {
+      "name": "PATRIOTIC FUND, INC.",
+      "total": 11776
+     }
+    ]
+   }
   },
   "S000929": {
    "fec": "H0IN05326",
@@ -1042,19 +2586,54 @@
    "fec": "H8KY02031",
    "raised": 6117109,
    "pacs": 3494755,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 80276,
+    "top": [
+     {
+      "name": "AMERICAN CHEMISTRY COUNCIL, INC",
+      "total": 80276
+     }
+    ]
+   }
   },
   "M001220": {
    "fec": "H2KY03206",
    "raised": 2147798,
    "pacs": 786890,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 765,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD ALLIANCE PAC , SERVING WA, AK, ID, HI, IN, KY",
+      "total": 765
+     }
+    ]
+   }
   },
   "M001184": {
    "fec": "H2KY04121",
    "raised": 8891772,
    "pacs": 116842,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 3606631,
+    "top": [
+     {
+      "name": "KENTUCKY FIRST PAC",
+      "total": 1467486
+     },
+     {
+      "name": "MAKE LIBERTY WIN",
+      "total": 1125329
+     },
+     {
+      "name": "DEFEATING COMMUNISM PAC",
+      "total": 951786
+     }
+    ]
+   }
   },
   "R000395": {
    "fec": "H0KY05015",
@@ -1066,7 +2645,24 @@
    "fec": "S6KY00286",
    "raised": 13219371,
    "pacs": 2687049,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 14439634,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 7170138
+     },
+     {
+      "name": "KEEP AMERICA GREAT PAC, INC.",
+      "total": 5675608
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 883404
+     }
+    ]
+   }
   },
   "S001176": {
    "fec": "H0LA01087",
@@ -1084,19 +2680,54 @@
    "fec": "H6LA03148",
    "raised": 972207,
    "pacs": 220000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 809,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 809
+     }
+    ]
+   }
   },
   "J000299": {
    "fec": "H6LA04138",
    "raised": 25396966,
    "pacs": 2172017,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 2
+     }
+    ]
+   }
   },
   "L000595": {
    "fec": "S6LA00664",
    "raised": 7562520,
    "pacs": 1411600,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 12133856,
+    "top": [
+     {
+      "name": "ACCOUNTABILITY PROJECT INC",
+      "total": 9522193
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 1173386
+     },
+     {
+      "name": "SAVE AMERICAN FREEDOM",
+      "total": 763441
+     }
+    ]
+   }
   },
   "F000110": {
    "fec": "H4LA06211",
@@ -1114,7 +2745,16 @@
    "fec": "H4MA03022",
    "raised": 1107274,
    "pacs": 344176,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "T000482": {
    "fec": "H8MA03106",
@@ -1126,13 +2766,31 @@
    "fec": "H0MA04192",
    "raised": 4138930,
    "pacs": 965250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 189528,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 189528
+     }
+    ]
+   }
   },
   "C001101": {
    "fec": "H4MA05084",
    "raised": 5372285,
    "pacs": 2218507,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001196": {
    "fec": "S6MA00296",
@@ -1144,13 +2802,31 @@
    "fec": "H8MA07032",
    "raised": 1588947,
    "pacs": 109255,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000562": {
    "fec": "H2MA09072",
    "raised": 1166151,
    "pacs": 504458,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 77931,
+    "top": [
+     {
+      "name": "ONE PAC",
+      "total": 77931
+     }
+    ]
+   }
   },
   "K000375": {
    "fec": "H0MA10082",
@@ -1162,19 +2838,46 @@
    "fec": "H8MD01094",
    "raised": 2841999,
    "pacs": 578459,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 16643,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 16643
+     }
+    ]
+   }
   },
   "O000176": {
    "fec": "H4MD02232",
    "raised": 1366219,
    "pacs": 498824,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "E000301": {
    "fec": "H4MD03156",
    "raised": 1512549,
    "pacs": 649223,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2579,
+    "top": [
+     {
+      "name": "NEA ADVOCACY FUND",
+      "total": 2579
+     }
+    ]
+   }
   },
   "I000058": {
    "fec": "H2MD04232",
@@ -1186,13 +2889,39 @@
    "fec": "H2MD05155",
    "raised": 402851,
    "pacs": 259000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 2470,
+    "top": [
+     {
+      "name": "NEA ADVOCACY FUND",
+      "total": 2470
+     }
+    ]
+   }
   },
   "M001232": {
    "fec": "H4MD06340",
    "raised": 12685681,
    "pacs": 522750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 520288,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 516368
+     },
+     {
+      "name": "NEA ADVOCACY FUND",
+      "total": 3910
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M000687": {
    "fec": "H6MD07020",
@@ -1204,13 +2933,39 @@
    "fec": "H6MD08457",
    "raised": 9994341,
    "pacs": 588696,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 4772,
+    "top": [
+     {
+      "name": "NEA ADVOCACY FUND",
+      "total": 4588
+     },
+     {
+      "name": "UNITY & JUSTICE FUND",
+      "total": 174
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "P000597": {
    "fec": "H8ME01120",
    "raised": 599170,
    "pacs": 339550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000592": {
    "fec": "H8ME02185",
@@ -1222,55 +2977,176 @@
    "fec": "H6MI01226",
    "raised": 2666408,
    "pacs": 1111375,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 20079,
+    "top": [
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 12633
+     },
+     {
+      "name": "RIGHT TO LIFE OF MICHIGAN VICTORY FUND",
+      "total": 7446
+     }
+    ]
+   }
   },
   "M001194": {
    "fec": "H4MI04126",
    "raised": 2144704,
    "pacs": 771133,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 751,
+    "top": [
+     {
+      "name": "RIGHT TO LIFE OF MICHIGAN VICTORY FUND",
+      "total": 751
+     }
+    ]
+   }
   },
   "S001221": {
    "fec": "H0MI03316",
    "raised": 3235862,
    "pacs": 963690,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 23980,
+    "top": [
+     {
+      "name": "COMMUNITY CHANGE VOTERS",
+      "total": 23837
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 133
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001058": {
    "fec": "H0MI02094",
    "raised": 5862749,
    "pacs": 2263950,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 894708,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 511996
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 352214
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 23328
+     }
+    ]
+   }
   },
   "W000798": {
    "fec": "H4MI07103",
    "raised": 2330073,
    "pacs": 1022748,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1029,
+    "top": [
+     {
+      "name": "RIGHT TO LIFE OF MICHIGAN VICTORY FUND",
+      "total": 1029
+     }
+    ]
+   }
   },
   "D000624": {
    "fec": "H4MI12079",
    "raised": 1645962,
    "pacs": 963843,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10831,
+    "top": [
+     {
+      "name": "UNITED WE CAN",
+      "total": 10821
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "B001321": {
    "fec": "H2MI07123",
    "raised": 8766997,
    "pacs": 1911013,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 978162,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 358679
+     },
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 335384
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 111957
+     }
+    ]
+   }
   },
   "M001237": {
    "fec": "H4MI08218",
    "raised": 7099724,
    "pacs": 1960273,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 184399,
+    "top": [
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 150000
+     },
+     {
+      "name": "WELCOMEPAC",
+      "total": 16703
+     },
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 10150
+     }
+    ]
+   }
   },
   "M001136": {
    "fec": "H0MI10287",
    "raised": 6208901,
    "pacs": 1697798,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 989,
+    "top": [
+     {
+      "name": "RIGHT TO LIFE OF MICHIGAN VICTORY FUND",
+      "total": 989
+     }
+    ]
+   }
   },
   "J000307": {
    "fec": "H2MI10150",
@@ -1282,37 +3158,131 @@
    "fec": "S6MI00426",
    "raised": 13304162,
    "pacs": 819736,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 33974567,
+    "top": [
+     {
+      "name": "A STRONGER MICHIGAN",
+      "total": 17194929
+     },
+     {
+      "name": "UNITED DEMOCRACY PROJECT ('UDP')",
+      "total": 10517821
+     },
+     {
+      "name": "UNITE TO WIN",
+      "total": 3987047
+     }
+    ]
+   }
   },
   "T000481": {
    "fec": "H8MI13250",
    "raised": 3499879,
    "pacs": 75150,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "T000488": {
    "fec": "H2MI13204",
    "raised": 3194222,
    "pacs": 91000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 1835181,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 1761655
+     },
+     {
+      "name": "HEALTHCARE FOR ACTION PAC",
+      "total": 62584
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 10942
+     }
+    ]
+   }
   },
   "P000595": {
    "fec": "S4MI00355",
    "raised": 303094,
    "pacs": 9500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 4057,
+    "top": [
+     {
+      "name": "FOR OUR FUTURE",
+      "total": 3948
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 100
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "F000475": {
    "fec": "H2MN01223",
    "raised": 3153453,
    "pacs": 1561914,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 588282,
+    "top": [
+     {
+      "name": "YOUR COMMUNITY PAC",
+      "total": 500000
+     },
+     {
+      "name": "DEFENDING MAIN STREET SUPERPAC INC.",
+      "total": 45996
+     },
+     {
+      "name": "SAVE AMERICAN FREEDOM",
+      "total": 42000
+     }
+    ]
+   }
   },
   "C001119": {
    "fec": "S6MN00499",
    "raised": 13380880,
    "pacs": 811158,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 10298417,
+    "top": [
+     {
+      "name": "NORTH STAR DAWN PAC",
+      "total": 7556334
+     },
+     {
+      "name": "MINNESOTANS FOR PROGRESS PAC",
+      "total": 1436436
+     },
+     {
+      "name": "CENTER FORWARD COMMITTEE",
+      "total": 1229750
+     }
+    ]
+   }
   },
   "M001234": {
    "fec": "H4MN03118",
@@ -1324,13 +3294,39 @@
    "fec": "H0MN04049",
    "raised": 1683394,
    "pacs": 677343,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "O000173": {
    "fec": "H8MN05239",
    "raised": 9877903,
    "pacs": 121829,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 3796,
+    "top": [
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 3700
+     },
+     {
+      "name": "TAKEACTION MN FEDERAL FUND",
+      "total": 48
+     },
+     {
+      "name": "THE PEOPLE UNITED PAC",
+      "total": 38
+     }
+    ]
+   }
   },
   "E000294": {
    "fec": "H4MN06087",
@@ -1342,19 +3338,54 @@
    "fec": "H0MN07091",
    "raised": 1702202,
    "pacs": 987049,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 286,
+    "top": [
+     {
+      "name": "MINNESOTA CITIZENS CONCERNED FOR LIFE, INC. FEDERAL PAC",
+      "total": 286
+     }
+    ]
+   }
   },
   "S001212": {
    "fec": "H8MN08043",
    "raised": 2692831,
    "pacs": 1272710,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 286,
+    "top": [
+     {
+      "name": "MINNESOTA CITIZENS CONCERNED FOR LIFE, INC. FEDERAL PAC",
+      "total": 286
+     }
+    ]
+   }
   },
   "B001324": {
    "fec": "S4MO00250",
    "raised": 4062847,
    "pacs": 740046,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 986770,
+    "top": [
+     {
+      "name": "UNITED DEMOCRACY PROJECT ('UDP')",
+      "total": 685626
+     },
+     {
+      "name": "PROJECT 218",
+      "total": 250000
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 51144
+     }
+    ]
+   }
   },
   "W000812": {
    "fec": "H2MO02102",
@@ -1366,7 +3397,16 @@
    "fec": "H8MO09146",
    "raised": 1207347,
    "pacs": 571930,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 10
+     }
+    ]
+   }
   },
   "A000379": {
    "fec": "H2MO04207",
@@ -1378,7 +3418,16 @@
    "fec": "H4MO05234",
    "raised": 1967460,
    "pacs": 1144058,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000546": {
    "fec": "H0MO06073",
@@ -1390,7 +3439,16 @@
    "fec": "H2MO07143",
    "raised": 1779902,
    "pacs": 333005,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 12942,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 12942
+     }
+    ]
+   }
   },
   "S001195": {
    "fec": "H4MO08162",
@@ -1414,7 +3472,20 @@
    "fec": "H4MS02068",
    "raised": 1141360,
    "pacs": 800104,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 980,
+    "top": [
+     {
+      "name": "SAVE OUR STATE INC.",
+      "total": 970
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000591": {
    "fec": "H8MS03125",
@@ -1432,7 +3503,16 @@
    "fec": "S2MT00096",
    "raised": 4779230,
    "pacs": 1352050,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 0,
+    "top": [
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "D000634": {
    "fec": "H4MT02098",
@@ -1444,25 +3524,81 @@
    "fec": "H2NC02287",
    "raised": 6277699,
    "pacs": 2063969,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1674439,
+    "top": [
+     {
+      "name": "WITH HONOR FUND III, INC.",
+      "total": 750000
+     },
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 480000
+     },
+     {
+      "name": "PROGRESSIVE TURNOUT PROJECT",
+      "total": 109476
+     }
+    ]
+   }
   },
   "R000305": {
    "fec": "H0NC02125",
    "raised": 2129771,
    "pacs": 889451,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 645,
+    "top": [
+     {
+      "name": "VOTE FOR EQUALITY",
+      "total": 635
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001210": {
    "fec": "H0NC03172",
    "raised": 3539033,
    "pacs": 1418049,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 8892,
+    "top": [
+     {
+      "name": "AMERICAN MAJORITY ACTION PAC",
+      "total": 8892
+     }
+    ]
+   }
   },
   "F000477": {
    "fec": "H2NC06114",
    "raised": 1098670,
    "pacs": 611635,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2372383,
+    "top": [
+     {
+      "name": "JOBS AND DEMOCRACY PAC",
+      "total": 1621658
+     },
+     {
+      "name": "ARTICLE ONE PAC",
+      "total": 600000
+     },
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 150000
+     }
+    ]
+   }
   },
   "F000450": {
    "fec": "H4NC05146",
@@ -1486,7 +3622,16 @@
    "fec": "H6NC09200",
    "raised": 1290817,
    "pacs": 273000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 13832,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 13832
+     }
+    ]
+   }
   },
   "H001067": {
    "fec": "H2NC08185",
@@ -1510,7 +3655,16 @@
    "fec": "H4NC12100",
    "raised": 537279,
    "pacs": 387165,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "K000405": {
    "fec": "H4NC13116",
@@ -1528,7 +3682,16 @@
    "fec": "H4NC14015",
    "raised": 2250538,
    "pacs": 710150,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 80948,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 80948
+     }
+    ]
+   }
   },
   "C001096": {
    "fec": "S8ND00120",
@@ -1558,25 +3721,73 @@
    "fec": "H6NE03115",
    "raised": 2369485,
    "pacs": 1711500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 282975,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 282975
+     }
+    ]
+   }
   },
   "P000614": {
    "fec": "S6NH00141",
    "raised": 26373742,
    "pacs": 1460942,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 955151,
+    "top": [
+     {
+      "name": "AMERICA'S CREDIT UNIONS",
+      "total": 361394
+     },
+     {
+      "name": "WINSENATE",
+      "total": 318963
+     },
+     {
+      "name": "EQUALITY PAC",
+      "total": 165000
+     }
+    ]
+   }
   },
   "G000604": {
    "fec": "H4NH02399",
    "raised": 5419228,
    "pacs": 422934,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 150010,
+    "top": [
+     {
+      "name": "FELLOWSHIP PAC",
+      "total": 150000
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "N000188": {
    "fec": "H4NJ01084",
    "raised": 2149167,
    "pacs": 1079574,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "V000133": {
    "fec": "H8NJ02166",
@@ -1588,7 +3799,16 @@
    "fec": "H4NJ03080",
    "raised": 1228216,
    "pacs": 686612,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "K000394": {
    "fec": "S4NJ00466",
@@ -1612,43 +3832,146 @@
    "fec": "H8NJ03073",
    "raised": 3173898,
    "pacs": 2056207,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "K000398": {
    "fec": "H0NJ07261",
    "raised": 6407862,
    "pacs": 1489215,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 222640,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 79306
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 72583
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 70751
+     }
+    ]
+   }
   },
   "M001226": {
    "fec": "H2NJ08232",
    "raised": 2399411,
    "pacs": 956109,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 912505,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 638280
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 262965
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 11260
+     }
+    ]
+   }
   },
   "P000621": {
    "fec": "H4NJ09194",
    "raised": 3285975,
    "pacs": 1296209,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 40524,
+    "top": [
+     {
+      "name": "THE TURNOUT PROJECT",
+      "total": 30000
+     },
+     {
+      "name": "THOMAS PAINE SOCIETY L.L.C.",
+      "total": 10200
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 236
+     }
+    ]
+   }
   },
   "M001229": {
    "fec": "H4NJ10176",
    "raised": 2647664,
    "pacs": 690875,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 123,
+    "top": [
+     {
+      "name": "THE PEOPLE UNITED PAC",
+      "total": 113
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001246": {
    "fec": "H6NJ11286",
    "raised": 2388558,
    "pacs": 446110,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 482829,
+    "top": [
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 273620
+     },
+     {
+      "name": "CONGRESSIONAL PROGRESSIVE CAUCUS PAC",
+      "total": 50000
+     },
+     {
+      "name": "MEDICARE FOR ALL",
+      "total": 50000
+     }
+    ]
+   }
   },
   "S001218": {
    "fec": "H2NM01144",
    "raised": 1841197,
    "pacs": 297335,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 63,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 53
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001046": {
    "fec": "S2NM00088",
@@ -1660,25 +3983,85 @@
    "fec": "H2NM02191",
    "raised": 5869860,
    "pacs": 1468045,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 17673,
+    "top": [
+     {
+      "name": "FIELD TEAM 6, INC.",
+      "total": 5606
+     },
+     {
+      "name": "THOMAS PAINE SOCIETY L.L.C.",
+      "total": 4825
+     },
+     {
+      "name": "BLUE CD2 NEW MEXICO USA",
+      "total": 3252
+     }
+    ]
+   }
   },
   "L000273": {
    "fec": "H0NM03102",
    "raised": 1694494,
    "pacs": 339950,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000570": {
    "fec": "S0NM00058",
    "raised": 6766783,
    "pacs": 2196046,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1392,
+    "top": [
+     {
+      "name": "PROGRESSNOW NEW MEXICO",
+      "total": 1062
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 311
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "T000468": {
    "fec": "H8NV03036",
    "raised": 2225837,
    "pacs": 1078946,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 23779,
+    "top": [
+     {
+      "name": "COMMUNITY CHANGE VOTERS",
+      "total": 18027
+     },
+     {
+      "name": "WESTERN STATES REGIONAL COUNCIL OF CARPENTERS LEGISLATIVE IMPROVEMENT CMTE UNITED BROTHERHOOD OF CARPENTERS & JOINERS OF AMERICA",
+      "total": 5084
+     },
+     {
+      "name": "SEIU COPE (SERVICE EMPLOYEES INTERNATIONAL UNION COMMITTEE ON POLITICAL EDUCATION)",
+      "total": 312
+     }
+    ]
+   }
   },
   "A000369": {
    "fec": "H2NV02395",
@@ -1696,13 +4079,47 @@
    "fec": "H6NV04020",
    "raised": 6160775,
    "pacs": 1716117,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 227092,
+    "top": [
+     {
+      "name": "SOMOS PAC",
+      "total": 154201
+     },
+     {
+      "name": "WE VOTE WE WIN",
+      "total": 47760
+     },
+     {
+      "name": "COMMUNITY CHANGE VOTERS",
+      "total": 18065
+     }
+    ]
+   }
   },
   "H001066": {
    "fec": "H2NV04011",
    "raised": 4304638,
    "pacs": 2347159,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 456287,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 282803
+     },
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 150000
+     },
+     {
+      "name": "COMMUNITY CHANGE VOTERS",
+      "total": 16698
+     }
+    ]
+   }
   },
   "L000598": {
    "fec": "H2NY01190",
@@ -1720,25 +4137,77 @@
    "fec": "H6NY03247",
    "raised": 8096229,
    "pacs": 2198320,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6074,
+    "top": [
+     {
+      "name": "ITALIAN AMERICAN DEMOCRATIC LEADERSHIP COUNCIL",
+      "total": 4550
+     },
+     {
+      "name": "ACTIVATE AMERICA",
+      "total": 1256
+     },
+     {
+      "name": "BUILDING TOGETHER",
+      "total": 146
+     }
+    ]
+   }
   },
   "G000602": {
    "fec": "H2NY04244",
    "raised": 6485667,
    "pacs": 1414737,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 175750,
+    "top": [
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 150000
+     },
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 20300
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 2910
+     }
+    ]
+   }
   },
   "M001137": {
    "fec": "H8NY06048",
    "raised": 2531019,
    "pacs": 1270755,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001188": {
    "fec": "H2NY06116",
    "raised": 2305505,
    "pacs": 740800,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "V000081": {
    "fec": "H2NY00010",
@@ -1750,19 +4219,58 @@
    "fec": "H2NY10092",
    "raised": 19405994,
    "pacs": 2870400,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "C001067": {
    "fec": "H4NY11138",
    "raised": 1343229,
    "pacs": 824951,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 289705,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 289695
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000599": {
    "fec": "H2NY10308",
    "raised": 8812055,
    "pacs": 483751,
-   "through": "2026-12-21"
+   "through": "2026-12-21",
+   "outside": {
+    "total": 136031,
+    "top": [
+     {
+      "name": "NEW YORKERS FIGHTING BACK (NYFB)",
+      "total": 126026
+     },
+     {
+      "name": "JDCA PAC",
+      "total": 9995
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M000317": {
    "fec": "H0NY11078",
@@ -1780,49 +4288,161 @@
    "fec": "H2NY13096",
    "raised": 2891144,
    "pacs": 522975,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 5021185,
+    "top": [
+     {
+      "name": "PROGRESSIVE UNITY FUND",
+      "total": 1875000
+     },
+     {
+      "name": "BOLD AMERICA",
+      "total": 1367926
+     },
+     {
+      "name": "LATINO VICTORY FUND",
+      "total": 733550
+     }
+    ]
+   }
   },
   "O000172": {
    "fec": "H8NY15148",
    "raised": 39663101,
    "pacs": 50050,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6325,
+    "top": [
+     {
+      "name": "MOMSRISING PAC",
+      "total": 6315
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "T000486": {
    "fec": "H0NY15160",
    "raised": 7354001,
    "pacs": 963100,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 3789388,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 1419040
+     },
+     {
+      "name": "THINK BIG",
+      "total": 1116688
+     },
+     {
+      "name": "EQUALITY PAC",
+      "total": 612421
+     }
+    ]
+   }
   },
   "L000606": {
    "fec": "H4NY16087",
    "raised": 739460,
    "pacs": 303967,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000599": {
    "fec": "H2NY17162",
    "raised": 11145981,
    "pacs": 2717669,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 828512,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 288775
+     },
+     {
+      "name": "CENTER FORWARD INITIATIVE INC (CFI)",
+      "total": 199986
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 135055
+     }
+    ]
+   }
   },
   "R000579": {
    "fec": "H8NY19223",
    "raised": 5610777,
    "pacs": 704897,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 906,
+    "top": [
+     {
+      "name": "NEW YORK STATE COMMITTEE OF THE WORKING FAMILIES PARTY",
+      "total": 875
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 31
+     }
+    ]
+   }
   },
   "R000622": {
    "fec": "H8NY22177",
    "raised": 6173697,
    "pacs": 977996,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 23357,
+    "top": [
+     {
+      "name": "RURAL FREEDOM NETWORK",
+      "total": 16716
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 2910
+     },
+     {
+      "name": "NEW YORK STATE COMMITTEE OF THE WORKING FAMILIES PARTY",
+      "total": 2250
+     }
+    ]
+   }
   },
   "T000469": {
    "fec": "H8NY21203",
    "raised": 1326191,
    "pacs": 869555,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "S001196": {
    "fec": "H4NY21079",
@@ -1834,7 +4454,24 @@
    "fec": "H4NY22085",
    "raised": 3367963,
    "pacs": 995711,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1786,
+    "top": [
+     {
+      "name": "NEW YORK STATE COMMITTEE OF THE WORKING FAMILIES PARTY",
+      "total": 875
+     },
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 870
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 31
+     }
+    ]
+   }
   },
   "L000600": {
    "fec": "H2NY23228",
@@ -1852,19 +4489,54 @@
    "fec": "H8NY25105",
    "raised": 2482488,
    "pacs": 1180725,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 624734,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 624734
+     }
+    ]
+   }
   },
   "K000402": {
    "fec": "H4NY26078",
    "raised": 2995892,
    "pacs": 841889,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000601": {
    "fec": "H2OH01194",
    "raised": 5875332,
    "pacs": 1289971,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 303978,
+    "top": [
+     {
+      "name": "A STRONG INNOVATION ECONOMY REQUIRES STRONG IP PROTECTION",
+      "total": 240000
+     },
+     {
+      "name": "NEW AMERICAN JOBS FUND",
+      "total": 52498
+     },
+     {
+      "name": "OHIO CITIZEN ACTION",
+      "total": 9601
+     }
+    ]
+   }
   },
   "T000490": {
    "fec": "H4OH02248",
@@ -1876,19 +4548,50 @@
    "fec": "H2OH03125",
    "raised": 1639374,
    "pacs": 1170267,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "J000289": {
    "fec": "H6OH04082",
    "raised": 6180911,
    "pacs": 690565,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2256,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 1148
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 1108
+     }
+    ]
+   }
   },
   "L000566": {
    "fec": "H8OH05036",
    "raised": 1869774,
    "pacs": 1057900,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 22912,
+    "top": [
+     {
+      "name": "AMERICA PAC",
+      "total": 22912
+     }
+    ]
+   }
   },
   "R000619": {
    "fec": "H4OH06165",
@@ -1900,7 +4603,24 @@
    "fec": "H2OH16051",
    "raised": 3670850,
    "pacs": 764998,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97512,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 51502
+     },
+     {
+      "name": "CIVIC RENEWAL FUND INC.",
+      "total": 33464
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 12546
+     }
+    ]
+   }
   },
   "D000626": {
    "fec": "H6OH08315",
@@ -1912,19 +4632,54 @@
    "fec": "H2OH09031",
    "raised": 6296143,
    "pacs": 1652482,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1002201,
+    "top": [
+     {
+      "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+      "total": 584500
+     },
+     {
+      "name": "HMP",
+      "total": 239060
+     },
+     {
+      "name": "NEW AMERICAN JOBS FUND",
+      "total": 89998
+     }
+    ]
+   }
   },
   "T000463": {
    "fec": "H2OH03067",
    "raised": 1412728,
    "pacs": 660600,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 224719,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 224719
+     }
+    ]
+   }
   },
   "B001313": {
    "fec": "H2OH11169",
    "raised": 1678050,
    "pacs": 1049288,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "B001306": {
    "fec": "H8OH12180",
@@ -1936,37 +4691,111 @@
    "fec": "H2OH13264",
    "raised": 4197091,
    "pacs": 1337354,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 403360,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 282778
+     },
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 115000
+     },
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 5075
+     }
+    ]
+   }
   },
   "J000295": {
    "fec": "H2OH14064",
    "raised": 1952757,
    "pacs": 1305817,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 12000,
+    "top": [
+     {
+      "name": "PRIVATE PROPERTY RIGHTS PAC",
+      "total": 12000
+     }
+    ]
+   }
   },
   "C001126": {
    "fec": "H2OH15228",
    "raised": 4611228,
    "pacs": 2449350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 622788,
+    "top": [
+     {
+      "name": "SAFETY & AFFORDABILITY PAC INC.",
+      "total": 312500
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 310288
+     }
+    ]
+   }
   },
   "T000493": {
    "fec": "H6OK01235",
    "raised": 2881650,
    "pacs": 339000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 95000,
+    "top": [
+     {
+      "name": "HEARTLAND VICTORY PAC",
+      "total": 95000
+     }
+    ]
+   }
   },
   "H001082": {
    "fec": "S6OK04247",
    "raised": 11231070,
    "pacs": 1153468,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2454918,
+    "top": [
+     {
+      "name": "DEFENDING OUR VALUES PAC",
+      "total": 808341
+     },
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 735613
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 473518
+     }
+    ]
+   }
   },
   "B001317": {
    "fec": "H2OK02315",
    "raised": 264555,
    "pacs": 135258,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 487,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 487
+     }
+    ]
+   }
   },
   "L000491": {
    "fec": "H4OK06056",
@@ -1978,7 +4807,16 @@
    "fec": "H2OK04055",
    "raised": 4414607,
    "pacs": 1912079,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 250000,
+    "top": [
+     {
+      "name": "AMERICANS 4 SECURITY PAC",
+      "total": 250000
+     }
+    ]
+   }
   },
   "L000575": {
    "fec": "S4OK00232",
@@ -2008,115 +4846,354 @@
    "fec": "H4OR03192",
    "raised": 1354589,
    "pacs": 480972,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001094": {
    "fec": "H2OR04095",
    "raised": 1733600,
    "pacs": 831177,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 292472,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 292419
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 53
+     }
+    ]
+   }
   },
   "B001326": {
    "fec": "H4OR05304",
    "raised": 4950865,
    "pacs": 1458925,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 60302,
+    "top": [
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 60000
+     },
+     {
+      "name": "BUILDING TOGETHER",
+      "total": 177
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 125
+     }
+    ]
+   }
   },
   "S001226": {
    "fec": "H2OR06066",
    "raised": 2070265,
    "pacs": 860100,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 253,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 243
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "F000466": {
    "fec": "H6PA08277",
    "raised": 8571507,
    "pacs": 2874712,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 551791,
+    "top": [
+     {
+      "name": "EDF ACTION VOTES",
+      "total": 239610
+     },
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 162816
+     },
+     {
+      "name": "STRATEGIC MAJORITY PAC",
+      "total": 114440
+     }
+    ]
+   }
   },
   "B001296": {
    "fec": "H4PA13199",
    "raised": 2913479,
    "pacs": 1329014,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 95,
+    "top": [
+     {
+      "name": "API PA VOTES",
+      "total": 95
+     }
+    ]
+   }
   },
   "E000296": {
    "fec": "H6PA02171",
    "raised": 233844,
    "pacs": 107500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 95,
+    "top": [
+     {
+      "name": "API PA VOTES",
+      "total": 95
+     }
+    ]
+   }
   },
   "D000631": {
    "fec": "H8PA04116",
    "raised": 2151548,
    "pacs": 975550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 105,
+    "top": [
+     {
+      "name": "API PA VOTES",
+      "total": 95
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "S001205": {
    "fec": "H8PA07200",
    "raised": 1437257,
    "pacs": 643700,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 105,
+    "top": [
+     {
+      "name": "API PA VOTES",
+      "total": 95
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "H001085": {
    "fec": "H8PA06087",
    "raised": 2187648,
    "pacs": 751184,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 105,
+    "top": [
+     {
+      "name": "API PA VOTES",
+      "total": 95
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001230": {
    "fec": "H8PA15195",
    "raised": 5617975,
    "pacs": 1378286,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 327929,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 239076
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 53478
+     },
+     {
+      "name": "DRIVING FORCE ACTION",
+      "total": 31936
+     }
+    ]
+   }
   },
   "B001327": {
    "fec": "H4PA08124",
    "raised": 6918131,
    "pacs": 1760407,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 552230,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 359606
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 105430
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 83852
+     }
+    ]
+   }
   },
   "M001204": {
    "fec": "H8PA10147",
    "raised": 2262424,
    "pacs": 994000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "PENNSYLVANIA PRO-LIFE FEDERATION PAC",
+      "total": 97
+     }
+    ]
+   }
   },
   "P000605": {
    "fec": "H2PA04135",
    "raised": 7345332,
    "pacs": 898802,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1960256,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 684375
+     },
+     {
+      "name": "PROTECT FREEDOM POLITICAL ACTION COMMITTEE",
+      "total": 563871
+     },
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 321742
+     }
+    ]
+   }
   },
   "S001199": {
    "fec": "H6PA16320",
    "raised": 1892862,
    "pacs": 1064087,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "PENNSYLVANIA PRO-LIFE FEDERATION PAC",
+      "total": 97
+     }
+    ]
+   }
   },
   "L000602": {
    "fec": "H2PA18200",
    "raised": 1684642,
    "pacs": 263605,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 31106,
+    "top": [
+     {
+      "name": "WORKING FAMILIES PARTY PAC",
+      "total": 13861
+     },
+     {
+      "name": "SOLIDARITY VICTORY PAC",
+      "total": 12116
+     },
+     {
+      "name": "STRAIGHT AHEAD ORGANIZATION",
+      "total": 3500
+     }
+    ]
+   }
   },
   "J000302": {
    "fec": "H8PA13125",
    "raised": 2857098,
    "pacs": 1687986,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "PENNSYLVANIA PRO-LIFE FEDERATION PAC",
+      "total": 97
+     }
+    ]
+   }
   },
   "R000610": {
    "fec": "H8PA18199",
    "raised": 5349536,
    "pacs": 1472726,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "PENNSYLVANIA PRO-LIFE FEDERATION PAC",
+      "total": 97
+     }
+    ]
+   }
   },
   "T000467": {
    "fec": "H8PA05071",
    "raised": 2232308,
    "pacs": 1241873,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 97,
+    "top": [
+     {
+      "name": "PENNSYLVANIA PRO-LIFE FEDERATION PAC",
+      "total": 97
+     }
+    ]
+   }
   },
   "K000376": {
    "fec": "H0PA03271",
@@ -2128,7 +5205,24 @@
    "fec": "H2PA17103",
    "raised": 4075107,
    "pacs": 644600,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 14312,
+    "top": [
+     {
+      "name": "SEIU COPE (SERVICE EMPLOYEES INTERNATIONAL UNION COMMITTEE ON POLITICAL EDUCATION)",
+      "total": 12237
+     },
+     {
+      "name": "API PA VOTES",
+      "total": 1141
+     },
+     {
+      "name": "PEOPLE POWER PENNSYLVANIA",
+      "total": 499
+     }
+    ]
+   }
   },
   "H001103": {
    "fec": "H4PR01010",
@@ -2152,7 +5246,16 @@
    "fec": "H0SC01394",
    "raised": 452863,
    "pacs": 11500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 3641,
+    "top": [
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 3641
+     }
+    ]
+   }
   },
   "W000795": {
    "fec": "H2SC02059",
@@ -2164,19 +5267,54 @@
    "fec": "H4SC01313",
    "raised": 769451,
    "pacs": 394226,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6388,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 6388
+     }
+    ]
+   }
   },
   "T000480": {
    "fec": "H8SC04250",
    "raised": 1820351,
    "pacs": 820750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 487316,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 487316
+     }
+    ]
+   }
   },
   "N000190": {
    "fec": "S6SC04445",
    "raised": 3176283,
    "pacs": 58500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 505653,
+    "top": [
+     {
+      "name": "PALMETTO FIRST PAC",
+      "total": 400250
+     },
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 73383
+     },
+     {
+      "name": "TEA PARTY PATRIOTS CITIZENS FUND",
+      "total": 13508
+     }
+    ]
+   }
   },
   "C000537": {
    "fec": "H2SC02042",
@@ -2188,7 +5326,24 @@
    "fec": "H2SC07280",
    "raised": 2151973,
    "pacs": 910664,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1252870,
+    "top": [
+     {
+      "name": "PALMETTO LEADERSHIP FUND",
+      "total": 705106
+     },
+     {
+      "name": "PALMETTO LEADERSHIP FUND",
+      "total": 368660
+     },
+     {
+      "name": "ANTI-WOKE FUND",
+      "total": 179104
+     }
+    ]
+   }
   },
   "J000301": {
    "fec": "H8SD01055",
@@ -2200,7 +5355,20 @@
    "fec": "H0TN01118",
    "raised": 1627429,
    "pacs": 897000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 14068,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 13825
+     },
+     {
+      "name": "HUNTER ACTION FUND (HAF)",
+      "total": 243
+     }
+    ]
+   }
   },
   "B001309": {
    "fec": "H8TN02119",
@@ -2218,13 +5386,39 @@
    "fec": "H0TN04195",
    "raised": 719577,
    "pacs": 402833,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 673,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 434
+     },
+     {
+      "name": "HUNTER ACTION FUND (HAF)",
+      "total": 239
+     }
+    ]
+   }
   },
   "O000175": {
    "fec": "H2TN05446",
    "raised": 790546,
    "pacs": 210500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 521172,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 517531
+     },
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 3641
+     }
+    ]
+   }
   },
   "R000612": {
    "fec": "H8TN06094",
@@ -2242,7 +5436,24 @@
    "fec": "H6TN07161",
    "raised": 2725835,
    "pacs": 714800,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2460782,
+    "top": [
+     {
+      "name": "MAGA INC.",
+      "total": 843897
+     },
+     {
+      "name": "AMERICAN LIBERTY FOUNDATION",
+      "total": 383777
+     },
+     {
+      "name": "AMERICAN PATRIOTS PAC",
+      "total": 329827
+     }
+    ]
+   }
   },
   "K000392": {
    "fec": "H2TN07103",
@@ -2260,43 +5471,118 @@
    "fec": "H2TX01112",
    "raised": 2642663,
    "pacs": 1075150,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "C001120": {
    "fec": "H8TX02166",
    "raised": 2837269,
    "pacs": 638410,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 1070919,
+    "top": [
+     {
+      "name": "FIGHT TO WIN AMERICA, INC.",
+      "total": 824510
+     },
+     {
+      "name": "PATRIOTIC FUND, INC.",
+      "total": 231915
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 13008
+     }
+    ]
+   }
   },
   "S001224": {
    "fec": "H2TX00064",
    "raised": 969892,
    "pacs": 254437,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 124,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 124
+     }
+    ]
+   }
   },
   "F000246": {
    "fec": "H0TX04219",
    "raised": 1094849,
    "pacs": 460380,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "G000589": {
    "fec": "H8TX05144",
    "raised": 1622163,
    "pacs": 670789,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "E000071": {
    "fec": "H8TX06266",
    "raised": 5705981,
    "pacs": 1045185,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 34392,
+    "top": [
+     {
+      "name": "PATRIOTIC FUND, INC.",
+      "total": 34293
+     },
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "F000468": {
    "fec": "H8TX07140",
    "raised": 1954924,
    "pacs": 836900,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000603": {
    "fec": "H2TX08182",
@@ -2314,31 +5600,84 @@
    "fec": "H0TX11230",
    "raised": 3808670,
    "pacs": 218500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "G000601": {
    "fec": "H4TX12065",
    "raised": 2024646,
    "pacs": 792350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "J000304": {
    "fec": "H0TX13228",
    "raised": 5072481,
    "pacs": 303413,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "W000814": {
    "fec": "H2TX14149",
    "raised": 1227539,
    "pacs": 600411,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "D000594": {
    "fec": "H0TX15124",
    "raised": 7285236,
    "pacs": 1269605,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 151076,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 89263
+     },
+     {
+      "name": "ASSOCIATED BUILDERS AND CONTRACTORS, INC. POLITICAL ACTION COMMITTEE (ABC PAC)",
+      "total": 32175
+     },
+     {
+      "name": "AMERICA PAC",
+      "total": 29638
+     }
+    ]
+   }
   },
   "E000299": {
    "fec": "H8TX16109",
@@ -2350,7 +5689,16 @@
    "fec": "H2TX03126",
    "raised": 1397073,
    "pacs": 700470,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "G000553": {
    "fec": "H4TX09095",
@@ -2362,7 +5710,24 @@
    "fec": "H6TX18232",
    "raised": 3805429,
    "pacs": 320368,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 7106751,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 6471280
+     },
+     {
+      "name": "LEADERS WE DESERVE",
+      "total": 286584
+     },
+     {
+      "name": "PROJECT 218",
+      "total": 200000
+     }
+    ]
+   }
   },
   "A000375": {
    "fec": "H6TX19099",
@@ -2374,25 +5739,65 @@
    "fec": "H2TX35011",
    "raised": 623751,
    "pacs": 193000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "R000614": {
    "fec": "H8TX21307",
    "raised": 783177,
    "pacs": 61000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 6854,
+    "top": [
+     {
+      "name": "CLUB FOR GROWTH PAC",
+      "total": 3821
+     },
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 3033
+     }
+    ]
+   }
   },
   "N000026": {
    "fec": "H0TX22302",
    "raised": 429606,
    "pacs": 211650,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 969,
+    "top": [
+     {
+      "name": "PROTECTING AMERICA'S FUTURE",
+      "total": 969
+     }
+    ]
+   }
   },
   "V000134": {
    "fec": "H0TX24209",
    "raised": 3382436,
    "pacs": 1508383,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 99,
+    "top": [
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "W000816": {
    "fec": "H2TX33040",
@@ -2404,37 +5809,131 @@
    "fec": "H4TX26149",
    "raised": 9524607,
    "pacs": 537649,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2809,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 1528
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 1182
+     },
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "C001115": {
    "fec": "H8TX27049",
    "raised": 1285142,
    "pacs": 285800,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1269,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 1170
+     },
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "C001063": {
    "fec": "H2TX23082",
    "raised": 3252089,
    "pacs": 1030905,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 196846,
+    "top": [
+     {
+      "name": "HMP",
+      "total": 173707
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 10387
+     },
+     {
+      "name": "THOMAS PAINE SOCIETY L.L.C.",
+      "total": 10291
+     }
+    ]
+   }
   },
   "G000587": {
    "fec": "H8TX29052",
    "raised": 1238384,
    "pacs": 816145,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 566534,
+    "top": [
+     {
+      "name": "BOLD AMERICA",
+      "total": 270000
+     },
+     {
+      "name": "CHC BOLD PAC",
+      "total": 243648
+     },
+     {
+      "name": "TEXAS ORGANIZING PROJECT POLITICAL ACTION COMMITTEE",
+      "total": 32886
+     }
+    ]
+   }
   },
   "C001130": {
    "fec": "S6TX00552",
    "raised": 11096966,
    "pacs": 50885,
-   "through": "2026-08-13"
+   "through": "2026-08-13",
+   "outside": {
+    "total": 1023631,
+    "top": [
+     {
+      "name": "FORWARD TEXAS",
+      "total": 505024
+     },
+     {
+      "name": "BLACK VOTERS MATTER ACTION PAC",
+      "total": 270000
+     },
+     {
+      "name": "TEXAS ORGANIZING PROJECT POLITICAL ACTION COMMITTEE",
+      "total": 198607
+     }
+    ]
+   }
   },
   "C001051": {
    "fec": "H2TX31044",
    "raised": 1613502,
    "pacs": 631111,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 55099,
+    "top": [
+     {
+      "name": "CONSERVATIVE FUTURE FUND",
+      "total": 55000
+     },
+     {
+      "name": "TEXAS ALLIANCE FOR LIFE FED PAC",
+      "total": 99
+     }
+    ]
+   }
   },
   "V000131": {
    "fec": "H2TX33073",
@@ -2446,7 +5945,24 @@
    "fec": "H6TX15162",
    "raised": 5659601,
    "pacs": 1868261,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1082931,
+    "top": [
+     {
+      "name": "AMERICA'S CREDIT UNIONS PAC",
+      "total": 699932
+     },
+     {
+      "name": "HMP",
+      "total": 264619
+     },
+     {
+      "name": "ARTICLE ONE PAC",
+      "total": 112350
+     }
+    ]
+   }
   },
   "B001291": {
    "fec": "H6TX02079",
@@ -2458,7 +5974,16 @@
    "fec": "H2TX35144",
    "raised": 1473524,
    "pacs": 344220,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 38,
+    "top": [
+     {
+      "name": "THE PEOPLE UNITED PAC",
+      "total": 38
+     }
+    ]
+   }
   },
   "D000399": {
    "fec": "H4TX10028",
@@ -2470,19 +5995,66 @@
    "fec": "S6TX00511",
    "raised": 2155101,
    "pacs": 166500,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 934027,
+    "top": [
+     {
+      "name": "FIGHTING FOR TEXAS",
+      "total": 930000
+     },
+     {
+      "name": "REPUBLICAN VOTERS OF TEXAS PAC",
+      "total": 4027
+     }
+    ]
+   }
   },
   "M001213": {
    "fec": "H0UT01205",
    "raised": 2921450,
    "pacs": 1640250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 530474,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 400022
+     },
+     {
+      "name": "CENTER FORWARD INITIATIVE INC (CFI)",
+      "total": 99832
+     },
+     {
+      "name": "DEFENDING UTAH VALUES FEDERAL SUPER PAC",
+      "total": 17181
+     }
+    ]
+   }
   },
   "M001228": {
    "fec": "H4UT02296",
    "raised": 1739928,
    "pacs": 817248,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1301057,
+    "top": [
+     {
+      "name": "DEFENDING OUR VALUES PAC",
+      "total": 998739
+     },
+     {
+      "name": "AMERICAN CONSERVATION COALITION PAC (ACC PAC)",
+      "total": 232118
+     },
+     {
+      "name": "WFW ACTION FUND INC",
+      "total": 37700
+     }
+    ]
+   }
   },
   "C001114": {
    "fec": "S4UT00282",
@@ -2506,19 +6078,62 @@
    "fec": "H8VA01147",
    "raised": 6086603,
    "pacs": 1725411,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 180639,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 149191
+     },
+     {
+      "name": "CIVIC RENEWAL FUND INC.",
+      "total": 31448
+     }
+    ]
+   }
   },
   "K000399": {
    "fec": "H2VA02064",
    "raised": 8130028,
    "pacs": 1687606,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 862284,
+    "top": [
+     {
+      "name": "AMERICAN ASSOCIATION OF NURSE ANESTHETISTS SEPARATE SEGREGATED FUND (CRNA-PAC)",
+      "total": 260293
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 232290
+     },
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 120861
+     }
+    ]
+   }
   },
   "S000185": {
    "fec": "H6VA01117",
    "raised": 962716,
    "pacs": 470881,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 178,
+    "top": [
+     {
+      "name": "UNITED STEELWORKERS POLITICAL ACTION FUND",
+      "total": 168
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "M001227": {
    "fec": "H4VA04066",
@@ -2530,43 +6145,126 @@
    "fec": "H0VA07133",
    "raised": 2640423,
    "pacs": 646431,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 494082,
+    "top": [
+     {
+      "name": "VIRGINIANS FOR CONSERVATIVE LEADERSHIP PAC",
+      "total": 260772
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 211386
+     },
+     {
+      "name": "CIVIC RENEWAL FUND INC.",
+      "total": 21924
+     }
+    ]
+   }
   },
   "C001118": {
    "fec": "H8VA06104",
    "raised": 2011437,
    "pacs": 825867,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6848,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 6848
+     }
+    ]
+   }
   },
   "V000138": {
    "fec": "H4VA07234",
    "raised": 17512893,
    "pacs": 1043605,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 170792,
+    "top": [
+     {
+      "name": "VOTEVETS",
+      "total": 170000
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 347
+     },
+     {
+      "name": "CASA IN ACTION PAC",
+      "total": 287
+     }
+    ]
+   }
   },
   "B001292": {
    "fec": "H4VA08224",
    "raised": 2623893,
    "pacs": 850250,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000568": {
    "fec": "H0VA09055",
    "raised": 2297814,
    "pacs": 1441489,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 472,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 472
+     }
+    ]
+   }
   },
   "S001230": {
    "fec": "H4VA10279",
    "raised": 1871193,
    "pacs": 495486,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 13,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 13
+     }
+    ]
+   }
   },
   "W000831": {
    "fec": "H6VA11066",
    "raised": 3440825,
    "pacs": 1212319,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2714859,
+    "top": [
+     {
+      "name": "OVERSIGHT ACTION FUND",
+      "total": 1702067
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 1012792
+     }
+    ]
+   }
   },
   "P000610": {
    "fec": "H2VI00082",
@@ -2578,25 +6276,81 @@
    "fec": "H2VT01076",
    "raised": 1250335,
    "pacs": 374750,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "D000617": {
    "fec": "H0WA08046",
    "raised": 4478179,
    "pacs": 1860456,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 113554,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 113120
+     },
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 424
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "L000560": {
    "fec": "H0WA02080",
    "raised": 2845799,
    "pacs": 1642825,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 434,
+    "top": [
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 424
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "G000600": {
    "fec": "H2WA03217",
    "raised": 10989525,
    "pacs": 1246461,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 19660,
+    "top": [
+     {
+      "name": "WELCOMEPAC",
+      "total": 16574
+     },
+     {
+      "name": "FIELD TEAM 6, INC.",
+      "total": 1681
+     },
+     {
+      "name": "NEIGHBOR VOICES PAC",
+      "total": 748
+     }
+    ]
+   }
   },
   "N000189": {
    "fec": "H4WA04104",
@@ -2614,55 +6368,192 @@
    "fec": "H4WA06117",
    "raised": 1487081,
    "pacs": 408156,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 416,
+    "top": [
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 396
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "J000298": {
    "fec": "H6WA07458",
    "raised": 3084393,
    "pacs": 390438,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 349,
+    "top": [
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 339
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "S001216": {
    "fec": "H8WA08189",
    "raised": 3923296,
    "pacs": 1208550,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 105694,
+    "top": [
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 105040
+     },
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 537
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 107
+     }
+    ]
+   }
   },
   "S000510": {
    "fec": "H6WA09025",
    "raised": 2306734,
    "pacs": 754000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 377,
+    "top": [
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 367
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "S001159": {
    "fec": "H0WA10034",
    "raised": 2019133,
    "pacs": 933380,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 391511,
+    "top": [
+     {
+      "name": "THINK BIG",
+      "total": 288114
+     },
+     {
+      "name": "PROTECT PROGRESS",
+      "total": 103020
+     },
+     {
+      "name": "FUSE WASHINGTON",
+      "total": 367
+     }
+    ]
+   }
   },
   "S001213": {
    "fec": "H8WI01156",
    "raised": 6924920,
    "pacs": 2099131,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 964284,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 529059
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 237641
+     },
+     {
+      "name": "CENTER FORWARD INITIATIVE INC (CFI)",
+      "total": 171341
+     }
+    ]
+   }
   },
   "P000607": {
    "fec": "H2WI02124",
    "raised": 1106024,
    "pacs": 605160,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "V000135": {
    "fec": "H0WI03175",
    "raised": 9620597,
    "pacs": 1375125,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 745999,
+    "top": [
+     {
+      "name": "AMERICA FIRST AGRICULTURE ACTION INC.",
+      "total": 284927
+     },
+     {
+      "name": "LAW ENFORCEMENT FOR A SAFER AMERICA PAC",
+      "total": 153880
+     },
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 122008
+     }
+    ]
+   }
   },
   "M001160": {
    "fec": "H4WI04183",
    "raised": 1392780,
    "pacs": 945617,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 25165,
+    "top": [
+     {
+      "name": "ROLLING SEA ACTION FUND",
+      "total": 25000
+     },
+     {
+      "name": "GRASSROOTS NORTH SHORE",
+      "total": 155
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "F000471": {
    "fec": "H0WI05113",
@@ -2680,7 +6571,16 @@
    "fec": "H0WI07101",
    "raised": 170882,
    "pacs": 52328,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 319,
+    "top": [
+     {
+      "name": "FREEDOM CAUCUS FUND",
+      "total": 319
+     }
+    ]
+   }
   },
   "W000829": {
    "fec": "H4WI08119",
@@ -2692,25 +6592,77 @@
    "fec": "H8WV03097",
    "raised": 2166772,
    "pacs": 1484639,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 25618,
+    "top": [
+     {
+      "name": "CLEARPATH ACTION FUND, INC.",
+      "total": 25515
+     },
+     {
+      "name": "WEST VIRGINIANS FOR LIFE INC POLITICAL ACTION COMMITTEE",
+      "total": 103
+     }
+    ]
+   }
   },
   "M001235": {
    "fec": "H4WV02205",
    "raised": 1665534,
    "pacs": 707150,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 266,
+    "top": [
+     {
+      "name": "WEST VIRGINIANS FOR LIFE INC POLITICAL ACTION COMMITTEE",
+      "total": 266
+     }
+    ]
+   }
   },
   "H001096": {
    "fec": "S6WY00209",
    "raised": 3083741,
    "pacs": 728946,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1075840,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 515838
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 333254
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 132465
+     }
+    ]
+   }
   },
   "L000571": {
    "fec": "S0WY00137",
    "raised": 1493104,
    "pacs": 697132,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 109523,
+    "top": [
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 73738
+     },
+     {
+      "name": "SENATE CONSERVATIVES ACTION",
+      "total": 35785
+     }
+    ]
+   }
   },
   "M001153": {
    "fec": "S4AK00099",
@@ -2722,13 +6674,43 @@
    "fec": "S4AK00214",
    "raised": 12321496,
    "pacs": 2412539,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 7408920,
+    "top": [
+     {
+      "name": "NO GOING BACK PAC INC.",
+      "total": 3545560
+     },
+     {
+      "name": "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION",
+      "total": 2249199
+     },
+     {
+      "name": "CLUB FOR GROWTH ACTION",
+      "total": 688671
+     }
+    ]
+   }
   },
   "T000278": {
    "fec": "S0AL00230",
    "raised": 726223,
    "pacs": 127500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 130038,
+    "top": [
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 83367
+     },
+     {
+      "name": "SENATE CONSERVATIVES ACTION",
+      "total": 46671
+     }
+    ]
+   }
   },
   "B001319": {
    "fec": "S2AL00145",
@@ -2764,7 +6746,24 @@
    "fec": "S0CO00575",
    "raised": 9912670,
    "pacs": 1124796,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 524628,
+    "top": [
+     {
+      "name": "COMMON SENSE ACTION FUND",
+      "total": 300000
+     },
+     {
+      "name": "OUR FUTURE COLORADO",
+      "total": 195250
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 14754
+     }
+    ]
+   }
   },
   "B001277": {
    "fec": "S0CT00177",
@@ -2782,13 +6781,47 @@
    "fec": "S0DE00092",
    "raised": 5248368,
    "pacs": 1724187,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 11578,
+    "top": [
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 11559
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "M001244": {
    "fec": "S6FL00640",
    "raised": 15530978,
    "pacs": 2575500,
-   "through": "2026-12-03"
+   "through": "2026-12-03",
+   "outside": {
+    "total": 1539106,
+    "top": [
+     {
+      "name": "STRONGER SAFER NATION",
+      "total": 878594
+     },
+     {
+      "name": "SLF PAC",
+      "total": 280000
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 232841
+     }
+    ]
+   }
   },
   "S001217": {
    "fec": "S8FL00273",
@@ -2806,7 +6839,24 @@
    "fec": "S8GA00180",
    "raised": 123841219,
    "pacs": 1131217,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6684654,
+    "top": [
+     {
+      "name": "WORKER POWER PAC",
+      "total": 784615
+     },
+     {
+      "name": "WORKERS VOTE",
+      "total": 615225
+     },
+     {
+      "name": "BLACK VOTERS MATTER ACTION PAC",
+      "total": 560217
+     }
+    ]
+   }
   },
   "H001042": {
    "fec": "S2HI00106",
@@ -2830,7 +6880,20 @@
    "fec": "S4IA00129",
    "raised": 2006940,
    "pacs": 637250,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 8133,
+    "top": [
+     {
+      "name": "UNITED BREAST CANCER SUPPORT PAC",
+      "total": 8133
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 0
+     }
+    ]
+   }
   },
   "C000880": {
    "fec": "S8ID00027",
@@ -2848,7 +6911,16 @@
    "fec": "S6IL00151",
    "raised": 84084,
    "pacs": 7000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 9,
+    "top": [
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "D000622": {
    "fec": "S6IL00292",
@@ -2860,7 +6932,24 @@
    "fec": "S0KS00315",
    "raised": 5879599,
    "pacs": 2032775,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 493848,
+    "top": [
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 233029
+     },
+     {
+      "name": "PROTECT FREEDOM POLITICAL ACTION COMMITTEE",
+      "total": 209633
+     },
+     {
+      "name": "SENATE CONSERVATIVES ACTION",
+      "total": 50985
+     }
+    ]
+   }
   },
   "M000934": {
    "fec": "S0KS00091",
@@ -2890,7 +6979,20 @@
    "fec": "S4LA00107",
    "raised": 6701121,
    "pacs": 1739510,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 620100,
+    "top": [
+     {
+      "name": "CLEARPATH ACTION FUND, INC.",
+      "total": 597710
+     },
+     {
+      "name": "LOUISIANA LEGACY PAC",
+      "total": 22390
+     }
+    ]
+   }
   },
   "W000817": {
    "fec": "S2MA00170",
@@ -2902,7 +7004,24 @@
    "fec": "S4MA00028",
    "raised": 6214529,
    "pacs": 733540,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 88726,
+    "top": [
+     {
+      "name": "1199 SEIU UNITED HEALTHCARE WORKERS EAST FEDERAL POLITICAL ACTION FUND",
+      "total": 42026
+     },
+     {
+      "name": "NRDC ACTION VOTES",
+      "total": 24929
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 17917
+     }
+    ]
+   }
   },
   "A000382": {
    "fec": "S4MD00327",
@@ -2920,7 +7039,24 @@
    "fec": "S6ME00159",
    "raised": 24288261,
    "pacs": 1728204,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 5143577,
+    "top": [
+     {
+      "name": "STRONGER MAINE",
+      "total": 1129509
+     },
+     {
+      "name": "LEAD MAINE COMMITTEE, INC.",
+      "total": 1008591
+     },
+     {
+      "name": "AMERICA'S CREDIT UNIONS",
+      "total": 803333
+     }
+    ]
+   }
   },
   "K000383": {
    "fec": "S2ME00109",
@@ -2938,7 +7074,24 @@
    "fec": "S8MN00578",
    "raised": 48878,
    "pacs": 23000,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 127581,
+    "top": [
+     {
+      "name": "SEIU COPE (SERVICE EMPLOYEES INTERNATIONAL UNION COMMITTEE ON POLITICAL EDUCATION)",
+      "total": 125158
+     },
+     {
+      "name": "PLANNED PARENTHOOD OF MINNESOTA POLITICAL ACTION FUND",
+      "total": 2414
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "K000367": {
    "fec": "S6MN00267",
@@ -2968,7 +7121,20 @@
    "fec": "S8MS00261",
    "raised": 5025407,
    "pacs": 1386155,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 628476,
+    "top": [
+     {
+      "name": "AMERICAN MISSION",
+      "total": 494528
+     },
+     {
+      "name": "CONSERVATIVE LEADERS OF AMERICA",
+      "total": 133948
+     }
+    ]
+   }
   },
   "S001232": {
    "fec": "S4MT00183",
@@ -2980,7 +7146,24 @@
    "fec": "S4NC00162",
    "raised": 4707960,
    "pacs": 1483500,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 66540,
+    "top": [
+     {
+      "name": "SUPPORT AMERICA'S POLICE PAC",
+      "total": 34659
+     },
+     {
+      "name": null,
+      "total": 31579
+     },
+     {
+      "name": "WOMEN SPEAK OUT PAC",
+      "total": 302
+     }
+    ]
+   }
   },
   "H001061": {
    "fec": "S0ND00093",
@@ -2998,13 +7181,43 @@
    "fec": "S6NE00129",
    "raised": 15591170,
    "pacs": 2032381,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 1018731,
+    "top": [
+     {
+      "name": "FELLOWSHIP PAC",
+      "total": 350000
+     },
+     {
+      "name": "DEFENDING OUR VALUES PAC",
+      "total": 262625
+     },
+     {
+      "name": "AMERICA FIRST ACTION FUND",
+      "total": 200000
+     }
+    ]
+   }
   },
   "S001181": {
    "fec": "S0NH00219",
    "raised": 176810,
    "pacs": 54527,
-   "through": "2026-09-30"
+   "through": "2026-09-30",
+   "outside": {
+    "total": 34088,
+    "top": [
+     {
+      "name": null,
+      "total": 31579
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 2509
+     }
+    ]
+   }
   },
   "H001076": {
    "fec": "S6NH00091",
@@ -3016,7 +7229,24 @@
    "fec": "S4NJ00185",
    "raised": 22136567,
    "pacs": 518516,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 10294,
+    "top": [
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 10150
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 125
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     }
+    ]
+   }
   },
   "C001113": {
    "fec": "S6NV00200",
@@ -3040,7 +7270,24 @@
    "fec": "S6OH00163",
    "raised": 77242027,
    "pacs": 1142951,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 25344458,
+    "top": [
+     {
+      "name": "WINSENATE",
+      "total": 7078200
+     },
+     {
+      "name": "NEW AMERICAN JOBS FUND",
+      "total": 2623927
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS CONGRESSIONAL FUND",
+      "total": 2394002
+     }
+    ]
+   }
   },
   "M001242": {
    "fec": "S4OH00192",
@@ -3058,7 +7305,24 @@
    "fec": "S8OR00207",
    "raised": 5566455,
    "pacs": 612645,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 139,
+    "top": [
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 120
+     },
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "F000479": {
    "fec": "S6PA00274",
@@ -3076,7 +7340,20 @@
    "fec": "S6RI00163",
    "raised": 3922010,
    "pacs": 1449350,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 19,
+    "top": [
+     {
+      "name": "SIERRA CLUB INDEPENDENT ACTION",
+      "total": 10
+     },
+     {
+      "name": "PLANNED PARENTHOOD VOTES",
+      "total": 9
+     }
+    ]
+   }
   },
   "W000802": {
    "fec": "S6RI00221",
@@ -3100,19 +7377,70 @@
    "fec": "S4SD00049",
    "raised": 4009215,
    "pacs": 1756700,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 795796,
+    "top": [
+     {
+      "name": "DEFEND AMERICAN JOBS",
+      "total": 411748
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 229747
+     },
+     {
+      "name": "SOUTH DAKOTA CONSERVATIVE PAC",
+      "total": 154100
+     }
+    ]
+   }
   },
   "H000601": {
    "fec": "S0TN00169",
    "raised": 8760524,
    "pacs": 1883000,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 2060190,
+    "top": [
+     {
+      "name": "NATIONAL VICTORY ACTION FUND",
+      "total": 1317500
+     },
+     {
+      "name": "SENATE CONSERVATIVES FUND",
+      "total": 236029
+     },
+     {
+      "name": "WINNING RIGHT PAC",
+      "total": 220000
+     }
+    ]
+   }
   },
   "C001056": {
    "fec": "S2TX00106",
    "raised": 8609255,
    "pacs": 1479732,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 6760538,
+    "top": [
+     {
+      "name": "TEXANS FOR A CONSERVATIVE MAJORITY",
+      "total": 5301833
+     },
+     {
+      "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+      "total": 506022
+     },
+     {
+      "name": "CLEARPATH ACTION FUND, INC.",
+      "total": 493366
+     }
+    ]
+   }
   },
   "C001098": {
    "fec": "S2TX00312",
@@ -3136,7 +7464,24 @@
    "fec": "S6VA00093",
    "raised": 21352400,
    "pacs": 2619240,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 160239,
+    "top": [
+     {
+      "name": "FELLOWSHIP PAC",
+      "total": 150000
+     },
+     {
+      "name": "DEMOCRATIC MESSAGING PROJECT",
+      "total": 10150
+     },
+     {
+      "name": "GIVEGREEN UNITED ACTION",
+      "total": 80
+     }
+    ]
+   }
   },
   "W000800": {
    "fec": "S2VT00235",
@@ -3178,7 +7523,20 @@
    "fec": "S4WV00159",
    "raised": 5679432,
    "pacs": 2114437,
-   "through": "2026-11-23"
+   "through": "2026-11-23",
+   "outside": {
+    "total": 596918,
+    "top": [
+     {
+      "name": "TAKE ME HOME WV ACTION",
+      "total": 386725
+     },
+     {
+      "name": "AMERICAN MISSION",
+      "total": 210193
+     }
+    ]
+   }
   },
   "J000312": {
    "fec": "S4WV00332",
