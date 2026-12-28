@@ -1,0 +1,174 @@
+# THE WATCHDOG'S LIST: what the daily scan looks for, and what shows on /issues/watch/.
+# The scan is scripts/watchdog.mjs. GitHub runs it every day (.github/workflows/watchdog.yml). How it all works: docs/watchdog.md
+#
+# TOPICS   Each has `phrases`. When a new bill's title contains one, it goes in the "Watchdog" issue on GitHub for you to look at.
+#          It does NOT go on the site by itself: nobody's bill gets our name next to it until a person adds it below.
+# BILLS    The ones on the page. `bill` is the Congress number, the kind, and the bill number, like "120 hr 1".
+#          Kinds: hr, s, hres, sres, hjres, sjres, hconres, sconres. Status and votes fill themselves in from the official record.
+#          want: what we want done with it. note: one or two plain sentences. story: a file name in src/content/issues/ (adds "Magnetize it").
+# VOTES    Every recorded vote on a bill below shows up by itself, as "Voted yea" or "Voted nay".
+#          Add an entry here to say in plain words what each side really did. Name it by chamber, year and roll number.
+
+topics:
+  - id: money-out
+    label: Money out of politics
+    why: "Citizens United let billionaires and corporations spend without limit. These bills name them, cap them, or cut them off."
+    phrases:
+      - citizens united
+      - disclose act
+      - dark money
+      - super pac
+      - political action committee
+      - federal election campaign act
+      - campaign finance
+      - campaign spending
+      - small donor
+      - small dollar
+      - public financing
+      - intended to affect elections
+      - intended to influence elections
+      - contributions and expenditures
+      - rights protected by the constitution
+      - for the people act
+      - freedom to vote act
+
+  - id: stocks
+    label: No trading on the job
+    why: "They write the rules, get the briefings, and own the stock. Pick one."
+    phrases:
+      - stock trading
+      - insider trading
+      - individual stocks
+      - trading stocks
+      - restore trust in
+      - covered investment
+      - blind trust
+      - prediction market
+      - emoluments
+      - conflicts of interest
+      - ethics in government act
+
+  - id: impeachment
+    label: Impeachment
+    why: "Impeach, convict, remove. The Constitution says a person removed can still be tried in a regular court, like anybody else."
+    phrases:
+      - impeach
+      - high crimes and misdemeanors
+
+  - id: foreign
+    label: Working for somebody else
+    why: "Lobbying for foreign governments, foreign money in our elections, and the revolving door between the two."
+    phrases:
+      - foreign agents registration
+      - foreign agent
+      - foreign principal
+      - foreign money
+      - foreign funds
+      - foreign influence
+      - foreign interference
+      - foreign national
+      - foreign gift
+      - lobbying
+      - lobbyist
+
+  - id: accountability
+    label: Nobody above the law
+    why: "Pardons for friends, fired watchdogs, and judges with no ethics rules anyone can enforce."
+    phrases:
+      - pardon
+      - inspector general
+      - inspectors general
+      - whistleblower
+      - contempt of congress
+      - supreme court ethics
+      - judicial ethics
+      - special counsel
+
+bills:
+  # ---------- money out of politics ----------
+  - bill: 119 hjres 122
+    topic: money-out
+    name: Citizens Over Corporations Amendment
+    want: Bring it back and pass it
+    note: "A constitutional amendment to undo Citizens United and let Congress and the states limit election spending."
+    story: citizens-united
+  - bill: 119 sjres 78
+    topic: money-out
+    name: Citizens Over Corporations Amendment (Senate)
+    want: Bring it back and pass it
+    note: "The Senate's copy of the same amendment."
+    story: citizens-united
+  - bill: 119 hjres 54
+    topic: money-out
+    name: We the People Amendment
+    want: Bring it back and pass it
+    note: "Goes further: says constitutional rights belong to people, not corporations, and money isn't speech."
+    story: citizens-united
+  - bill: 119 s 3991
+    topic: money-out
+    name: DISCLOSE Act of 2026
+    want: Bring it back and pass it
+    note: "Makes super PACs and dark-money groups name the donors who give more than $10,000."
+    story: citizens-united
+
+  # ---------- stock trading ----------
+  - bill: 119 hr 11235
+    topic: stocks
+    name: Stop Insider Trading Act
+    want: Not good enough
+    note: "Stops them buying stocks, but lets them keep every share they already own."
+    story: stock-ban
+  - bill: 119 hr 11236
+    topic: stocks
+    name: Banning Congressional, Presidential and Judicial Stock Trading Act
+    want: Stronger, but still no selling required
+    note: "Covered judges and top officials too. It needed two-thirds to pass and didn't get it."
+    story: stock-ban
+
+  # ---------- impeachment ----------
+  - bill: 119 hres 1690
+    topic: impeachment
+    name: Impeaching President Donald J. Trump
+    want: Bring it back and vote yes
+    note: "Rep. Al Green's fourth resolution. The House shelved it."
+    story: impeachment
+  - bill: 119 hres 1575
+    topic: impeachment
+    name: Impeaching President Donald J. Trump (the 26 articles)
+    want: Bring it back and vote yes
+    note: "Rep. Steve Cohen's 26 articles."
+    story: impeachment
+  - bill: 119 hres 1486
+    topic: impeachment
+    name: Impeaching President Donald J. Trump
+    want: Bring it back and vote yes
+    note: "Rep. Al Green's third resolution. The House shelved it."
+    story: impeachment
+  - bill: 119 hres 939
+    topic: impeachment
+    name: Impeaching President Donald J. Trump
+    want: Bring it back and vote yes
+    note: "Rep. Al Green's second resolution. The House shelved it."
+    story: impeachment
+  - bill: 119 hres 1655
+    topic: impeachment
+    name: Impeaching Defense Secretary Pete Hegseth
+    want: Bring it back and vote yes
+    note: "Rep. Thomas Massie's resolution. The House sent it to a committee to die."
+    story: impeachment
+  - bill: 119 hres 1479
+    topic: impeachment
+    name: Impeaching Budget Director Russell Vought
+    want: Bring it back and vote yes
+    note: "Rep. Sydney Kamlager-Dove's resolution."
+    story: impeachment
+
+  # ---------- working for somebody else ----------
+  - bill: 119 s 3050
+    topic: foreign
+    name: CLEAR Path Act
+    want: Bring it back and pass it
+    note: "Bans former top officials from lobbying for governments like Russia and China."
+
+# Plain words for what each side did. Votes not listed here still show, in the record's own words.
+votes: {}

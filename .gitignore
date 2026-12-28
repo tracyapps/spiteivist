@@ -10,3 +10,4 @@ dist/
 _design/
 # research staging (helpers batches, evidence, validator)
 .research/
+watchdog-report.md

@@ -1,0 +1,56 @@
+# The Watchdog: every day, checks what Congress did about the things on src/data/watchlist.yaml.
+# It saves what it found in src/data/watch/ (the push makes Cloudflare rebuild /issues/watch/), and when there's
+# news it adds a comment to the GitHub issue called "Watchdog", which emails you. Quiet days stay quiet.
+# Run it by hand any time: Actions > Watchdog > Run workflow. More: docs/watchdog.md
+# Optional but worth it: a free key from https://api.data.gov/signup/ saved as the repo secret DATA_GOV_KEY.
+name: Watchdog
+on:
+  schedule:
+    - cron: '23 8 * * *'   # 08:23 UTC, about 2 AM in Chicago, before the nightly rebuild
+  workflow_dispatch:
+  # when a pull request changes the list or the scan, fill in the new data right on that branch, so you can preview it
+  pull_request:
+    paths: ['src/data/watchlist.yaml', 'scripts/watchdog.mjs', '.github/workflows/watchdog.yml']
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: watchdog-${{ github.head_ref || github.ref_name }}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    # pull requests from strangers' forks never get to write here
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Scan
+        env:
+          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
+        run: node scripts/watchdog.mjs ${{ github.event_name != 'schedule' && '--money' || '' }}
+      - name: Save what changed
+        run: |
+          git add src/data/watch
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Watchdog: update the record"
+          git pull --rebase
+          git push
+      - name: Tell tapps
+        if: github.event_name != 'pull_request' && hashFiles('watchdog-report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search 'Watchdog in:title author:app/github-actions' --json number,title --jq 'map(select(.title=="Watchdog"))[0].number // empty')
+          if [ -z "$number" ]; then
+            gh issue create --title "Watchdog" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file watchdog-report.md
+          else
+            gh issue comment "$number" --body-file watchdog-report.md
+          fi
