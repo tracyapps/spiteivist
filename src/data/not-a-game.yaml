@@ -1,0 +1,52 @@
+# NOT A GAME: the words on the front of /not-a-game/. The places have their own files in src/content/not-a-game/.
+# {countries} fills itself in with how many countries have `did: bombed` this year, spelled out.
+
+title: "This is not a game"
+deck: "{countries} countries bombed in 2026. No declared war. A few rich men are moving pieces around a map, and there are people under every one."
+how: "Pick up a piece to see who's under it."
+scroll: "The board is wider than your screen. Slide it sideways, or skip to the list below."
+
+record:
+  title: "Every move this year"
+  intro: "In the order they started. Each one has its own page, with where we got every fact."
+
+rules:
+  title: "They're breaking the rules"
+  lines:
+    - text: "The Constitution gives the power to declare war to Congress. Not to the president."
+      link: "https://www.archives.gov/founding-docs/constitution-transcript"
+      where: "Constitution, Article I, Section 8, National Archives"
+    - text: "Congress last declared war on June 4, 1942. Everything since has been called something else."
+      link: "https://www.senate.gov/about/powers-procedures/declarations-of-war.htm"
+      where: "About Declarations of War by Congress, U.S. Senate"
+    - text: "For strikes in Syria and Nigeria this year, they're still using a law passed in 2001 about the people behind September 11."
+      link: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7"
+      where: "Military.com, December 28, 2026"
+
+winning:
+  title: "Who's winning"
+  intro: "Somebody always gets paid. These are the ones we can prove so far."
+
+move:
+  title: "Your move"
+  text: "They work for you, and a new Congress starts January 3. Tell yours: we see this, and it is not okay."
+  story: cuba              # which story in The Issue the big button magnetizes
+  button: "Write to Congress about Cuba"
+
+before:
+  title: "They've played here before"
+  intro: "This is the start of a much longer list, and most of it is missing. Help us fill it in."
+
+help:
+  title: "Were you there? Do you know this history?"
+  text: "We need historians, translators, elders, veterans, and people who lived through it. The people on the receiving end tell this better than any government does, and Indigenous people have been telling it the longest."
+  safety: "Your safety comes before our page. Leave out anything that could get you or your family hurt. We won't publish a word of yours until you've said yes to exactly how it'll look, and you don't have to use your name."
+
+counts:
+  title: "What counts"
+  lines:
+    - "Bombed means the US government says it did it, alone or together with that country's military."
+    - "\"The US won't own it\" means strikes that people who track this reported, and the US hasn't confirmed or has denied."
+    - "\"With our bombs\" means another country did the bombing with weapons the US sent."
+    - "Death counts are never final. We say who's counting, every time."
+    - "This isn't everything. If a place is missing, that means we haven't finished, not that nothing happened."

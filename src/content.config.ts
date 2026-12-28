@@ -265,6 +265,43 @@ const issues = defineCollection({
   }),
 });
 
+/* Not a Game (/not-a-game/): one .yaml file per place the US has bombed, armed or messed with, in src/content/not-a-game/.
+   The file name becomes the address: cuba.yaml -> /not-a-game/cuba/
+   Every fact needs a `source` (the id of one of the file's sources). Copy _template.yaml to start one. */
+const gameLine = z.object({ text: z.string(), source: z.string() });
+const spot = z.tuple([z.number(), z.number()]); // [longitude, latitude], the order most map sites call "lng, lat"
+const notAGame = defineCollection({
+  loader: glob({ pattern: '[!_]*.{yaml,yml}', base: './src/content/not-a-game' }),
+  schema: z.object({
+    name: z.string(),                    // the place
+    did: z.enum(['bombed', 'denied', 'sea', 'armed']), // bombed: the US admits it. denied: reported, but the US won't own it. sea: boats. armed: somebody else dropped our bombs.
+    piece: z.enum(['jet', 'drone', 'ship', 'crate']),  // which game piece (src/icons/not-a-game/)
+    since: z.coerce.date(),              // the first strike this year. Sorts the list.
+    when: z.string(),                    // the same thing in words, like "Since February 28"
+    at: spot,                            // what the piece points at
+    stands: spot,                        // where the piece stands on the board, so neighbours don't pile up
+    scorch: z.array(z.string()).default([]), // countries to burn on the board: their names on the map, like "Iraq"
+    line: z.string(),                    // the whole thing in a sentence or two
+    toll: gameLine,                      // who got killed or hurt, with who's counting
+    said: gameLine,                      // what the government says it was for
+    facts: z.array(gameLine).min(1),     // what we know
+    people: z.array(gameLine).min(1),    // who was under the piece
+    voices: z.array(z.object({ quote: z.string(), who: z.string(), source: z.string() })).default([]),
+    paid: z.array(gameLine).default([]), // who makes money
+    history: z.array(z.object({ year: z.string(), text: z.string(), source: z.string() })).default([]), // earlier moves. The history line will read these too.
+    context: z.array(contextCard).default([]),
+    story: z.string().optional(),        // a story in The Issue (its file name) to magnetize
+    checked: z.coerce.date(),
+    sources: z.array(z.object({ id: z.string(), title: z.string(), publisher: z.string(), date: z.string(), url: z.url() })).min(1),
+    draft: z.boolean().default(false),
+  }).superRefine((r, ctx) => {
+    const ids = new Set(r.sources.map(s => s.id));
+    for (const line of [r.toll, r.said, ...r.facts, ...r.people, ...r.voices, ...r.paid, ...r.history]) {
+      if (!ids.has(line.source)) ctx.addIssue({ code: 'custom', message: `No source with id "${line.source}". Add it under sources, or fix the spelling.` });
+    }
+  }),
+});
+
 /* Plain pages, like About. The file name becomes the address: about.mdx -> /about/ */
 const pages = defineCollection({
   loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
@@ -275,4 +312,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, helpers, issues };
+export const collections = { episodes, tools, beds, network, networkFeed, zines, pages, receipts, helpers, issues, 'not-a-game': notAGame };

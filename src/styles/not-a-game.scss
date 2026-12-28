@@ -1,0 +1,179 @@
+/* NOT A GAME  /not-a-game/, /not-a-game/<place>/
+   IDEA    an old boxed board game, left out on the table: a loud yellow lid, a painted board, red plastic pieces.
+           Pick up a piece and the game stops. The card, and everything below the board, is plain paper on purpose:
+           no toys where the people are.
+   COLOUR  lid yellow, sea teal, five candy continents, plastic red. Struck countries are burnt black.
+   TYPE    Bowlby One (fat box-lid letters) for the title, headings and place names. Atkinson Hyperlegible Next to read.
+   MOTION  one thing: the newest piece drops onto the board when the page opens. Pieces lift when you reach for them.
+           Both stop under .calm and prefers-reduced-motion.
+   Contrast checked: ink on yellow 12:1, white on red 7:1, grey on paper 9:1, piece names 18:1. */
+
+:root{
+  color-scheme:light;
+  --lid:#ffc928;
+  --sea:#14606f;
+  --sea-2:#1a7081;
+  --ink:#17130f;
+  --paper:#ffffff;
+  --grey:#4b4742;
+  --red:#b3101f;
+  --north:#f0a35a;
+  --south:#ead35f;
+  --africa:#8fc48c;
+  --europe:#c9a9dc;
+  --asia:#f2958a;
+  --toy:"Bowlby One", "Arial Black", sans-serif;
+  --text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 var(--text);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 8px var(--lid)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:800;font-weight:700}
+.skip:focus{top:12px}
+.where{color:var(--grey)}
+#record:focus,#place:focus{outline:none;box-shadow:none}
+
+.btn{
+  display:inline-flex;align-items:center;font:700 18px/1.2 var(--text);background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:6px;
+  padding:12px 20px;min-height:50px;text-decoration:none;cursor:pointer;
+  &:hover{background:var(--red);border-color:var(--red)}
+  &.big{font-size:22px;padding:16px 26px}
+  &.plain{background:transparent;color:inherit;border-color:currentColor;&:hover{text-decoration:underline}}
+}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- the lid ---------- */
+.lid{
+  background:var(--lid);padding:clamp(20px,3vw,40px) max(4vw,16px) clamp(70px,9vw,120px);
+  h1{margin:0;font:400 clamp(44px,14.5vw,110px)/.95 var(--toy);letter-spacing:-.015em;text-wrap:balance}
+  @media (min-width:900px){h1{font-size:8.35vw;white-space:nowrap}}   /* one line, edge to edge */
+  .deck{margin:18px 0 0;font-size:clamp(20px,2vw,28px);line-height:1.4;max-width:44em}
+}
+.lid.small{
+  padding-bottom:clamp(24px,3vw,40px);
+  nav{font-weight:700;margin-bottom:22px}
+  nav a{display:inline-block;padding:4px 0}
+  h1{font-size:clamp(42px,8vw,120px);white-space:normal}
+}
+.lid-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 30px}
+.lid-when{margin:12px 0 0}
+.toy svg{display:block;width:100%;height:auto}
+.toy.tipped{width:clamp(90px,14vw,190px);transform:rotate(98deg);margin-right:2vw}
+
+/* ---------- the board ---------- */
+.board-frame{margin:calc(clamp(50px,6.5vw,90px) * -1) max(2vw,10px) 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:0 clamp(8px,1.2vw,18px) 12px}
+.board-how{margin:0;padding:12px 6px;font-weight:700;font-size:20px;line-height:1.3}
+.board-scroll{display:none;margin:0;padding:0 6px 12px;font-size:17px;line-height:1.4}
+.board{position:relative;background:var(--sea);border-radius:4px;overflow:hidden}
+.board-slide:focus-visible{outline-color:var(--paper);outline-offset:0;box-shadow:none}
+.map{display:block;width:100%;height:auto}
+.land{
+  stroke:var(--sea);stroke-width:1.6;stroke-linejoin:round;
+  &[data-region=north]{fill:var(--north)}
+  &[data-region=south]{fill:var(--south)}
+  &[data-region=africa]{fill:var(--africa)}
+  &[data-region=europe]{fill:var(--europe)}
+  &[data-region=asia]{fill:var(--asia)}
+  &[data-did]{fill:#120c0a;stroke:#ff6a2b;stroke-width:2.2}
+  &[data-did=denied]{fill:#5d4d48;stroke:#120c0a;stroke-dasharray:5 4}
+}
+/* the line from a piece to where it hit: white with a dark edge, so it shows on every colour */
+.string{stroke:var(--ink);stroke-width:6;fill:none;&.top{stroke:var(--paper);stroke-width:2.5}}
+.pin{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.pieces{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.pieces li{position:absolute;transform:translate(-50%,-74%)}
+.piece{
+  display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:0 2px 2px;cursor:pointer;color:var(--ink);border-radius:8px;min-width:48px;
+  .toy{width:clamp(50px,5.4vw,84px);transition:transform .18s ease-out;filter:drop-shadow(3px 5px 0 rgb(0 0 0 / .35))}
+  .tag{background:var(--paper);border:2px solid var(--ink);border-radius:3px;padding:2px 7px;font:700 15px/1.2 var(--text);margin-top:-6px;white-space:nowrap;position:relative}
+  &:hover .toy,&:focus-visible .toy{transform:translateY(-14px) rotate(-7deg)}
+  &:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 8px var(--ink);outline-offset:2px}
+}
+/* a piece nobody will admit to: see-through */
+[data-did=denied] .toy{opacity:.55}
+[data-did=denied] .tag{border-style:dashed}
+/* the newest piece drops onto the board, once */
+.piece.newest .toy{animation:drop .7s .4s cubic-bezier(.3,1.5,.6,1) backwards}
+@keyframes drop{from{transform:translateY(-300px) rotate(14deg);opacity:0}}
+
+.legend{
+  list-style:none;margin:0;padding:10px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:17px;line-height:1.35;
+  li{display:flex;align-items:center;gap:8px}
+  .toy{width:34px;flex:none}
+}
+
+/* small screens: the board keeps its size and slides sideways */
+@media (max-width:900px){
+  .board-scroll{display:block}
+  .board-slide{overflow-x:auto;overscroll-behavior-x:contain}
+  .board{width:940px}
+  .piece .toy{width:54px}
+  .board-frame{margin-inline:0;border-radius:0}
+}
+
+/* ---------- the card under a piece ---------- */
+.card{
+  width:min(620px,calc(100vw - 24px));max-height:min(82dvh,760px);overflow:auto;margin:auto;
+  background:var(--paper);color:var(--ink);border:0;border-radius:2px;padding:24px clamp(18px,4vw,36px) 14px;
+  opacity:0;transition:opacity .2s ease-out,overlay .2s,display .2s;transition-behavior:allow-discrete;
+  h2{font:400 clamp(30px,5vw,46px)/1.05 var(--toy);margin:0}
+  h3{font:700 22px/1.3 var(--text);margin:18px 0 8px;padding-top:14px;border-top:3px solid var(--ink)}
+  ul{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:8px}
+  p{margin:0 0 14px}
+  &::backdrop{background:rgb(10 6 4 / .78)}
+  &:popover-open{opacity:1;@starting-style{opacity:0}}
+}
+.card .card-when{margin-top:6px;color:var(--grey)}
+.card-close{
+  float:right;margin:0 0 10px 14px;font:700 17px/1.2 var(--text);background:none;color:inherit;border:2px solid var(--ink);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;
+  &:hover{background:var(--ink);color:var(--paper)}
+}
+
+/* ---------- the record: plain paper ---------- */
+.record{
+  max-width:1080px;margin-inline:auto;padding:0 max(4vw,16px) 40px;
+  > section{padding-top:clamp(44px,6vw,76px)}
+  h2{font:400 clamp(30px,4.4vw,54px)/1.08 var(--toy);margin:0 0 14px;text-wrap:balance}
+  h3{font:700 clamp(23px,2.4vw,30px)/1.2 var(--text);margin:0 0 4px}
+  p,li{max-width:68ch}
+  .acts{max-width:none}
+}
+.intro{font-size:clamp(20px,1.9vw,24px);line-height:1.45;margin:0 0 20px}
+.moves{
+  list-style:none;margin:0 0 20px;padding:0;
+  > li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:2px solid var(--ink);max-width:none}
+  p{margin:0 0 6px}
+  .move-when{font-weight:700;font-size:20px;line-height:1.35}
+  .move-toll,.move-did{color:var(--grey)}
+  @media (max-width:640px){> li{grid-template-columns:minmax(0,1fr)}}
+}
+.plain-list{margin:0 0 16px;padding-left:22px;li{margin-bottom:12px}}
+.from{display:block;font-size:17px;color:var(--grey)}
+.winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px}
+.yours > :not(h2){margin-bottom:0}
+.src{font-weight:700;text-decoration:none;white-space:nowrap;padding:2px 1px;&:hover{text-decoration:underline}}
+
+/* the people. Big, and first. */
+.record > .under{padding-top:clamp(30px,4vw,50px)}
+.people{list-style:none;margin:0 0 22px;padding:0;li{font-size:clamp(23px,2.7vw,34px);line-height:1.35;margin-bottom:22px;max-width:32em}.src{font-size:18px}}
+.toll,.said{border-left:8px solid var(--ink);padding-left:16px;margin:0 0 20px}
+.voices{display:grid;gap:26px}
+.voices figure{margin:0}
+.voices blockquote{margin:0;p{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.35}}
+.voices figcaption{color:var(--grey);margin-top:4px}
+
+.ctx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 32px}
+.ctx{border-top:2px solid var(--ink);padding-top:10px;p{margin:0 0 8px}h3{font-size:22px}}
+.ctx-kind{display:flex;gap:12px;font-weight:700;color:var(--grey)}
+.ctx-by{color:var(--grey)}
+
+.sources ol{padding-left:26px;li{margin-bottom:8px;overflow-wrap:anywhere}li:target{background:#fff0b8;box-shadow:0 0 0 6px #fff0b8}}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);font-weight:700;a{padding:8px 0}}
+.game-foot{background:var(--ink);color:var(--paper);padding:28px max(4vw,16px);font-size:17px}
+
+.calm *,.calm *::before,.calm *::after,.calm .card{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

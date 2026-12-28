@@ -68,6 +68,9 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Who's in Congress (for Magnetivism) | `src/data/congress.json`, made by `npm run congress` (GitHub refreshes it every Monday, and every 4 hours January 1st to 15th so a new Congress shows up fast). The "New Congress" note on /magnetivism/ shows and hides itself. |
 | The Issue (stories to act on, with their own magnets) | `src/content/issues/<story>.yaml` (copy `sample.yaml`) |
 | The Watchdog (/issues/watch/): bills we watch, phrases to listen for, plain words for votes | `src/data/watchlist.yaml` (how it works: `docs/watchdog.md`) |
+| Not a Game (/not-a-game/): one file per place, with every fact and source | `src/content/not-a-game/<place>.yaml` (copy `_template.yaml`) |
+| Not a Game: the words on the front page | `src/data/not-a-game.yaml` |
+| Not a Game: look, game pieces, map | `src/styles/not-a-game.scss`, `src/icons/not-a-game/` (SVGs), `src/lib/board.ts` |
 | The Issue: look, nameplate, fridge column | `src/styles/issues.scss`, `src/components/issues/` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.
@@ -118,6 +121,8 @@ It then plays in SpiteBox and appears in the RSS feed at `/podcast/feed.xml`. Au
 **Use the dashboard.** Once setup step 9 is done, `spiteivist.com/admin/` is your inbox: open a suggestion, check the filled-in form, and press Publish. It writes the helper's `.yaml` file into this repo for you, and the site rebuilds by itself. Editing a listing there only changes the lines you changed, so your comments in the file stay. Hand-editing the files still works exactly the same.
 
 **Mark a helper.** Add a `marks:` entry to its file: `kind` (apartheid, unsafe, lost-plot or other), one or two sentences of `text`, a `source` link and a `date`. It shows as a public notice on the listing. To take a helper off the site but keep its file, add `hidden: true`.
+
+**Put a place on the Not a Game board.** Copy `src/content/not-a-game/_template.yaml` and rename it (the name becomes the address: `cuba.yaml` -> `/not-a-game/cuba/`). `at:` is where it happened, longitude first; `stands:` is where the piece sits, usually out at sea so it doesn't cover anything. `scorch:` lists the countries to burn black, spelled the way the map spells them (the build stops and tells you if one doesn't match). Every fact needs a `source:`. `did: bombed` is only for what the US says it did; use `denied` when it won't own it, and `armed` when somebody else dropped our bombs. The country count on the front page adds itself up from the `bombed` files. Never publish a first-hand account without that person's yes to the exact words.
 
 **Write up a story for The Issue.** Copy `src/content/issues/sample.yaml` and rename it (the name becomes the address: `snap-cuts.yaml` -> `/issues/snap-cuts/`). Every fact gets a `source:` that matches one of the file's `sources`, like a receipt. Its `magnets:` show up at the top of Magnetivism's The issue, The ask and My story trays, and its first issue and ask magnets go on the starter letter. Videos and articles go under `context:` as cards: write `says:` as what it says, for people who can't watch. Set `deadline:` and the story hides itself after that day; `urgent: true` (or a deadline 7 days away or less) adds the red TIME SENSITIVE stamp, with `urgentNote:` saying why. `draft: true` keeps it on your computer only. The "Magnetize it" link for any story is `/magnetivism/?issue=file-name`.
 

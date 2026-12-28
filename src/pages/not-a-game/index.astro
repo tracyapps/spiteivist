@@ -1,0 +1,120 @@
+---
+/*
+  /not-a-game/ : the board. Every place the US has bombed or armed this year.
+  Words: src/data/not-a-game.yaml. Places: src/content/not-a-game/<place>.yaml. Look: src/styles/not-a-game.scss.
+  The board is the toy. Everything under it is plain on purpose.
+*/
+import { parse } from 'yaml';
+import raw from '../../data/not-a-game.yaml?raw';
+import Page from '../../layouts/Page.astro';
+import Board from '../../components/not-a-game/Board.astro';
+import { places, DID } from '../../lib/board';
+import { liveIssues, sayDate } from '../../lib/magnets';
+import site from '../../data/site.json';
+import '../../fonts/not-a-game.js';
+import '../../styles/not-a-game.scss';
+
+const w = parse(raw);
+const list = await places();
+const bombed = list.filter(p => p.data.did === 'bombed').length;
+const spelled = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][bombed] ?? String(bombed);
+const deck = w.deck.replace('{countries}', spelled);
+const paid = list.filter(p => p.data.paid.length > 0);
+const before = list.flatMap(p => p.data.history.map(h => ({ ...h, place: p }))).sort((a, b) => parseInt(a.year) - parseInt(b.year));
+const story = (await liveIssues()).find(i => i.id === w.move.story);
+const checked = new Date(Math.min(...list.map(p => p.data.checked.getTime())));
+---
+<Page title="Not a Game" description={deck}>
+  <a class="skip" href="#record">Skip the board, read the list</a>
+  <main class="game">
+    <header class="lid">
+      <h1>{w.title}</h1>
+      <p class="deck">{deck}</p>
+    </header>
+    <Board list={list} how={w.how} scroll={w.scroll} />
+
+    <div class="record">
+      <section id="record" tabindex="-1" aria-labelledby="record-h">
+        <h2 id="record-h">{w.record.title}</h2>
+        <p class="intro">{w.record.intro}</p>
+        <ol class="moves">
+          {list.map(p => (
+            <li>
+              <p class="move-when">{p.data.when}</p>
+              <div>
+                <h3><a href={`/not-a-game/${p.id}/`}>{p.data.name}</a></h3>
+                <p>{p.data.line}</p>
+                <p class="move-toll">{p.data.toll.text}</p>
+                {p.data.did !== 'bombed' && <p class="move-did">{DID[p.data.did]}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="yours" aria-labelledby="move-h">
+        <h2 id="move-h">{w.move.title}</h2>
+        <p class="intro">{w.move.text}</p>
+        <p class="acts">
+          {story && <a class="btn big" href={`/magnetivism/?issue=${story.id}`}>{w.move.button}</a>}
+          <a class="btn plain" href="/issues/watch/">See how your people voted</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="rules-h">
+        <h2 id="rules-h">{w.rules.title}</h2>
+        <ul class="plain-list">
+          {w.rules.lines.map((l: any) => <li>{l.text} <a class="from" href={l.link} target="_blank" rel="noopener">{l.where} <span class="where">({new URL(l.link).hostname.replace(/^www\./, '')}, opens a new tab)</span></a></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="win-h">
+        <h2 id="win-h">{w.winning.title}</h2>
+        <p class="intro">{w.winning.intro}</p>
+        <div class="winners">
+          {paid.map(p => (
+            <div>
+              <h3>{p.data.name}</h3>
+              <ul class="plain-list">{p.data.paid.map(l => <li>{l.text}</li>)}</ul>
+              <p><a href={`/not-a-game/${p.id}/#sources`}>Sources for {p.data.name}</a></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="before-h">
+        <h2 id="before-h">{w.before.title}</h2>
+        <p class="intro">{w.before.intro}</p>
+        <ol class="moves">
+          {before.map(h => (
+            <li>
+              <p class="move-when">{h.year}</p>
+              <div>
+                <h3><a href={`/not-a-game/${h.place.id}/#before`}>{h.place.data.name}<span class="sr">, {h.year}</span></a></h3>
+                <p>{h.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="help" aria-labelledby="help-h">
+        <h2 id="help-h">{w.help.title}</h2>
+        <p class="intro">{w.help.text}</p>
+        <p>{w.help.safety}</p>
+        <p class="acts">
+          <button class="btn" type="button" data-ask="other" data-about="Not a Game: what I lived through">Tell us what you lived through</button>
+          <button class="btn" type="button" data-ask="help" data-about="Not a Game: history">Help with the history</button>
+          <button class="btn plain" type="button" data-ask="link" data-about="Not a Game: a video or article">Send a video or article</button>
+        </p>
+      </section>
+
+      <section aria-labelledby="counts-h">
+        <h2 id="counts-h">{w.counts.title}</h2>
+        <ul class="plain-list">{w.counts.lines.map((l: string) => <li>{l}</li>)}</ul>
+        <p>We last checked all of this on {sayDate(checked)}. <button class="link-btn" type="button" data-ask="correction" data-about="Not a Game">Tell us what's wrong or missing.</button></p>
+      </section>
+    </div>
+  </main>
+  <footer class="game-foot">{site.footer[0]}</footer>
+</Page>

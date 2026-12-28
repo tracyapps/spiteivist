@@ -1,0 +1,42 @@
+# NOT A GAME: one file per place. Copy this, rename it (the name becomes the address: cuba.yaml -> /not-a-game/cuba/),
+# and replace every line. Files starting with _ never show up on the site.
+# The rules (they matter more here than anywhere):
+#   - Every line needs a `source:` that matches an id under sources, at the bottom.
+#   - Say who's counting. "At least 20 killed, says the militia" and "20 killed" are different sentences.
+#   - Use a dead person's name only when their family, or reporting their family took part in, already made it public.
+#   - `did` is what we can prove: bombed (the US admits it), denied (reported, but the US won't own it),
+#     sea (boats), armed (somebody else dropped our bombs).
+
+name: "Place"
+did: bombed                    # bombed, denied, sea or armed
+piece: jet                     # jet, drone, ship or crate (art: src/icons/not-a-game/)
+since: 2026-01-01              # first strike of the year
+when: "January 1"              # the same thing in words
+at: [-82.4, 23.1]              # what the piece points at: [longitude, latitude]
+stands: [-82.4, 30]            # where the piece stands on the board. Move it if it lands on a neighbour.
+scorch: ["Cuba"]               # countries to burn on the board
+line: "The whole thing in a sentence or two."
+checked: 2026-12-28
+# story: cuba                  # a story in The Issue to magnetize
+draft: true
+
+toll: { text: "Who was killed or hurt, and who's counting.", source: one }
+said: { text: "What the government says it was for.", source: one }
+facts:
+  - { text: "What we know, one fact per line.", source: one }
+people:
+  - { text: "Who was under the piece.", source: one }
+voices:
+  - { quote: "In their own words.", who: "Name, age, where they are", source: one }
+paid:
+  - { text: "Who makes money off this.", source: one }
+history:
+  - { year: "1961", text: "An earlier move.", source: one }
+# context:                     # videos and articles, same as The Issue (see src/content/issues/sample.yaml)
+
+sources:
+  - id: one
+    title: "Title of the article or report"
+    publisher: "Who published it"
+    date: "December 28, 2026"
+    url: "https://example.com"

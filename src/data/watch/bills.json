@@ -220,5 +220,85 @@
   },
   "votes": [],
   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2132"
+ },
+ "119-hconres-106": {
+  "number": "H.Con.Res. 106",
+  "congress": 119,
+  "title": "To direct the removal of United States Armed Forces from hostilities within or against the Republic of Cuba that have not been authorized by Congress.",
+  "sponsor": "Rep. Velázquez, Nydia M. [D-NY-7]",
+  "cosponsors": 13,
+  "introduced": "2026-05-22",
+  "last": {
+   "date": "2026-05-22",
+   "text": "Referred to the House Committee on Foreign Affairs."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/106"
+ },
+ "119-sjres-124": {
+  "number": "S.J.Res. 124",
+  "congress": 119,
+  "title": "A joint resolution to direct the removal of United States Armed Forces from hostilities within or against the Republic of Cuba that have not been authorized by Congress.",
+  "sponsor": "Sen. Kaine, Tim [D-VA]",
+  "cosponsors": 13,
+  "introduced": "2026-03-12",
+  "last": {
+   "date": "2026-04-28",
+   "text": "The motion to discharge fell when the point of order was well taken."
+  },
+  "votes": [
+   "senate-2026-108"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/124"
+ },
+ "119-hconres-86": {
+  "number": "H.Con.Res. 86",
+  "congress": 119,
+  "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+  "sponsor": "Rep. Meeks, Gregory W. [D-NY-5]",
+  "cosponsors": 5,
+  "introduced": "2026-04-20",
+  "last": {
+   "date": "2026-06-24",
+   "text": "Message on Senate action sent to the House."
+  },
+  "votes": [
+   "senate-2026-184",
+   "house-2026-199"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86"
+ },
+ "119-hconres-89": {
+  "number": "H.Con.Res. 89",
+  "congress": 119,
+  "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+  "sponsor": "Rep. Jayapal, Pramila [D-WA-7]",
+  "cosponsors": 16,
+  "introduced": "2026-04-23",
+  "last": {
+   "date": "2026-09-24",
+   "text": "Failed of passage in Senate by Yea-Nay Vote. 49 - 50. Record Vote Number: 244."
+  },
+  "votes": [
+   "senate-2026-244",
+   "house-2026-282"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
+ },
+ "119-hconres-126": {
+  "number": "H.Con.Res. 126",
+  "congress": 119,
+  "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+  "sponsor": "Rep. Massie, Thomas [R-KY-4]",
+  "cosponsors": 1,
+  "introduced": "2026-11-10",
+  "last": {
+   "date": "2026-12-11",
+   "text": "Received in the Senate and referred to the Committee on Foreign Relations."
+  },
+  "votes": [
+   "house-2026-354"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126"
  }
 }

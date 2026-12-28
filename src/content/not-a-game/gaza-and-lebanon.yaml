@@ -1,0 +1,31 @@
+name: "Gaza and Lebanon"
+did: armed
+piece: crate
+since: 2026-01-01
+when: "All year"
+at: [34.9, 32.4]
+stands: [19, 30]
+scorch: ["Palestine", "Lebanon"]
+line: "Israel drops them. We make them, we ship them, and we pay for a lot of them."
+checked: 2026-12-28
+
+toll: { text: "75,000 Palestinians killed in Gaza since October 2023, its health ministry says.", source: haaretz }
+said: { text: "In December the State Department told Congress it plans to send Israel about $7 billion more in weapons.", source: aljazeera }
+
+facts:
+  - { text: "The US has given Israel at least $25.5 billion in military aid in its last three budget years, by Al Jazeera's math.", source: aljazeera }
+  - { text: "The new package includes 40,000 bombs weighing 2,000 pounds each.", source: aljazeera }
+  - { text: "Gaza has been under a ceasefire since October 2025. At least 1,849 Palestinians have been killed there since it started, the health ministry says.", source: protothema }
+  - { text: "Lebanon's health ministry counts 4,397 people killed by Israeli attacks since March.", source: aa }
+
+people:
+  - { text: "75,000 people is more names than any page can hold. Send us the ones you want remembered here.", source: haaretz }
+
+paid:
+  - { text: "Boeing: $3.2 billion of the new package is for its guided bombs and missiles for fighter jets.", source: aljazeera }
+
+sources:
+  - { id: haaretz, title: "Gaza's Death Toll Passes 75,000 Since October 7, 2023, Health Ministry Says", publisher: "Haaretz", date: "December 28, 2026", url: "https://www.haaretz.com/gaza/2026-12-28/ty-article/.premium/gaza-death-toll-reaches-75-000-since-october-7-health-ministry-says/000001a2-bd8d-df37-aff6-bfbfad5f0000" }
+  - { id: protothema, title: "Gaza death toll reaches 75,000 since 2023, health ministry says", publisher: "ProtoThema", date: "December 28, 2026", url: "https://en.protothema.gr/2026/12/28/gaza-death-toll-reaches-75000-since-2023-health-ministry-says/" }
+  - { id: aa, title: "Lebanon death toll from Israeli attacks since March reaches 4,397: Ministry", publisher: "Anadolu Agency", date: "December 2026", url: "https://aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830" }
+  - { id: aljazeera, title: "Proposed $7bn US weapons deal for Israel: What we know", publisher: "Al Jazeera", date: "December 19, 2026", url: "https://www.aljazeera.com/news/2026/12/19/what-we-know-about-proposed-7bn-weapons-transfer-from-the-us-to-israel" }

@@ -1,0 +1,53 @@
+---
+/*
+  The board: the map, and a game piece for every place. Each piece is a button that opens a card (the browser's
+  own popover, so there's no JavaScript here). The same facts are in the list under the board, for anyone who'd rather read.
+  Places: src/content/not-a-game/. Look: src/styles/not-a-game.scss. Map maths: src/lib/board.ts.
+*/
+import { board, piece, W, H, DID, type Place } from '../../lib/board';
+interface Props { list: Place[]; how: string; scroll: string }
+const { list, how, scroll } = Astro.props;
+const { lands, pieces } = board(list);
+const newest = [...list].sort((a, b) => b.data.since.getTime() - a.data.since.getTime())[0]?.id;
+---
+<div class="board-frame">
+  <p class="board-how">{how}</p>
+  <p class="board-scroll">{scroll}</p>
+  <div class="board-slide" role="region" aria-label="The board" tabindex="0">
+    <div class="board">
+      <svg class="map" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+        {lands.map(c => <path class="land" data-region={c.region} data-did={c.did} d={c.d} />)}
+        {['string', 'string top'].map(c => pieces.map(p => <path class={c} d={`M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${p.px.toFixed(1)} ${p.py.toFixed(1)}`} />))}
+        {pieces.map(p => <circle class="pin" cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="5" />)}
+      </svg>
+      <ul class="pieces">
+        {pieces.map(({ place: p, left, top }) => (
+          <li style={`left:${left};top:${top}`}>
+            <button type="button" class:list={['piece', { newest: p.id === newest }]} data-did={p.data.did} popovertarget={`card-${p.id}`}>
+              <span class="toy" set:html={piece(p.data.piece)} />
+              <span class="tag">{p.data.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <ul class="legend">
+    {Object.entries(DID).filter(([k]) => list.some(p => p.data.did === k)).map(([k, words]) => {
+      const p = list.find(p => p.data.did === k)!;
+      return <li data-did={k}><span class="toy" set:html={piece(p.data.piece)} />{words}</li>;
+    })}
+  </ul>
+</div>
+
+{list.map(p => (
+  <div class="card" id={`card-${p.id}`} popover role="dialog" aria-labelledby={`card-h-${p.id}`}>
+    <button type="button" class="card-close" popovertarget={`card-${p.id}`} popovertargetaction="hide" autofocus>Put it back <span class="sr">and close {p.data.name}</span></button>
+    <h2 id={`card-h-${p.id}`}>{p.data.name}</h2>
+    <p class="card-when">{p.data.when}. {DID[p.data.did]}</p>
+    <h3>Under this piece</h3>
+    <ul>{p.data.people.map(l => <li>{l.text}</li>)}</ul>
+    <p>{p.data.toll.text}</p>
+    <p><a class="btn" href={`/not-a-game/${p.id}/`}>{p.data.name}: the whole story</a></p>
+  </div>
+))}

@@ -6,6 +6,7 @@
     { "label": "The Helpers", "icon": "helpers", "page": "/helpers/" },
     { "label": "Magnetivism", "icon": "magnetivism", "page": "/magnetivism/" },
     { "label": "The Issue", "icon": "the-issue", "page": "/issues/" },
+    { "label": "Not a Game", "icon": "not-a-game", "page": "/not-a-game/" },
     { "label": "EXP[design]", "icon": "exp-design", "window": "w-exp", "site": "https://expdesign.app" },
     { "label": "*doku", "icon": "doku", "window": "w-doku", "site": "https://stardoku.app" },
     { "label": "grad[hue]ly", "icon": "gradhuely", "window": "w-grad", "site": "https://gradhuely.com" },

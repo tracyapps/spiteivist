@@ -33,6 +33,10 @@
       "page": "/issues/"
     },
     {
+      "label": "Not a Game",
+      "page": "/not-a-game/"
+    },
+    {
       "label": "Network",
       "page": "/network/"
     },
@@ -60,6 +64,11 @@
       "label": "The Watchdog: your reps on the record",
       "page": "/issues/watch/",
       "words": "watchdog votes voted congress reps representative senator bills stocks trades pacs money impeachment corruption record"
+    },
+    {
+      "label": "This is not a game: who the US is bombing",
+      "page": "/not-a-game/",
+      "words": "war bombs bombing bombed drones strikes military cuba iran venezuela syria somalia iraq yemen gaza lebanon ecuador nigeria coup map history"
     },
     {
       "label": "Tell us about a helper",

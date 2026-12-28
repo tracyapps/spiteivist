@@ -1,0 +1,32 @@
+name: "Syria"
+did: bombed
+piece: jet
+since: 2026-01-10
+when: "January to June"
+at: [38.5, 35]
+stands: [31, 44]
+scorch: ["Syria"]
+line: "Dozens of targets hit before March. Then the Iran war took over the news, and hardly anyone asked."
+checked: 2026-12-28
+
+toll: { text: "More than 50 Islamic State fighters reported killed or captured by mid-February. We couldn't find a published count of civilians.", source: wiki }
+said: { text: "Payback for an attack in Palmyra in December 2025 that killed two US soldiers and an interpreter.", source: cfr }
+
+facts:
+  - { text: "January 10: more than 35 targets, with over 90 precision bombs and missiles.", source: wiki }
+  - { text: "January 27 to February 12: fifteen more strikes, on Islamic State sites.", source: wiki }
+  - { text: "Since the Iran war began, the military has announced just one strike, on June 19.", source: examiner }
+  - { text: "The legal excuse is a law Congress passed in 2001, about the people behind September 11.", source: military }
+
+people:
+  - { text: "We don't know. The military announced targets and weapons. We haven't found an independent count of who else was there. If you have one, send it.", source: examiner }
+
+history:
+  - { year: "2017", text: "The US-led bombing of Raqqa kills more than 1,600 civilians, by Amnesty International and Airwars' count. The coalition had admitted to about a tenth of that.", source: raqqa }
+
+sources:
+  - { id: wiki, title: "2025-2026 United States airstrikes in Syria", publisher: "Wikipedia", date: "2026", url: "https://en.wikipedia.org/wiki/2025%E2%80%932026_United_States_airstrikes_in_Syria" }
+  - { id: cfr, title: "A Guide to Trump's Second-Term Military Strikes and Actions", publisher: "Council on Foreign Relations", date: "March 3, 2026", url: "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions" }
+  - { id: examiner, title: "Where the US military carried out strikes in 2026", publisher: "Washington Examiner", date: "December 22, 2026", url: "https://www.washingtonexaminer.com/pentagon-posture/4833671/us-military-campaigns-2026-somalia-iran-venezuela-caribbean/" }
+  - { id: military, title: "Trump Ordered Strikes in 8 Countries in 2026, More Than Obama's Peak of 7", publisher: "Military.com", date: "December 28, 2026", url: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7" }
+  - { id: raqqa, title: "Coalition Airstrikes in Raqqa Killed at Least 1,600 Civilians, More Than 10 Times U.S. Tally", publisher: "The Intercept", date: "April 25, 2019", url: "https://theintercept.com/2019/04/25/coalition-airstrikes-in-raqqa-killed-at-least-1600-civilians-more-than-10-times-u-s-tally-report-finds/" }

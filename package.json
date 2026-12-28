@@ -24,11 +24,15 @@
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/big-shoulders-display": "^5.3.1",
     "@fontsource/big-shoulders-stencil-display": "^5.3.1",
+    "@fontsource/bowlby-one": "^6.0.0",
     "@fontsource/unbounded": "^5.3.1",
     "@fontsource/vt323": "^5.3.1",
     "astro": "^7.4.14",
+    "d3-geo": "^3.1.2",
     "fast-xml-parser": "^5.12.1",
     "sass": "^1.108.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
     "yaml": "^2.9.1"
   },
   "engines": {

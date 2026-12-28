@@ -1,0 +1,39 @@
+name: "Venezuela"
+did: bombed
+piece: jet
+since: 2026-01-03
+when: "January 3"
+at: [-66.9, 10.5]
+stands: [-57, 17]
+scorch: ["Venezuela"]
+line: "They bombed the capital to kidnap a president. Eight months later the Pentagon owned a piece of the oil."
+checked: 2026-12-28
+
+toll: { text: "About 75 Venezuelan and Cuban guards killed.", source: cfr }
+said: { text: "First it was about drugs. Then, that same month, Trump described it as profiting from Venezuela's oil.", source: cfr }
+
+facts:
+  - { text: "US forces struck Caracas overnight on January 3, then took President Nicolás Maduro and his wife, Cilia Flores.", source: examiner }
+  - { text: "Trump reported \"targeted and limited military strikes\" to Congress, and said being commander in chief was all the permission he needed.", source: military }
+  - { text: "In June, a joint US and Venezuelan operation killed the leader of the gang Tren de Aragua.", source: examiner }
+  - { text: "On October 30, a strike hit a rebel camp in Apure. Unnamed US officials say Washington supplied intelligence and drones. A Venezuelan rights group counts at least 23 dead. Neither government has admitted the US part.", source: riotimes }
+
+people:
+  - { text: "Yohana Rodríguez Sierra, 45, a street vendor from Colombia who raised three kids on her own. The first strike hurt her and her daughter. The second hit the house where they were sheltering, and killed her.", source: yohana }
+  - { text: "Rosa González, about 80, and Tibisay Suárez, 80, neighbors in Catia La Mar, where a missile hit a three-story apartment building. Airwars says it was likely a US strike. Suárez died of her injuries about four months later, her family says.", source: airwars }
+
+voices:
+  - { quote: "They're attacking us, my mom is already dead, cousin.", who: "Ana Corina Morales Sierra, Yohana Rodríguez Sierra's daughter, in a message that night", source: yohana }
+
+paid:
+  - { text: "North American Blue Energy Partners, owned by the businessman Alejandro Betancourt, got rights to 17 oil fields for 100 years. That's 65 billion barrels.", source: ttnews }
+  - { text: "The Pentagon got 35% of that company. Pete Hegseth and Marco Rubio signed the deal.", source: ttnews }
+
+sources:
+  - { id: cfr, title: "A Guide to Trump's Second-Term Military Strikes and Actions", publisher: "Council on Foreign Relations", date: "March 3, 2026", url: "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions" }
+  - { id: examiner, title: "Where the US military carried out strikes in 2026", publisher: "Washington Examiner", date: "December 22, 2026", url: "https://www.washingtonexaminer.com/pentagon-posture/4833671/us-military-campaigns-2026-somalia-iran-venezuela-caribbean/" }
+  - { id: military, title: "Trump Ordered Strikes in 8 Countries in 2026, More Than Obama's Peak of 7", publisher: "Military.com", date: "December 28, 2026", url: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7" }
+  - { id: riotimes, title: "US said to help Venezuela strike rebel camp", publisher: "The Rio Times", date: "November 2026", url: "https://www.riotimesonline.com/us-said-to-help-venezuela-strike-rebel-camp/" }
+  - { id: yohana, title: "Death of Yohana Rodríguez (collects reporting by AP, El Tiempo, El País and others)", publisher: "Wikipedia", date: "2026", url: "https://en.wikipedia.org/wiki/Death_of_Yohana_Rodr%C3%ADguez" }
+  - { id: airwars, title: "Civilian harm record USVEN260103c", publisher: "Airwars", date: "October 2026", url: "https://airwars.org/incidents/usven260103c-january-3-2026" }
+  - { id: ttnews, title: "U.S. to Partner With Energy Company on Venezuela Oil Deal", publisher: "Transport Topics", date: "September 1, 2026", url: "https://www.ttnews.com/articles/us-partner-venezuela-oil-deal" }
