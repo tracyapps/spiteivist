@@ -179,18 +179,46 @@
   "votes": [],
   "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1479"
  },
- "119-s-3050": {
-  "number": "S. 3050",
+ "119-hr-2352": {
+  "number": "H.R. 2352",
   "congress": 119,
-  "title": "PAID OFF Act of 2025",
-  "sponsor": "Sen. Cornyn, John [R-TX]",
-  "cosponsors": 8,
-  "introduced": "2025-10-23",
+  "title": "Abolish Super PACs Act",
+  "sponsor": "Rep. Lee, Summer L. [D-PA-12]",
+  "cosponsors": 35,
+  "introduced": "2025-03-26",
   "last": {
-   "date": "2026-07-27",
-   "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 500."
+   "date": "2025-03-26",
+   "text": "Referred to the House Committee on House Administration."
   },
   "votes": [],
-  "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3050"
+  "url": "https://www.congress.gov/bill/119th-congress/house-bill/2352"
+ },
+ "119-hr-6731": {
+  "number": "H.R. 6731",
+  "congress": 119,
+  "title": "Restore Trust in Government Act",
+  "sponsor": "Rep. Magaziner, Seth [D-RI-2]",
+  "cosponsors": 98,
+  "introduced": "2025-12-16",
+  "last": {
+   "date": "2025-12-16",
+   "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on House Administration, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-bill/6731"
+ },
+ "119-s-2132": {
+  "number": "S. 2132",
+  "congress": 119,
+  "title": "CLEAR Path Act",
+  "sponsor": "Sen. Cornyn, John [R-TX]",
+  "cosponsors": 4,
+  "introduced": "2025-06-18",
+  "last": {
+   "date": "2026-04-22",
+   "text": "Held at the desk."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2132"
  }
 }
