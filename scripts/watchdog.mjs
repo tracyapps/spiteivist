@@ -85,6 +85,11 @@ async function part(name, work) {
   catch (e) { troubles.push(`${name}: ${e.message}`); console.log(`TROUBLE  ${name}: ${e.message}`); }
 }
 
+/* the volunteer-kept list of members, for the ID numbers the Senate and the FEC use */
+let legislators;
+const everyone = async () => (legislators ??= yaml(await get('https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml')));
+const lisToId = async () => Object.fromEntries((await everyone()).filter(p => p.id.lis).map(p => [p.id.lis, p.id.bioguide]));
+
 /* ---------- 1. the bills on the list ---------- */
 await part('bills', async () => {
   const news = [];
@@ -152,7 +157,8 @@ async function addVote(url, bill, w) {
   } else {
     const r = doc.roll_call_vote;
     const lis = await lisToId();
-    for (const p of list(r.members.member)) if (lis[p.lis_member_id]) how[lis[p.lis_member_id]] = short(p.vote_cast);
+    // senators who've since left aren't on the list any more: keep their Senate number, so the totals still add up
+    for (const p of list(r.members.member)) how[lis[p.lis_member_id] || p.lis_member_id] = short(p.vote_cast);
     v = { chamber: 'senate', date: new Date(String(r.vote_date).split(',').slice(0, 2).join(',') + ' UTC').toISOString().slice(0, 10), question: r.vote_question_text || r.question, result: r.vote_result };
   }
   const count = k => Object.values(how).filter(x => x === k).length;
@@ -161,11 +167,6 @@ async function addVote(url, bill, w) {
   save('votes.json', votes);
   say('A vote to put in plain words', [`${w.name}: "${v.question}", ${v.result}, ${votes[id].totals.yea} to ${votes[id].totals.nay}. Add \`${id}\` under \`votes\` in watchlist.yaml.`]);
 }
-
-/* the volunteer-kept list of members, for the ID numbers the Senate and the FEC use */
-let legislators;
-const everyone = async () => (legislators ??= yaml(await get('https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml')));
-const lisToId = async () => Object.fromEntries((await everyone()).filter(p => p.id.lis).map(p => [p.id.lis, p.id.bioguide]));
 
 /* ---------- 2. new bills, and anything that passed ---------- */
 let scanned = false;
