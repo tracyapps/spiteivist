@@ -116,6 +116,7 @@ a{color:inherit;text-underline-offset:3px}
 .bill h3,.rep h2{font:900 28px/1.05 var(--hed);margin:0 0 8px}
 .bill-status{display:inline-block;font-size:15px;font-weight:700;background:var(--news-2);padding:2px 10px;border-radius:999px}
 .bill[data-status=alive] .bill-status{background:var(--mint)}
+.bill[data-status=dying] .bill-status,.bill[data-status=shelved] .bill-status{background:var(--red);color:var(--paper)}
 .bill[data-status=dead] .bill-status{background:var(--ink);color:var(--paper)}
 .bill[data-status=law] .bill-status{background:var(--sun)}
 .tally{list-style:none;margin:0 0 10px;padding:0}

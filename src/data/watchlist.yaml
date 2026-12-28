@@ -187,21 +187,21 @@ bills:
 # Plain words for what each side did. Votes not listed here still show, in the record's own words.
 votes:
   house-2026-344:
-    what: "Shelve impeaching Trump over the Iran war (H.Res. 1690)"
+    what: "Impeaching Trump over the Iran war (H.Res. 1690)"
     yea: "Voted to shelve impeachment"
     nay: "Voted to keep impeachment alive"
   house-2026-298:
-    what: "Shelve impeaching Trump (H.Res. 1486)"
+    what: "Impeaching Trump, the September 2026 try (H.Res. 1486)"
     yea: "Voted to shelve impeachment"
     nay: "Voted to keep impeachment alive"
   house-2025-322:
-    what: "Shelve impeaching Trump (H.Res. 939)"
+    what: "Impeaching Trump, the December 2025 try (H.Res. 939)"
     yea: "Voted to shelve impeachment"
     nay: "Voted to keep impeachment alive"
   house-2026-317:
-    what: "Send Pete Hegseth's impeachment to a committee instead of voting on it (H.Res. 1655)"
-    yea: "Voted to bury it in committee"
-    nay: "Voted against burying it"
+    what: "Impeaching Pete Hegseth (H.Res. 1655)"
+    yea: "Voted to bury impeachment in a committee"
+    nay: "Voted to keep impeachment alive"
   house-2026-346:
     what: "The stock ban that lets them keep the stock they own (H.R. 11235)"
     yea: "Voted for it"

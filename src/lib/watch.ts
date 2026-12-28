@@ -32,6 +32,9 @@ export const { tradesYear, moneyCycle } = people;
 
 /* a Congress starts at noon on January 3rd of every odd year; until then the old one is still going */
 export const congressNow = Math.floor((new Date(Date.now() - 2 * 86400000).getUTCFullYear() - 1789) / 2) + 1;
+/* the last six weeks before a Congress ends: anything not passed by then dies */
+const ends = Date.UTC(1787 + congressNow * 2 + 2, 0, 3);
+export const lastDays = ends - Date.now() < 42 * 86400000;
 export const nth = (n: number) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const day = (s: string) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
@@ -50,7 +53,8 @@ export const topics = list.topics.map(t => ({
   ...t,
   bills: list.bills.filter(b => b.topic === t.id).map(b => {
     const record = records[idOf(b.bill)]; // missing until the first scan after you add it
-    const status = record?.law ? 'law' : record && record.congress < congressNow ? 'dead' : 'alive';
+    const shelved = record?.votes.some(v => /motion to (table|refer)/i.test(allVotes[v]?.question) && /passed|agreed/i.test(allVotes[v]?.result));
+    const status = record?.law ? 'law' : record && record.congress < congressNow ? 'dead' : shelved ? 'shelved' : lastDays ? 'dying' : 'alive';
     return { ...b, record, status };
   }),
 }));

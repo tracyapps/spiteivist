@@ -289,7 +289,7 @@ if (doMoney) await part('campaign money', async () => {
   const money = {};
   for (const r of rows) {
     const id = who[r[0]];
-    const raised = Math.round(Number(r[5]) - Number(r[6])); // receipts, minus money moved between their own committees
+    const raised = Math.round(Number(r[5])); // "total receipts", the same number fec.gov shows
     if (!id || !(raised > 0) || money[id]?.raised > raised) continue;
     const [m, d, y] = (r[27] || '').split('/');
     money[id] = { fec: r[0], raised, pacs: Math.round(Number(r[25])), through: y && `${y}-${m}-${d}` };

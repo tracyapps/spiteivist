@@ -46,7 +46,7 @@ const years = `${Number(moneyCycle) - 1} and ${moneyCycle}`;
               <h3>Money</h3>
               {p.money ? (
                 <>
-                  <p>Took in <b>{dollars(p.money.raised)}</b> for their campaign in {years}. PACs gave <b>{share(p.money.pacs, p.money.raised)}</b> of it.</p>
+                  <p>Took in <b>{dollars(p.money.raised)}</b> for their campaign in {years}{p.money.through && <> (counted through {day(p.money.through)})</>}. PACs gave <b>{share(p.money.pacs, p.money.raised)}</b> of it.</p>
                   {p.money.outside && (
                     <p>On top of that, outside groups spent <b>{dollars(p.money.outside.total)}</b> to get them elected. Biggest: {p.money.outside.top.map(g => `${g.name} (${dollars(g.total)})`).join('; ')}.</p>
                   )}
@@ -62,6 +62,7 @@ const years = `${Number(moneyCycle) - 1} and ${moneyCycle}`;
             </li>
           ))}
         </ul>
+        <p class="small">PACs are political action committees. This counts all of them: corporate, trade group, union and other politicians' PACs.</p>
         <p class="small">A stock trade report covers trades by the member, their spouse or their dependent children. Filing one is what the law requires. Trading while writing the rules is the problem.</p>
       </div>
       <footer class="paper-foot">

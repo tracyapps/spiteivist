@@ -15,7 +15,7 @@ import '../../../styles/issues.scss';
 
 const stories = new Set((await liveIssues()).map(i => i.id));
 const withPeople = Object.entries(states).filter(([code]) => members.some(m => m.state === code)).sort((a, b) => a[1].localeCompare(b[1]));
-const STATUS = { alive: 'Still alive', dead: 'Died with the last Congress', law: 'It’s the law' };
+const STATUS = { alive: 'Still alive', dying: 'Dies January 3 if they don’t act', shelved: 'They voted to shelve it', dead: 'Died with the last Congress', law: 'It’s the law' };
 ---
 <Page title="The Watchdog" description="The bills we're watching in Congress, what happened to each one, and how your representatives voted, who paid for their campaigns and who's still trading stocks. Straight from the official record.">
   <a class="skip" href="#watch">Skip to the watchdog</a>
