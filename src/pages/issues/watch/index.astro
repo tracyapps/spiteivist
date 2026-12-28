@@ -1,0 +1,98 @@
+---
+/*
+  /issues/watch/ : The Watchdog. The bills we're watching, what each one is up to, and the votes on them.
+  The list is src/data/watchlist.yaml. Status and votes fill themselves in from the daily scan (scripts/watchdog.mjs).
+  Each state gets its own page: src/pages/issues/watch/[state].astro
+*/
+import Page from '../../../layouts/Page.astro';
+import Masthead from '../../../components/issues/Masthead.astro';
+import { topics, votes, agents, states, members, scanned, congressNow, nth, day, country } from '../../../lib/watch';
+import { liveIssues, sayDate } from '../../../lib/magnets';
+import site from '../../../data/site.json';
+import '../../../fonts/concrete.js';
+import '../../../fonts/fridge.js';
+import '../../../styles/issues.scss';
+
+const stories = new Set((await liveIssues()).map(i => i.id));
+const withPeople = Object.entries(states).filter(([code]) => members.some(m => m.state === code)).sort((a, b) => a[1].localeCompare(b[1]));
+const STATUS = { alive: 'Still alive', dying: 'Dies January 3 if they don’t act', shelved: 'They voted to shelve it', dead: 'Died with the last Congress', law: 'It’s the law' };
+---
+<Page title="The Watchdog" description="The bills we're watching in Congress, what happened to each one, and how your representatives voted, who paid for their campaigns and who's still trading stocks. Straight from the official record.">
+  <a class="skip" href="#watch">Skip to the watchdog</a>
+  <main class="paper">
+    <div class="wrap">
+      <Masthead small />
+      <nav class="crumbs" aria-label="You are here"><a href="/issues/">Front page</a> <span aria-hidden="true">/</span> <span aria-current="page">The Watchdog</span></nav>
+      <div id="watch" tabindex="-1">
+        <h1 class="hed big">We're watching them</h1>
+        <p class="deck">Every day we check the official record on the bills below: what moved, who voted which way, and who paid for their campaigns.</p>
+        {scanned && <p class="small">Last change found {sayDate(scanned)}. Right now it's the {nth(congressNow)} Congress. When a Congress ends, every bill it didn't pass dies, and has to start over in the next one.</p>}
+
+        <section class="find-reps" aria-labelledby="reps-h">
+          <h2 class="kicker" id="reps-h">Your people, on the record</h2>
+          <p>Pick your state to see how your senators and representatives voted, who funds them, and whether they're filing stock trades.</p>
+          <ul class="state-list">
+            {withPeople.map(([code, name]) => <li><a href={`/issues/watch/${code.toLowerCase()}/`}>{name}</a></li>)}
+          </ul>
+        </section>
+
+        {topics.filter(t => t.bills.length > 0).map(t => (
+          <section aria-labelledby={`t-${t.id}`}>
+            <h2 class="hed topic" id={`t-${t.id}`}>{t.label}</h2>
+            <p class="deck">{t.why}</p>
+            <ul class="bills">
+              {t.bills.map(b => (
+                <li class="bill" data-status={b.status}>
+                  <p class="bill-status">{STATUS[b.status]}</p>
+                  <h3>{b.name}</h3>
+                  <p class="bill-want"><b>{b.want}.</b> {b.note}</p>
+                  {b.record && <p class="small"><b>{b.record.number}</b>, {nth(b.record.congress)} Congress. Last action, {day(b.record.last.date)}: {b.record.last.text} <a href={b.record.url} target="_blank" rel="noopener">Official page for {b.record.number} <span class="where">(congress.gov, opens a new tab)</span></a></p>}
+                  {b.story && stories.has(b.story) && <p><a class="btn small" href={`/magnetivism/?issue=${b.story}`}>Magnetize it <span class="sr">: {b.name}</span></a></p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {votes.length > 0 && (
+          <section aria-labelledby="votes-h">
+            <h2 class="hed topic" id="votes-h">The votes</h2>
+            <p class="deck">Find your own people's votes on your state's page.</p>
+            <ul class="bills">
+              {votes.map(v => (
+                <li class="bill">
+                  <p class="bill-status">{v.chamber === 'house' ? 'House' : 'Senate'}, {day(v.date)}</p>
+                  <h3>{v.what}</h3>
+                  <ul class="tally">
+                    <li><b>{v.totals.yea}</b> {v.says.yea}</li>
+                    <li><b>{v.totals.nay}</b> {v.says.nay}</li>
+                    {v.totals.present > 0 && <li><b>{v.totals.present}</b> {v.says.present}</li>}
+                    {v.totals.missed > 0 && <li><b>{v.totals.missed}</b> {v.says.missed}</li>}
+                  </ul>
+                  {v.note && <p>{v.note}</p>}
+                  <p class="small"><a href={v.url} target="_blank" rel="noopener">Official count: {v.what} <span class="where">({new URL(v.url).hostname}, opens a new tab)</span></a></p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {agents.length > 0 && (
+          <section aria-labelledby="agents-h">
+            <h2 class="hed topic" id="agents-h">New foreign agents</h2>
+            <p class="deck">People and firms who registered with the Justice Department in the last two months to work for foreign governments, parties or companies. Registering is legal. Knowing who they are is your right.</p>
+            <ul class="agents">
+              {agents.map(a => <li><b>{a.name}</b>{a.clients.length > 0 && <> for {a.clients.map(c => `${c.name} (${country(c.country)})`).join('; ')}</>}. Registered {day(a.date)}.</li>)}
+            </ul>
+            <p class="small"><a href="https://efile.fara.gov/ords/fara/f?p=1381:1" target="_blank" rel="noopener">Look any of them up <span class="where">(efile.fara.gov, opens a new tab)</span></a></p>
+          </section>
+        )}
+      </div>
+      <footer class="paper-foot">
+        <p><b>Where this comes from.</b> Bills: GovInfo and Congress.gov. Votes: the House Clerk and the Senate. Campaign money: the Federal Election Commission. Stock trade reports: the House Clerk. Foreign agents: the Justice Department. What we want done about it: us.</p>
+        <p>Spot something wrong? <button class="link-btn" type="button" data-ask="correction" data-about="The Watchdog">Send a correction.</button></p>
+      </footer>
+    </div>
+  </main>
+  <footer class="band site-foot"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

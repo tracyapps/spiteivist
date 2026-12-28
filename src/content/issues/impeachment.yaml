@@ -1,0 +1,92 @@
+# Impeachment, for the new Congress. Written 2026-12-28.
+# Every resolution from the last Congress dies January 3, 2027. When a new one is filed, add its number here and in
+# src/data/watchlist.yaml. Vote counts are from the House Clerk.
+
+title: "Four votes on impeaching him. Four times they shelved it."
+short: "impeaching Donald Trump"
+summary: >-
+  Four times since 2025, the House has voted to shelve articles of impeachment against Donald Trump without
+  debating what's in them. On January 3 there's a new House, with new people running it. Tell them to stop ducking.
+bill:
+  number: "Articles of impeachment"
+  status: "The old ones (including H.Res. 1690 and H.Res. 1575) die when this Congress ends January 3. New ones have to be filed."
+  url: "https://www.congress.gov/bill/119th-congress/house-resolution/1690"
+checked: 2026-12-28
+order: 10
+
+facts:
+  - text: "The House shelved impeachment on June 24, 2025 (344 to 79), December 11, 2025 (237 to 140), September 15, 2026 (232 to 147) and December 9, 2026 (232 to 149)."
+    source: tracker
+  - text: "The December 9 articles charged him with waging war on Iran without Congress, in violation of the War Powers Resolution, and with keeping it going after both chambers voted to pull out."
+    source: record
+  - text: "44 members didn't pick a side that day. They voted \"present\"."
+    source: clerk
+  - text: "Rep. Steve Cohen filed 26 articles of impeachment in September, and read them out loud on the House floor in December."
+    source: tracker
+  - text: "Jamie Raskin is in line to run the Judiciary Committee, where impeachment starts. Asked if Trump has committed impeachable offenses, he said: \"Undoubtedly.\""
+    source: snopes
+  - text: "Hakeem Jeffries, set to be the next speaker, says of impeachment: \"we haven't ruled anything in and we haven't ruled anything out.\""
+    source: jeffries
+  - text: "Impeaching takes a simple majority of the House. Removing him takes two-thirds of the senators who show up. And the Constitution says a person removed can still be indicted, tried and punished like anybody else."
+    source: constitution
+
+magnets:
+  issue:
+    - text: "The House has voted four times to shelve impeaching Donald Trump instead of dealing with it."
+      source: tracker
+    - text: "He took us to war with Iran without asking Congress. That was your job, and he took it."
+      source: record
+    - text: "\"Present\" is not a position. It's hiding."
+    - text: "If I broke the law at work, nobody would tell me the timing was bad."
+  ask:
+    - "Vote YES on articles of impeachment."
+    - "Vote NO on every motion to shelve impeachment."
+    - "Open an impeachment inquiry in January, with subpoenas, in public."
+    - "Impeach, convict, remove. Then let a jury do its job."
+    - "Impeach the people who carried it out, too."
+  story:
+    - "Here's what this presidency has cost my family: {your-story}"
+
+context:
+  - kind: article
+    title: "No evidence Democrats are planning to impeach Trump in 2027"
+    by: "Snopes, via Yahoo News"
+    url: "https://www.yahoo.com/news/politics/articles/no-evidence-democrats-planning-impeach-000900851.html"
+    says: "Checks the rumor that it's already planned. It isn't: leaders keep saying it's not the priority. Which is why they need to hear from you."
+  - kind: article
+    title: "Poised to head the House Judiciary Committee, Raskin considers impeaching Trump"
+    by: "The Baltimore Banner"
+    url: "https://www.thebanner.com/politics-power/raskin-trump-impeachment-56XEZ3SETZGBHG5ULM3O6VNX3Y/"
+    says: "What the likely next Judiciary chair says about impeaching Trump again, and why he thinks a Senate conviction would be hard."
+
+sources:
+  - id: clerk
+    title: "Roll call 344, On Motion to Table, H.Res. 1690"
+    publisher: "Clerk of the U.S. House"
+    date: "December 9, 2026"
+    url: "https://clerk.house.gov/evs/2026/roll344.xml"
+  - id: record
+    title: "Congressional Record, Volume 172, Issue 187: H.Res. 1690"
+    publisher: "GovInfo"
+    date: "December 9, 2026"
+    url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6679.htm"
+  - id: tracker
+    title: "Trump impeachment tracker"
+    publisher: "On Point Politics"
+    date: "December 2026"
+    url: "https://onpointpolitics.us/impeachment-tracker"
+  - id: snopes
+    title: "No evidence Democrats are planning to impeach Trump in 2027"
+    publisher: "Snopes, via Yahoo News"
+    date: "December 15, 2026"
+    url: "https://www.yahoo.com/news/politics/articles/no-evidence-democrats-planning-impeach-000900851.html"
+  - id: jeffries
+    title: "Jeffries Says Democrats Have 'Ruled Nothing In' on Trump Impeachment"
+    publisher: "Political.org"
+    date: "December 11, 2026"
+    url: "https://political.org/2026/12/11/jeffries-says-democrats-have-ruled-nothing-in-on-trump-impeachment-will-push-accountability-agenda-in-january/"
+  - id: constitution
+    title: "Constitution of the United States, Article I, Sections 2 and 3"
+    publisher: "National Archives"
+    date: "1787"
+    url: "https://www.archives.gov/founding-docs/constitution-transcript"

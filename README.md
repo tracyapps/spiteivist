@@ -67,6 +67,7 @@ The page reloads as you save. Drafts (`draft: true`) only show here, never on th
 | Magnetivism: look, moving magnets, letter + sending | `src/styles/magnetivism.scss`, `src/scripts/magnets.js`, `src/scripts/magnetivism.js` |
 | Who's in Congress (for Magnetivism) | `src/data/congress.json`, made by `npm run congress` (GitHub refreshes it every Monday, and every 4 hours January 1st to 15th so a new Congress shows up fast). The "New Congress" note on /magnetivism/ shows and hides itself. |
 | The Issue (stories to act on, with their own magnets) | `src/content/issues/<story>.yaml` (copy `sample.yaml`) |
+| The Watchdog (/issues/watch/): bills we watch, phrases to listen for, plain words for votes | `src/data/watchlist.yaml` (how it works: `docs/watchdog.md`) |
 | The Issue: look, nameplate, fridge column | `src/styles/issues.scss`, `src/components/issues/` |
 
 If a file is missing a field or has a typo in one, the build stops and says which file and which field. The rules for every content type are in `src/content.config.ts`.

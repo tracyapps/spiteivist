@@ -1,0 +1,88 @@
+# Money out of politics, for the new Congress. Written 2026-12-28.
+# Re-check once the new Congress starts (January 3, 2027): the amendment and the bills get new numbers when they're reintroduced.
+# When they do, add the new numbers here and in src/data/watchlist.yaml.
+
+title: "They promised to end Citizens United. Hold them to it."
+short: "ending Citizens United and getting big money out of our elections"
+summary: >-
+  In 2010 the Supreme Court let corporations and billionaires spend without limit on our elections.
+  The people about to run Congress ran on ending that. They take over January 3, and promises are cheap.
+bill:
+  number: "Citizens Over Corporations Amendment"
+  name: "plus the DISCLOSE Act and the Abolish Super PACs Act"
+  status: "None of them got a vote in the last Congress, so all of them have to be reintroduced in the new one."
+  url: "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122"
+checked: 2026-12-28
+order: 5
+
+facts:
+  - text: "Ending the campaign money rules set by Citizens United is on the House Democrats' list for the first 100 days of the new Congress."
+    source: pbs
+  - text: "Nearly all 13 incoming Democratic senators promised to overturn it. So did Hakeem Jeffries, who's set to be the next speaker."
+    source: bloomberg
+  - text: "The Citizens Over Corporations Amendment would let Congress and the states limit election spending, and treat corporations differently from people."
+    source: schiff
+  - text: "An amendment needs two-thirds of the House and the Senate, then three-fourths of the states. That takes Republican votes too, so every member gets a letter."
+    source: bloomberg
+  - text: "The DISCLOSE Act doesn't need an amendment. It makes super PACs and dark-money groups name the donors who give more than $10,000, and tightens the ban on foreign money in our elections."
+    source: disclose
+  - text: "The Abolish Super PACs Act would cap what anyone can give a super PAC at $5,000 a year."
+    source: lee
+  - text: "Elon Musk gave more than $445 million to Republican committees. Michael Bloomberg gave $116 million to Democrats. Neither one should be able to."
+    source: bloomberg
+
+magnets:
+  issue:
+    - text: "Citizens United let billionaires buy our elections, and you promised to end it."
+      source: bloomberg
+    - text: "One man gave more than $445 million to Republican committees. I get one vote."
+      source: bloomberg
+    - text: "Dark money means somebody's paying you and I'm not allowed to know who."
+    - text: "If a corporation can write a bigger check than my whole town, it isn't free speech. It's a purchase."
+  ask:
+    - "Cosponsor the Citizens Over Corporations Amendment the day it's reintroduced."
+    - "Pass the DISCLOSE Act and make every dark-money donor sign their name."
+    - "Pass the Abolish Super PACs Act."
+    - "Stop taking corporate PAC money. Today, not after the next election."
+    - "Bring it to the floor in the first 100 days, and make everybody vote on the record."
+  story:
+    - "The last election ad I saw was paid for by {who-paid}, and I've never heard of them."
+
+context:
+  - kind: article
+    title: "Democrats Plan to Target Supreme Court Citizens United Ruling"
+    by: "Bloomberg Law"
+    url: "https://news.bloomberglaw.com/us-law-week/democrats-plan-to-target-supreme-court-citizens-united-ruling"
+    says: "Who promised what, what an amendment would take, and what Congress can do with an ordinary bill while it works on one."
+  - kind: article
+    title: "A New Era of Reform"
+    by: "Michael Waldman, Brennan Center for Justice"
+    url: "https://www.brennancenter.org/our-work/analysis-opinion/new-era-reform"
+    says: "Argues that voters made corruption a top issue in 2026, and that real reform probably means changing the filibuster."
+
+sources:
+  - id: pbs
+    title: "House Democratic leader Jeffries unveils agenda for first 100 hours of the new Congress"
+    publisher: "Associated Press, via PBS News"
+    date: "December 18, 2026"
+    url: "https://www.pbs.org/newshour/politics/house-democratic-leader-jeffries-unveils-agenda-for-first-100-hours-of-the-new-congress"
+  - id: bloomberg
+    title: "Democrats Plan to Target Supreme Court Citizens United Ruling"
+    publisher: "Bloomberg Law"
+    date: "November 27, 2026"
+    url: "https://news.bloomberglaw.com/us-law-week/democrats-plan-to-target-supreme-court-citizens-united-ruling"
+  - id: schiff
+    title: "Sen. Schiff, Reps. Neguse, McGovern, and Lee Introduce Constitutional Amendment to Overturn Citizens United"
+    publisher: "Office of Sen. Adam Schiff"
+    date: "September 17, 2025"
+    url: "https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-reps-neguse-mcgovern-and-lee-introduce-constitutional-amendment-to-overturn-citizens-united/"
+  - id: disclose
+    title: "DISCLOSE Act of 2026, announcement"
+    publisher: "Office of Sen. Sheldon Whitehouse"
+    date: "March 4, 2026"
+    url: "https://www.whitehouse.senate.gov/?p=16219"
+  - id: lee
+    title: "Reps. Lee, Khanna, Colleagues Unveil Bill to Abolish Super PACs"
+    publisher: "Office of Rep. Summer Lee"
+    date: "March 26, 2025"
+    url: "https://summerlee.house.gov/newsroom/press-releases/reps-lee-khanna-colleagues-unveil-bill-to-abolish-super-pacs"
