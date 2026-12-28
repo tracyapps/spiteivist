@@ -1,0 +1,74 @@
+# Rep. Henry Cuellar and the foreign money. Written 2026-12-28.
+# These are findings by House investigators, not a conviction. Keep his answer and the "no bribery finding" line in the facts.
+# The new Ethics Committee decides what happens next. When it does, update the facts below, and set `deadline` or `urgent: true` if a vote is coming.
+
+title: "Foreign money, $600,000, and a pardon"
+short: "holding Representative Henry Cuellar accountable for foreign money"
+summary: >-
+  House investigators say Rep. Henry Cuellar, a Texas Democrat, took more than $600,000 in improper gifts from foreign
+  companies, paid to his wife. They want him censured and fined. Congress ran out the clock, so the new House decides.
+checked: 2026-12-28
+order: 30
+
+facts:
+  - text: "On December 16, the House Ethics Committee published charges against Cuellar. Its investigators recommend that the full House censure him and fine him more than $600,000."
+    source: ethics
+  - text: "They say the money came from companies tied to SOCAR, Azerbaijan's state oil company, and from Banco Azteca, a Mexican bank, and went to his wife's consulting firm. They say she \"provided little to no legitimate services\" in return."
+    source: tribune
+  - text: "He was co-chair of the Congressional Azerbaijan Caucus at the time."
+    source: tribune
+  - text: "The investigators did not find substantial evidence that he broke federal bribery laws."
+    source: charges
+  - text: "The four counts are about improper gifts, conflicts of interest, and financial disclosures that weren't complete and accurate."
+    source: ethics
+  - text: "Cuellar denies it. He says the work was legitimate, and that he asked the Ethics Committee in 2014 if his wife could take jobs like this."
+    source: tribune
+  - text: "He was indicted for bribery in 2024. Donald Trump pardoned him and his wife in December 2025, so no jury ever heard the case."
+    source: tribune
+  - text: "Texas voters reelected him on November 3, six weeks before the charges were published."
+    source: fox4
+  - text: "The committee says it ran out of time this Congress. The next one, which starts January 3, has to finish the process and decide what happens to him."
+    source: ethics
+
+magnets:
+  issue:
+    - text: "House investigators say Rep. Henry Cuellar took more than $600,000 in improper gifts from foreign companies."
+      source: ethics
+    - text: "A pardon got him out of a trial. It doesn't get him out of answering to the House."
+    - text: "I don't care which party he's in. Foreign money is foreign money."
+  ask:
+    - "Finish the Cuellar ethics case early in the new Congress, in public."
+    - "If the committee upholds the charges, vote YES to censure him and make him pay the fine."
+    - "No committee seats for him until this is settled."
+    - "Ban foreign governments and their companies from paying members' families."
+  story:
+    - "Where I work, people get fired for a lot less."
+
+context:
+  - kind: article
+    title: "House ethics investigators recommend censure, $600,000 fine for Rep. Henry Cuellar"
+    by: "The Texas Tribune, via KSAT"
+    url: "https://www.ksat.com/news/texas/2026/12/16/house-ethics-investigators-recommend-censure-600000-fine-for-rep-henry-cuellar/"
+    says: "What investigators say he did, his side of it, the pardon, and why the next Congress has to decide."
+
+sources:
+  - id: ethics
+    title: "Statement of the Chairman and Ranking Member of the Committee on Ethics Regarding Representative Henry Cuellar"
+    publisher: "House Committee on Ethics"
+    date: "December 16, 2026"
+    url: "https://ethics.house.gov/press-releases/statement-of-the-chairman-and-ranking-member-of-the-committee-on-ethics-regarding-representative-henry-cuellar-3/"
+  - id: charges
+    title: "Statement of Alleged Violations, Representative Henry Cuellar"
+    publisher: "House Committee on Ethics"
+    date: "Adopted November 19, 2026"
+    url: "https://ethics.house.gov/wp-content/uploads/2026/12/Statement-of-Alleged-Violations-Rep.-Cuellar.pdf"
+  - id: tribune
+    title: "House ethics investigators recommend censure, $600,000 fine for Rep. Henry Cuellar"
+    publisher: "The Texas Tribune, via KSAT"
+    date: "December 16, 2026"
+    url: "https://www.ksat.com/news/texas/2026/12/16/house-ethics-investigators-recommend-censure-600000-fine-for-rep-henry-cuellar/"
+  - id: fox4
+    title: "Henry Cuellar wins Texas' 28th Congressional District race"
+    publisher: "FOX 4 News"
+    date: "November 3, 2026"
+    url: "https://www.fox4news.com/news/henry-cuellar-wins-texas-28th-congressional-district-race"

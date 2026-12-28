@@ -1,16 +1,16 @@
 # The congressional stock trading ban. Written 2026-12-28.
-# A House vote on the real ban is promised for January 2027. Once it has a date, set `deadline` and `urgent: true`,
+# The House vote is promised by January 30, 2027. Once it has a date, set `deadline` and `urgent: true`,
 # and swap in the new bill number here and in src/data/watchlist.yaml.
 
 title: "They passed a stock ban that lets them keep their stock"
 short: "banning members of Congress from owning and trading stocks"
 summary: >-
   In December the House voted to stop its own members from buying stocks, but not from keeping or selling the ones
-  they've got. A real ban is promised a vote in January. Make sure it's the real one.
+  they've got. The next speaker wants a new ban passed by January 30. Make sure it's the real one.
 bill:
   number: "Restore Trust in Government Act"
   name: "H.R. 6731 in the last Congress"
-  status: "It gets a new number when it's reintroduced. Hakeem Jeffries, set to be the next speaker, committed to a floor vote in January."
+  status: "It gets a new number when it's reintroduced. Hakeem Jeffries, set to be the next speaker, wants a stock ban through the House by January 30."
   url: "https://www.congress.gov/bill/119th-congress/house-bill/6731"
 checked: 2026-12-28
 order: 20
@@ -26,6 +26,14 @@ facts:
     source: magaziner
   - text: "Hakeem Jeffries committed to a floor vote on it in January."
     source: magaziner
+  - text: "Punchbowl News reports he told his leadership team he'll seek to pass a stock ban by January 30."
+    source: punchbowl
+  - text: "Will it make them sell? On December 2, Democrats reportedly hadn't settled that."
+    source: whales
+  - text: "A week later, Fortune reported that their plan would make members sell when their terms start. Hold them to it."
+    source: fortune
+  - text: "The House can't do this alone. The Senate has to pass the same bill, and then the president can sign it or veto it."
+    source: punchbowl
 
 magnets:
   issue:
@@ -38,6 +46,7 @@ magnets:
     - "Sell your individual stocks now. You don't need a law to do the right thing."
     - "Vote NO on any version that lets you keep the stock you already own."
     - "Make it cover the president, the vice president and the Supreme Court too."
+    - "Pass a real ban by January 30. No excuses, no loopholes."
   story:
     - "I can't afford {one-thing}, and you're trading stocks at work."
 
@@ -59,3 +68,18 @@ sources:
     publisher: "Office of Rep. Seth Magaziner"
     date: "November 30, 2026"
     url: "https://magaziner.house.gov/media/press-releases/magaziner-measure-fully-ban-stock-trading-congress-and-white-house-nearly"
+  - id: punchbowl
+    title: "House Dems and stock trading ban challenges"
+    publisher: "Punchbowl News"
+    date: "December 2, 2026"
+    url: "https://punchbowl.news/article/washington/house-dems-stock-trading-ban-challenges/"
+  - id: whales
+    title: "Jeffries Told His Leadership Team He Will Seek to Pass a Stock Trading Ban for Lawmakers by January 30, per Punchbowl"
+    publisher: "Unusual Whales"
+    date: "December 2, 2026"
+    url: "https://unusualwhales.com/news/jeffries-stock-trading-ban-lawmakers-january-30-punchbowl"
+  - id: fortune
+    title: "Democrats don't want to vote for a GOP stock trading ban because they want to make sure another Trump could never happen again"
+    publisher: "Fortune"
+    date: "December 9, 2026"
+    url: "https://fortune.com/2026/12/09/democrats-dont-want-to-vote-for-republican-stock-trading-ban-trump-corruption-nvidia/"
