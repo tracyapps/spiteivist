@@ -1,0 +1,196 @@
+{
+ "119-hjres-122": {
+  "number": "H.J.Res. 122",
+  "congress": 119,
+  "title": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
+  "sponsor": "Rep. Neguse, Joe [D-CO-2]",
+  "cosponsors": 118,
+  "introduced": "2025-09-17",
+  "last": {
+   "date": "2025-09-17",
+   "text": "Referred to the House Committee on the Judiciary."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122"
+ },
+ "119-sjres-78": {
+  "number": "S.J.Res. 78",
+  "congress": 119,
+  "title": "A joint resolution proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
+  "sponsor": "Sen. Schiff, Adam B. [D-CA]",
+  "cosponsors": 12,
+  "introduced": "2025-09-17",
+  "last": {
+   "date": "2025-09-17",
+   "text": "Read twice and referred to the Committee on the Judiciary."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78"
+ },
+ "119-hjres-54": {
+  "number": "H.J.Res. 54",
+  "congress": 119,
+  "title": "Proposing an amendment to the Constitution of the United States providing that the rights protected and extended by the Constitution are the rights of natural persons only.",
+  "sponsor": "Rep. Jayapal, Pramila [D-WA-7]",
+  "cosponsors": 82,
+  "introduced": "2025-02-12",
+  "last": {
+   "date": "2025-02-12",
+   "text": "Referred to the House Committee on the Judiciary."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/54"
+ },
+ "119-s-3991": {
+  "number": "S. 3991",
+  "congress": 119,
+  "title": "DISCLOSE Act of 2026",
+  "sponsor": "Sen. Whitehouse, Sheldon [D-RI]",
+  "cosponsors": 46,
+  "introduced": "2026-03-04",
+  "last": {
+   "date": "2026-03-04",
+   "text": "Read twice and referred to the Committee on Rules and Administration."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3991"
+ },
+ "119-hr-11235": {
+  "number": "H.R. 11235",
+  "congress": 119,
+  "title": "Stop Insider Trading Act",
+  "sponsor": "Rep. Steil, Bryan [R-WI-1]",
+  "cosponsors": 1,
+  "introduced": "2026-12-04",
+  "last": {
+   "date": "2026-12-10",
+   "text": "Received in the Senate."
+  },
+  "votes": [
+   "house-2026-346"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
+ },
+ "119-hr-11236": {
+  "number": "H.R. 11236",
+  "congress": 119,
+  "title": "Banning Congressional, Presidential and Judicial Stock Trading Act",
+  "sponsor": "Rep. Luna, Anna Paulina [R-FL-13]",
+  "cosponsors": 7,
+  "introduced": "2026-12-04",
+  "last": {
+   "date": "2026-12-09",
+   "text": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 242 - 177, 1 Present (Roll no. 345)."
+  },
+  "votes": [
+   "house-2026-345"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-bill/11236"
+ },
+ "119-hres-1690": {
+  "number": "H.Res. 1690",
+  "congress": 119,
+  "title": "Impeaching Donald John Trump for high crimes and misdemeanors in the House of Representatives.",
+  "sponsor": "Rep. Green, Al [D-TX-9]",
+  "cosponsors": 0,
+  "introduced": "2026-12-09",
+  "last": {
+   "date": "2026-12-09",
+   "text": "On motion to table Agreed to by the Yeas and Nays: 232 - 149, 44 Present (Roll no. 344)."
+  },
+  "votes": [
+   "house-2026-344"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1690"
+ },
+ "119-hres-1575": {
+  "number": "H.Res. 1575",
+  "congress": 119,
+  "title": "Impeaching Donald J. Trump, President of the United States, for high crimes and misdemeanors.",
+  "sponsor": "Rep. Cohen, Steve [D-TN-9]",
+  "cosponsors": 0,
+  "introduced": "2026-09-24",
+  "last": {
+   "date": "2026-09-24",
+   "text": "Referred to the House Committee on the Judiciary."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1575"
+ },
+ "119-hres-1486": {
+  "number": "H.Res. 1486",
+  "congress": 119,
+  "title": "Impeaching Donald John Trump, President of the United States, for high crimes and misdemeanors.",
+  "sponsor": "Rep. Green, Al [D-TX-9]",
+  "cosponsors": 0,
+  "introduced": "2026-08-24",
+  "last": {
+   "date": "2026-09-15",
+   "text": "Motion to reconsider laid on the table Agreed to without objection."
+  },
+  "votes": [
+   "house-2026-298"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1486"
+ },
+ "119-hres-939": {
+  "number": "H.Res. 939",
+  "congress": 119,
+  "title": "Impeaching Donald John Trump, President of the United States for high crimes and misdemeanors.",
+  "sponsor": "Rep. Green, Al [D-TX-9]",
+  "cosponsors": 2,
+  "introduced": "2025-12-10",
+  "last": {
+   "date": "2025-12-11",
+   "text": "Motion to reconsider laid on the table Agreed to without objection."
+  },
+  "votes": [
+   "house-2025-322"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/939"
+ },
+ "119-hres-1655": {
+  "number": "H.Res. 1655",
+  "congress": 119,
+  "title": "Impeaching Peter Brian Hegseth, Secretary of Defense, for high crimes and misdemeanors.",
+  "sponsor": "Rep. Massie, Thomas [R-KY-4]",
+  "cosponsors": 0,
+  "introduced": "2026-11-10",
+  "last": {
+   "date": "2026-11-10",
+   "text": "Motion to reconsider laid on the table Agreed to without objection."
+  },
+  "votes": [
+   "house-2026-317"
+  ],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1655"
+ },
+ "119-hres-1479": {
+  "number": "H.Res. 1479",
+  "congress": 119,
+  "title": "Impeaching Russell Thurlow Vought, Director of the Office of Management and Budget, for high crimes and misdemeanors.",
+  "sponsor": "Rep. Kamlager-Dove, Sydney [D-CA-37]",
+  "cosponsors": 2,
+  "introduced": "2026-08-06",
+  "last": {
+   "date": "2026-08-06",
+   "text": "Referred to the House Committee on the Judiciary."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1479"
+ },
+ "119-s-3050": {
+  "number": "S. 3050",
+  "congress": 119,
+  "title": "PAID OFF Act of 2025",
+  "sponsor": "Sen. Cornyn, John [R-TX]",
+  "cosponsors": 8,
+  "introduced": "2025-10-23",
+  "last": {
+   "date": "2026-07-27",
+   "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 500."
+  },
+  "votes": [],
+  "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3050"
+ }
+}
