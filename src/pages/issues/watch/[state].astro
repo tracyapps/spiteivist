@@ -47,8 +47,9 @@ const years = `${Number(moneyCycle) - 1} and ${moneyCycle}`;
               {p.money ? (
                 <>
                   <p>Took in <b>{dollars(p.money.raised)}</b> for their campaign in {years}{p.money.through && <> (counted through {day(p.money.through)})</>}. PACs gave <b>{share(p.money.pacs, p.money.raised)}</b> of it.</p>
-                  {p.money.outside && (
-                    <p>On top of that, outside groups spent <b>{dollars(p.money.outside.total)}</b> to get them elected. Biggest: {p.money.outside.top.map(g => `${g.name} (${dollars(g.total)})`).join('; ')}.</p>
+                  {/* some groups report a few dollars, like a share of one mailer. Under $1,000 isn't news. */}
+                  {p.money.outside && p.money.outside.total >= 1000 && (
+                    <p>On top of that, outside groups spent <b>{dollars(p.money.outside.total)}</b> backing them. Biggest: {p.money.outside.top.filter((g, i) => i === 0 || g.total >= 1000).map(g => `${g.name} (${dollars(g.total)})`).join('; ')}.</p>
                   )}
                   <p class="small"><a href={`https://www.fec.gov/data/candidate/${p.money.fec}/`} target="_blank" rel="noopener">Every dollar for {p.name} <span class="where">(fec.gov, opens a new tab)</span></a></p>
                 </>
