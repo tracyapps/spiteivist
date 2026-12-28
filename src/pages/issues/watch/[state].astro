@@ -1,0 +1,73 @@
+---
+/*
+  /issues/watch/<state>/ : one state's senators and representatives, on the record.
+  Votes, campaign money and stock trade reports come from the daily scan (scripts/watchdog.mjs).
+*/
+import Page from '../../../layouts/Page.astro';
+import Masthead from '../../../components/issues/Masthead.astro';
+import { states, members, recordOf, dollars, share, day, tradesYear, moneyCycle } from '../../../lib/watch';
+import site from '../../../data/site.json';
+import '../../../fonts/concrete.js';
+import '../../../fonts/fridge.js';
+import '../../../styles/issues.scss';
+
+export function getStaticPaths() {
+  return Object.entries(states).filter(([code]) => members.some(m => m.state === code))
+    .map(([code, name]) => ({ params: { state: code.toLowerCase() }, props: { code, name } }));
+}
+const { code, name } = Astro.props;
+// territories and DC send one person who can't vote on bills
+const NO_VOTE = ['DC', 'PR', 'GU', 'VI', 'AS', 'MP'];
+const people = members.filter(m => m.state === code).map(m => ({
+  ...m, ...recordOf(m.id),
+  seat: m.chamber === 'senate' ? 'Senator' : m.district ? `District ${m.district}` : NO_VOTE.includes(code) ? 'Delegate' : 'Whole state',
+}));
+const years = `${Number(moneyCycle) - 1} and ${moneyCycle}`;
+---
+<Page title={`${name}, on the record`} description={`How ${name}'s members of Congress voted on the bills we're watching, who paid for their campaigns, and who's filing stock trades.`}>
+  <a class="skip" href="#people">Skip to the people</a>
+  <main class="paper">
+    <div class="wrap">
+      <Masthead small />
+      <nav class="crumbs" aria-label="You are here"><a href="/issues/">Front page</a> <span aria-hidden="true">/</span> <a href="/issues/watch/">The Watchdog</a> <span aria-hidden="true">/</span> <span aria-current="page">{name}</span></nav>
+      <div id="people" tabindex="-1">
+        <h1 class="hed big">{name}, on the record</h1>
+        <p class="deck">These people work for you. Here's what they've been doing.</p>
+        <p><a class="btn" href="/magnetivism/">Write to them</a></p>
+        <ul class="reps">
+          {people.map(p => (
+            <li class="rep">
+              <h2>{p.name}</h2>
+              <p class="rep-seat">{p.seat}, {p.party}</p>
+              <h3>Votes</h3>
+              {p.votes.length > 0
+                ? <ul class="rep-votes">{p.votes.map(v => <li data-how={v.how}><b>{v.says}.</b> {v.what}. <a class="small" href={v.url} target="_blank" rel="noopener">{day(v.date)} <span class="sr">vote: {v.what} </span><span class="where">(official count, opens a new tab)</span></a></li>)}</ul>
+                : <p>No recorded votes from them yet on the bills we're watching.</p>}
+              <h3>Money</h3>
+              {p.money ? (
+                <>
+                  <p>Took in <b>{dollars(p.money.raised)}</b> for their campaign in {years}. PACs gave <b>{share(p.money.pacs, p.money.raised)}</b> of it.</p>
+                  {p.money.outside && (
+                    <p>On top of that, outside groups spent <b>{dollars(p.money.outside.total)}</b> to get them elected. Biggest: {p.money.outside.top.map(g => `${g.name} (${dollars(g.total)})`).join('; ')}.</p>
+                  )}
+                  <p class="small"><a href={`https://www.fec.gov/data/candidate/${p.money.fec}/`} target="_blank" rel="noopener">Every dollar for {p.name} <span class="where">(fec.gov, opens a new tab)</span></a></p>
+                </>
+              ) : <p>No campaign report for {years} matched to them.</p>}
+              <h3>Stock trades</h3>
+              {p.chamber === 'senate'
+                ? <p>The Senate makes you <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">look these up by hand <span class="where">(efdsearch.senate.gov, opens a new tab)</span></a>.</p>
+                : p.trades
+                  ? <p>Filed <b>{p.trades.count} stock trade {p.trades.count === 1 ? 'report' : 'reports'}</b> in {tradesYear}. <a href={p.trades.url} target="_blank" rel="noopener">Newest report from {p.name}, {day(p.trades.last)} <span class="where">(PDF, disclosures-clerk.house.gov, opens a new tab)</span></a></p>
+                  : <p>We found no stock trade reports from them in {tradesYear}.</p>}
+            </li>
+          ))}
+        </ul>
+        <p class="small">A stock trade report covers trades by the member, their spouse or their dependent children. Filing one is what the law requires. Trading while writing the rules is the problem.</p>
+      </div>
+      <footer class="paper-foot">
+        <p>From the official record: the House Clerk, the Senate and the Federal Election Commission. Spot something wrong? <button class="link-btn" type="button" data-ask="correction" data-about={`The Watchdog: ${name}`}>Send a correction.</button></p>
+      </footer>
+    </div>
+  </main>
+  <footer class="band site-foot"><div class="wrap">{site.footer[0]}</div></footer>
+</Page>

@@ -2,6 +2,7 @@
 # The scan is scripts/watchdog.mjs. GitHub runs it every day (.github/workflows/watchdog.yml). How it all works: docs/watchdog.md
 #
 # TOPICS   Each has `phrases`. When a new bill's title contains one, it goes in the "Watchdog" issue on GitHub for you to look at.
+#          Start a phrase with ^ to match only the beginning of a title.
 #          It does NOT go on the site by itself: nobody's bill gets our name next to it until a person adds it below.
 # BILLS    The ones on the page. `bill` is the Congress number, the kind, and the bill number, like "120 hr 1".
 #          Kinds: hr, s, hres, sres, hjres, sjres, hconres, sconres. Status and votes fill themselves in from the official record.
@@ -29,7 +30,7 @@ topics:
       - intended to influence elections
       - contributions and expenditures
       - rights protected by the constitution
-      - for the people act
+      - ^for the people act
       - freedom to vote act
 
   - id: stocks
@@ -111,7 +112,20 @@ bills:
     note: "Makes super PACs and dark-money groups name the donors who give more than $10,000."
     story: citizens-united
 
+  - bill: 119 hr 2352
+    topic: money-out
+    name: Abolish Super PACs Act
+    want: Bring it back and pass it
+    note: "Caps what anyone can give a super PAC at $5,000 a year. A super PAC runs on unlimited checks, so that ends them."
+    story: citizens-united
+
   # ---------- stock trading ----------
+  - bill: 119 hr 6731
+    topic: stocks
+    name: Restore Trust in Government Act
+    want: Bring it back and pass it
+    note: "The real ban: no owning or trading individual stocks for Congress, the president, the vice president, or their spouses and dependent kids."
+    story: stock-ban
   - bill: 119 hr 11235
     topic: stocks
     name: Stop Insider Trading Act
@@ -164,11 +178,37 @@ bills:
     story: impeachment
 
   # ---------- working for somebody else ----------
-  - bill: 119 s 3050
+  - bill: 119 s 2132
     topic: foreign
     name: CLEAR Path Act
-    want: Bring it back and pass it
-    note: "Bans former top officials from lobbying for governments like Russia and China."
+    want: Bring it back, and cover every government
+    note: "Bans former top officials from lobbying for a short list of governments, like Russia and China. The Senate passed it and the House never voted. The list should be all of them."
 
 # Plain words for what each side did. Votes not listed here still show, in the record's own words.
-votes: {}
+votes:
+  house-2026-344:
+    what: "Shelve impeaching Trump over the Iran war (H.Res. 1690)"
+    yea: "Voted to shelve impeachment"
+    nay: "Voted to keep impeachment alive"
+  house-2026-298:
+    what: "Shelve impeaching Trump (H.Res. 1486)"
+    yea: "Voted to shelve impeachment"
+    nay: "Voted to keep impeachment alive"
+  house-2025-322:
+    what: "Shelve impeaching Trump (H.Res. 939)"
+    yea: "Voted to shelve impeachment"
+    nay: "Voted to keep impeachment alive"
+  house-2026-317:
+    what: "Send Pete Hegseth's impeachment to a committee instead of voting on it (H.Res. 1655)"
+    yea: "Voted to bury it in committee"
+    nay: "Voted against burying it"
+  house-2026-346:
+    what: "The stock ban that lets them keep the stock they own (H.R. 11235)"
+    yea: "Voted for it"
+    nay: "Voted against it"
+    note: "Some voted no because it was too weak, and some because they didn't want a ban. Ask yours which."
+  house-2026-345:
+    what: "The tougher stock ban, which still didn't make them sell (H.R. 11236)"
+    yea: "Voted for it"
+    nay: "Voted against it"
+    note: "It got more yes votes than no votes, but this shortcut needed two-thirds."

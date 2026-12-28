@@ -9,7 +9,8 @@
     floor    what the House plans to vote on this week                     docs.house.gov
     trades   how many stock trade reports each House member filed          disclosures-clerk.house.gov
     agents   who just registered to work for a foreign government          efile.fara.gov
-    money    who paid for each member's campaign (Mondays, or --money)      api.open.fec.gov
+    money    how much each member's campaign took in, and from PACs (Mondays, or --money)   fec.gov (no key needed)
+    outside  super PACs and others that spent to elect them (same days)     api.open.fec.gov (needs DATA_GOV_KEY)
 
   It writes src/data/watch/*.json (don't edit those by hand) and watchdog-report.md (what to tell tapps; not committed).
   DATA_GOV_KEY is a free key from https://api.data.gov/signup/ . Without it, the shared DEMO_KEY works but runs out fast.
@@ -23,7 +24,7 @@ import { XMLParser } from 'fast-xml-parser';
 
 const DIR = 'src/data/watch/';
 const KEY = process.env.DATA_GOV_KEY || 'DEMO_KEY';
-const NOW = new Date();
+const NOW = process.env.WATCHDOG_DATE ? new Date(process.env.WATCHDOG_DATE) : new Date(); // set WATCHDOG_DATE to pretend it's another day
 const TODAY = NOW.toISOString().slice(0, 10);
 const DAY = 86400000;
 const doMoney = process.argv.includes('--money') || NOW.getUTCDay() === 1;
@@ -33,7 +34,8 @@ const load = (name, empty) => (existsSync(DIR + name) ? JSON.parse(readFileSync(
 const save = (name, data) => writeFileSync(DIR + name, JSON.stringify(data, null, 1) + '\n');
 const list = x => (x == null || x === '' ? [] : Array.isArray(x) ? x : [x]);
 const pause = ms => new Promise(r => setTimeout(r, ms));
-const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+/* a name as plain words with spaces around them, so "Lee" matches "Susie Lee" but not "Ashleen" */
+const words = s => ` ${String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’.]/g, '').replace(/[^a-z]+/g, ' ').trim()} `;
 const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', parseTagValue: false });
 
 async function get(url, as = 'text', headers = {}) {
@@ -46,6 +48,15 @@ async function get(url, as = 'text', headers = {}) {
   }
 }
 const gov = url => get(url, 'json', { 'X-Api-Key': KEY });
+
+/* a file from inside a zip */
+async function unzip(url, file) {
+  const dir = mkdtempSync(join(tmpdir(), 'watchdog-'));
+  try {
+    writeFileSync(join(dir, 'x.zip'), await get(url, 'bytes'));
+    return execFileSync('unzip', ['-p', join(dir, 'x.zip'), file], { maxBuffer: 2e8 }).toString('utf8').replace(/^\uFEFF/, '');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
 
 /* A Congress lasts two years and starts at noon on January 3rd of every odd year: the 119th ends as the 120th begins, January 3, 2027. */
 const congressOn = d => Math.floor((new Date(d.getTime() - 2 * DAY).getUTCFullYear() - 1789) / 2) + 1;
@@ -77,6 +88,7 @@ async function part(name, work) {
 /* ---------- 1. the bills on the list ---------- */
 await part('bills', async () => {
   const news = [];
+  const added = [];
   const problems = [];
   const wanted = new Set();
   for (const w of watch.bills || []) {
@@ -107,12 +119,14 @@ await part('bills', async () => {
     };
     const now = bills[id];
     for (const u of new Set(recorded)) await addVote(u, id, w).catch(e => problems.push(e.message));
-    if (old && (old.last.text !== now.last.text || old.last.date !== now.last.date))
+    if (!old) added.push(`${w.name}: the official title of [${now.number}](${now.url}) is "${now.title}"`);
+    else if ((old.last.text !== now.last.text || old.last.date !== now.last.date))
       news.push(`**${w.name}** ([${now.number}](${now.url})), ${now.last.date}: ${now.last.text}`);
   }
   for (const id of Object.keys(bills)) if (!wanted.has(id)) delete bills[id];
   save('bills.json', bills);
   say('Bills we watch: something happened', news);
+  say('Just added to the list (check it\'s the right bill)', added);
   if (problems.length) throw new Error(problems.join('; '));
 });
 
@@ -155,13 +169,14 @@ const lisToId = async () => Object.fromEntries((await everyone()).filter(p => p.
 
 /* ---------- 2. new bills, and anything that passed ---------- */
 let scanned = false;
-const matches = title => (watch.topics || []).filter(t => t.phrases.some(p => title.toLowerCase().includes(p.toLowerCase())));
+const matches = title => (watch.topics || []).filter(t => t.phrases.some(p => p.startsWith('^') ? title.toLowerCase().startsWith(p.slice(1).toLowerCase()) : title.toLowerCase().includes(p.toLowerCase())));
 await part('new bills', async () => {
   // look back a day further than last time: the record gets filled in late. The first look goes back a week.
   const from = new Date(state.scannedTo ? new Date(state.scannedTo).getTime() - DAY : NOW.getTime() - 7 * DAY);
   const stamp = d => d.toISOString().slice(0, 19) + 'Z';
   const listed = new Set((watch.bills || []).map(w => String(w.bill).trim().toLowerCase().replace(/\s+/g, '-')));
   const found = {};
+  const laws = [];
   const moved = [];
   // in the first two weeks of a new Congress, also finish reading the old one
   const which = [...new Set([CONGRESS, congressOn(from)])];
@@ -174,8 +189,9 @@ await part('new bills', async () => {
         if (!KINDS[kind]) continue;
         const line = `[${KINDS[kind]} ${b.number}](${billPage(b.congress, kind, b.number)}) ${b.title}`;
         const last = b.latestAction || {};
-        if (/became public law|passed (house|senate)|presented to president|vetoed|veto message/i.test(last.text || '') && last.actionDate >= from.toISOString().slice(0, 10) && state.flagged[id] !== last.text) {
-          moved.push(`${line}. ${last.actionDate}: ${last.text}`);
+        if (/became public law|passed\/agreed to|passed (house|senate)|on passage passed|pass(ed)? the bill|veto/i.test(last.text || '') && last.actionDate >= from.toISOString().slice(0, 10) && state.flagged[id] !== last.text) {
+          // skip the post offices and the coins
+          if (!/designate the facility|post office|commemorative coin|gold medal/i.test(b.title)) (/public law|veto/i.test(last.text) ? laws : moved).push(`${line} (${last.actionDate}: ${last.text})`);
           state.flagged[id] = last.text;
         }
         if (listed.has(id) || state.flagged[id]) continue;
@@ -188,7 +204,8 @@ await part('new bills', async () => {
     }
   }
   for (const t of watch.topics) say(`New bills that sound like "${t.label}"`, found[t.id] || []);
-  say('Everything that passed something', moved);
+  say('Became law, or got vetoed', laws);
+  say('Passed the House or the Senate', moved);
   // forget flags from Congresses that are long over
   for (const id of Object.keys(state.flagged)) if (Number(id.split('-')[0]) < CONGRESS - 1) delete state.flagged[id];
   scanned = true;
@@ -215,19 +232,14 @@ await part('House floor', async () => {
 await part('trade reports', async () => {
   // the first weeks of January have almost no filings, so keep showing last year until February
   const year = new Date(NOW.getTime() - 31 * DAY).getUTCFullYear();
-  const dir = mkdtempSync(join(tmpdir(), 'watchdog-'));
-  let doc;
-  try {
-    writeFileSync(join(dir, 'fd.zip'), await get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${year}FD.zip`, 'bytes'));
-    doc = xml.parse(execFileSync('unzip', ['-p', join(dir, 'fd.zip'), `${year}FD.xml`], { maxBuffer: 1e8 }).toString('utf8').replace(/^\uFEFF/, ''));
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  const doc = xml.parse(await unzip(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${year}FD.zip`, `${year}FD.xml`));
   const trades = {};
   const house = members.filter(m => m.chamber === 'house');
   for (const f of list(doc.FinancialDisclosure.Member)) {
     if (f.FilingType !== 'P') continue; // P = periodic transaction report
     const st = String(f.StateDst).slice(0, 2);
     // match by state and last name; if two members share both, the district decides
-    let who = house.filter(m => m.state === st && plain(m.name).includes(plain(f.Last)));
+    let who = house.filter(m => m.state === st && words(m.name).includes(words(f.Last).replace(/ (jr|sr|ii|iii|iv) $/, ' ')));
     if (who.length > 1) who = who.filter(m => Number(m.district) === Number(String(f.StateDst).slice(2)));
     if (who.length !== 1) continue; // a former member, or a name we can't be sure of
     const [mo, d, y] = f.FilingDate.split('/');
@@ -263,49 +275,54 @@ await part('foreign agents', async () => {
 });
 
 /* ---------- 6. campaign money ---------- */
+// FEC reports for a new two-year cycle don't say much until that July, so show the last full one until then
+const year = NOW.getUTCFullYear();
+const cycle = year % 2 === 0 ? year : NOW.getUTCMonth() < 7 ? year - 1 : year + 1;
+/* FEC candidate number -> member. Skips P numbers (runs for president). */
+const fecToId = async () => Object.fromEntries((await everyone()).flatMap(p => (p.id.fec || []).filter(id => /^[HS]/.test(id)).map(id => [id, p.id.bioguide])));
+
 if (doMoney) await part('campaign money', async () => {
-  // FEC reports for a new two-year cycle don't say much until that July, so show the last full one until then
-  const y = NOW.getUTCFullYear();
-  const cycle = y % 2 === 0 ? y : NOW.getUTCMonth() < 7 ? y - 1 : y + 1;
-  const fecIds = {};
-  for (const p of await everyone()) {
-    const letter = p.terms.at(-1).type === 'sen' ? 'S' : 'H';
-    for (const id of p.id.fec || []) if (id.startsWith(letter)) fecIds[id] = p.id.bioguide;
-  }
-  const ids = Object.keys(fecIds);
+  const who = await fecToId();
+  const yy = String(cycle).slice(2);
+  // the FEC's "all candidates" file: https://www.fec.gov/campaign-finance-data/all-candidates-file-description
+  const rows = (await unzip(`https://www.fec.gov/files/bulk-downloads/${cycle}/weball${yy}.zip`, `weball${yy}.txt`)).split('\n').map(l => l.trim().split('|'));
   const money = {};
-  const ask = async (path, group, each) => {
-    for (let page = 1; ; page++) {
-      const q = group.map(i => `candidate_id=${i}`).join('&');
-      const r = await gov(`https://api.open.fec.gov/v1${path}?${q}&cycle=${cycle}&per_page=100&page=${page}`);
-      r.results.forEach(each);
-      if (page >= (r.pagination?.pages || 1)) break;
-    }
-  };
-  for (let i = 0; i < ids.length; i += 90) {
-    await ask('/candidates/totals/', ids.slice(i, i + 90), r => {
-      const id = fecIds[r.candidate_id];
-      if (!id || !(r.receipts > 0) || (money[id] && money[id].raised > r.receipts)) return;
-      money[id] = { fec: r.candidate_id, raised: Math.round(r.receipts), pacs: Math.round(r.other_political_committee_contributions || 0), small: Math.round(r.individual_unitemized_contributions || 0) };
-    });
+  for (const r of rows) {
+    const id = who[r[0]];
+    const raised = Math.round(Number(r[5]) - Number(r[6])); // receipts, minus money moved between their own committees
+    if (!id || !(raised > 0) || money[id]?.raised > raised) continue;
+    const [m, d, y] = (r[27] || '').split('/');
+    money[id] = { fec: r[0], raised, pacs: Math.round(Number(r[25])), through: y && `${y}-${m}-${d}` };
   }
   if (Object.keys(money).length < 300) throw new Error(`only ${Object.keys(money).length} members came back, so the old numbers were kept`);
+  if (people.moneyCycle === cycle) for (const [id, m] of Object.entries(money)) if (people.money[id]?.outside) m.outside = people.money[id].outside;
   Object.assign(people, { money, moneyCycle: cycle });
-  // outside groups (super PACs and friends) that spent to elect them. A nice-to-have: keep the rest if it fails.
-  try {
-    const outside = {};
-    for (let i = 0; i < ids.length; i += 90) {
-      await ask('/schedules/schedule_e/by_candidate/', ids.slice(i, i + 90), r => {
-        const id = fecIds[r.candidate_id];
-        if (id && r.support_oppose_indicator === 'S') (outside[id] ??= []).push({ name: r.committee_name, id: r.committee_id, total: Math.round(r.total) });
-      });
+});
+
+/* outside groups (super PACs and friends) that spent to elect them */
+if (doMoney) await part('outside spending', async () => {
+  const who = await fecToId();
+  const ids = Object.keys(who);
+  const outside = {};
+  let asked = 0;
+  for (let i = 0; i < ids.length; i += 90) {
+    for (let page = 1; ; page++) {
+      const r = await gov(`https://api.open.fec.gov/v1/schedules/schedule_e/by_candidate/?${ids.slice(i, i + 90).map(c => `candidate_id=${c}`).join('&')}&cycle=${cycle}&support_oppose=S&per_page=100&page=${page}`)
+        .catch(e => { throw new Error(`${e.message}, after ${asked} questions${KEY === 'DEMO_KEY' ? '. It needs the free DATA_GOV_KEY' : ''}`); });
+      asked++;
+      for (const x of r.results) {
+        const id = who[x.candidate_id];
+        if (id && x.support_oppose_indicator === 'S' && x.total > 0) (outside[id] ??= []).push({ name: x.committee_name, total: Math.round(x.total) });
+      }
+      if (page >= (r.pagination?.pages || 1)) break;
     }
-    for (const [id, groups] of Object.entries(outside)) {
-      if (!money[id]) continue;
-      groups.sort((a, b) => b.total - a.total);
-      money[id].outside = { total: groups.reduce((s, g) => s + g.total, 0), top: groups.slice(0, 3) };
-    }
-  } catch (e) { troubles.push(`outside spending: ${e.message}`); console.log(`TROUBLE  outside spending: ${e.message}`); }
+  }
+  for (const m of Object.values(people.money)) delete m.outside;
+  for (const [id, groups] of Object.entries(outside)) {
+    if (!people.money[id]) continue;
+    groups.sort((a, b) => b.total - a.total);
+    people.money[id].outside = { total: groups.reduce((sum, g) => sum + g.total, 0), top: groups.slice(0, 3) };
+  }
 });
 
 /* ---------- save, and write it up ---------- */
