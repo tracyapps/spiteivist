@@ -57,6 +57,11 @@
       "words": "issues bills news newspaper act action vote time sensitive"
     },
     {
+      "label": "The Watchdog: your reps on the record",
+      "page": "/issues/watch/",
+      "words": "watchdog votes voted congress reps representative senator bills stocks trades pacs money impeachment corruption record"
+    },
+    {
       "label": "Tell us about a helper",
       "page": "/helpers/add/",
       "words": "add suggest submit new helper"
