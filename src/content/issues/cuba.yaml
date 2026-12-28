@@ -1,0 +1,107 @@
+# The bombing of Cuba. Written 2026-12-28, the day it started. MOVING FAST: re-check before every edit.
+# The board and Cuba's own page (people, history, who gets paid) are in src/content/not-a-game/cuba.yaml.
+# When the new war powers resolution is filed (after January 3), put its number in `bill` here and in src/data/watchlist.yaml.
+
+title: "They bombed Cuba at 2 a.m. and nobody asked you"
+short: "the bombing of Cuba"
+summary: >-
+  On December 28, US jets dropped 32 bombs on Havana's port. Congress didn't vote on it. The same Congress had a
+  chance to stop this in April and threw the question out. Votes to end it are coming once the new Congress
+  starts January 3, and most of the country is already against this war.
+bill:
+  number: "War powers resolution on Cuba"
+  status: "Not filed yet. Senate Democrats say they'll file one, and Sen. Tim Kaine expects votes once the new Congress starts January 3. The last House version, H.Con.Res. 106, never got a vote and dies that day."
+  url: "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"
+urgent: true
+urgentNote: "The bombing started December 28. Votes to stop it could come soon after January 3."
+checked: 2026-12-28
+order: 1
+
+facts:
+  - text: "The strikes started around 2 a.m. Eastern on December 28. Trump says 32 guided bombs were dropped, by F-35 jets, on a site at Havana's port."
+    source: cbs
+  - text: "About 6,000 people live near the shipyard that was hit. Cuba's government says one person was injured."
+    source: ap
+  - text: "Only Congress can declare war. It says so in Article I of the Constitution."
+    source: constitution
+  - text: "Asked about keeping it limited, Trump said: \"We may go all the way.\""
+    source: cbslive
+  - text: "On April 28, the Senate voted 51 to 47 to throw out a resolution that would have pulled US forces out of hostilities against Cuba."
+    source: senate
+  - text: "In a May poll, 64% of people opposed a war with Cuba. 15% supported one."
+    source: poll
+  - text: "This year's US fuel blockade was already killing people. The UN's human rights office says infant mortality in Cuba has doubled."
+    source: un
+  - text: "Congress can also stop paying for it. It controls the money."
+    source: constitution
+
+magnets:
+  issue:
+    - text: "On December 28, our military dropped 32 bombs on Havana. You didn't vote on it, and neither did anyone else in Congress."
+      source: cbs
+    - text: "The Constitution gives you the power to declare war. Not him. You."
+      source: constitution
+    - text: "64% of us oppose a war with Cuba. 15% support it. Who are you representing?"
+      source: poll
+    - text: "This is not a game. About 6,000 people live next to what we bombed."
+      source: ap
+    - text: "Babies in Cuba are dying at twice the rate they were, and our blockade is part of why."
+      source: un
+  ask:
+    - "Vote YES on a war powers resolution to end the attack on Cuba."
+    - "Not one more dollar for bombing Cuba. Cut off the money."
+    - "Put Rubio and Hegseth under oath, in public."
+    - "End the fuel blockade. Let the oil and the medicine in."
+    - "Say it out loud, today, on the record: no war with Cuba."
+  story:
+    - "I'm Cuban, or I love someone who is. Here's what I need you to know: {your-story}"
+    - "I served, or someone I love did. Here's what war cost us: {your-story}"
+
+context:
+  - kind: article
+    title: "Awoken by the sounds of explosions, Cubans fear what will come next after US attack on Havana"
+    by: "Associated Press, via VINnews"
+    url: "https://vinnews.com/2026/12/28/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana/"
+    says: "Reporters talk to people in the neighborhoods by the port the morning after. A teacher asks, \"Why? What did we do to deserve this?\""
+  - kind: article
+    title: "US Congress reacts to Trump's military attack on Cuba"
+    by: "Al Jazeera"
+    url: "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba"
+    says: "Who in Congress is for it, who's against it, and who's calling it illegal."
+
+sources:
+  - id: cbs
+    title: "U.S. military launches strikes against Cuba following weeks of anticipated action"
+    publisher: "CBS News"
+    date: "December 28, 2026"
+    url: "https://www.cbsnews.com/news/cuba-us-military-strikes/"
+  - id: cbslive
+    title: "Cuba live updates: Trump claims \"new and deadly threat\" led to U.S. strikes"
+    publisher: "CBS News"
+    date: "December 28, 2026"
+    url: "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"
+  - id: ap
+    title: "Awoken by the sounds of explosions, Cubans fear what will come next after US attack on Havana"
+    publisher: "Associated Press, via VINnews"
+    date: "December 28, 2026"
+    url: "https://vinnews.com/2026/12/28/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana/"
+  - id: senate
+    title: "Roll call vote 108, on S.J.Res. 124"
+    publisher: "U.S. Senate"
+    date: "April 28, 2026"
+    url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00108.htm"
+  - id: poll
+    title: "Americans oppose US war with Cuba by 64 to 15, new YouGov poll finds"
+    publisher: "Center for Economic and Policy Research"
+    date: "May 6, 2026"
+    url: "https://cepr.net/newsroom/americans-oppose-us-war-with-cuba-by-64-to-15-new-yougov-poll-finds/"
+  - id: un
+    title: "Children are dying as US sanctions push Cuba to the brink, warns UN human rights chief"
+    publisher: "UN News"
+    date: "June 8, 2026"
+    url: "https://news.un.org/en/story/2026/06/1167671"
+  - id: constitution
+    title: "Constitution of the United States, Article I, Sections 8 and 9"
+    publisher: "National Archives"
+    date: "1787"
+    url: "https://www.archives.gov/founding-docs/constitution-transcript"

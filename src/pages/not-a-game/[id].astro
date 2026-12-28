@@ -1,0 +1,107 @@
+---
+/*
+  /not-a-game/<place>/ : one place, from src/content/not-a-game/<place>.yaml.
+  No toys on this page except the one piece at the top, tipped over.
+*/
+import Page from '../../layouts/Page.astro';
+import Src from '../../components/not-a-game/Src.astro';
+import ContextCard from '../../components/issues/ContextCard.astro';
+import { places, piece, DID } from '../../lib/board';
+import { liveIssues, sayDate } from '../../lib/magnets';
+import site from '../../data/site.json';
+import '../../fonts/not-a-game.js';
+import '../../styles/not-a-game.scss';
+
+export async function getStaticPaths() {
+  const list = await places();
+  return list.map((p, n) => ({ params: { id: p.id }, props: { p, prev: list[n - 1], next: list[n + 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const d = p.data;
+const story = (await liveIssues()).find(i => i.id === d.story);
+const about = `Not a Game: ${d.name}`;
+---
+<Page title={`${d.name}: Not a Game`} description={d.line}>
+  <a class="skip" href="#place">Skip to {d.name}</a>
+  <main class="game">
+    <header class="lid small">
+      <nav aria-label="You are here"><a href="/not-a-game/">This is not a game</a> <span aria-hidden="true">/</span> <span aria-current="page">{d.name}</span></nav>
+      <div class="lid-row">
+        <h1 id="place" tabindex="-1">{d.name}</h1>
+        <span class="toy tipped" data-did={d.did} set:html={piece(d.piece)} />
+      </div>
+      <p class="deck">{d.line}</p>
+      <p class="lid-when"><b>{d.when}.</b> {DID[d.did]}</p>
+    </header>
+    <div class="record">
+      <section class="under" aria-labelledby="under-h">
+        <h2 id="under-h">Under this piece</h2>
+        <ul class="people">{d.people.map(l => <li>{l.text} <Src id={l.source} sources={d.sources} /></li>)}</ul>
+        <p class="toll"><b>The count:</b> {d.toll.text} <Src id={d.toll.source} sources={d.sources} /></p>
+      </section>
+
+      {d.voices.length > 0 && (
+        <section aria-labelledby="voices-h">
+          <h2 id="voices-h">In their words</h2>
+          <div class="voices">
+            {d.voices.map(v => <figure><blockquote><p>“{v.quote}”</p></blockquote><figcaption>{v.who} <Src id={v.source} sources={d.sources} /></figcaption></figure>)}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="facts-h">
+        <h2 id="facts-h">What they said, and what happened</h2>
+        <p class="said"><b>The official story:</b> {d.said.text} <Src id={d.said.source} sources={d.sources} /></p>
+        <ul class="plain-list">{d.facts.map(l => <li>{l.text} <Src id={l.source} sources={d.sources} /></li>)}</ul>
+      </section>
+
+      <section class="yours" aria-labelledby="move-h">
+        <h2 id="move-h">Your move</h2>
+        <p class="acts">
+          {story ? <a class="btn big" href={`/magnetivism/?issue=${story.id}`}>Write to Congress about {d.name}</a> : <a class="btn big" href="/magnetivism/">Write to Congress about it</a>}
+          {story && <a class="btn plain" href={`/issues/${story.id}/`}>Read the story in The Issue</a>}
+          <a class="btn plain" href="/issues/watch/">See how your people voted</a>
+        </p>
+      </section>
+
+      {d.paid.length > 0 && (
+        <section aria-labelledby="paid-h">
+          <h2 id="paid-h">Who gets paid</h2>
+          <ul class="plain-list">{d.paid.map(l => <li>{l.text} <Src id={l.source} sources={d.sources} /></li>)}</ul>
+        </section>
+      )}
+
+      <section id="before" aria-labelledby="before-h">
+        <h2 id="before-h">Before this year</h2>
+        {d.history.length > 0 && (
+          <ol class="moves">{d.history.map(h => <li><p class="move-when">{h.year}</p><p>{h.text} <Src id={h.source} sources={d.sources} /></p></li>)}</ol>
+        )}
+        <p>{d.history.length > 0 ? 'There’s a lot more than this.' : 'We haven’t written this part yet.'} If you know this history, or you or your family lived it, help us tell it right. Leave out anything that could put you in danger. Nothing gets published until you’ve said yes to it.</p>
+        <p class="acts">
+          <button class="btn" type="button" data-ask="other" data-about={`${about}, what I lived through`}>Tell us what you lived through</button>
+          <button class="btn plain" type="button" data-ask="help" data-about={`${about}, history`}>Help with the history</button>
+        </p>
+      </section>
+
+      {d.context.length > 0 && (
+        <section aria-labelledby="ctx-h">
+          <h2 id="ctx-h">Watch and read</h2>
+          <div class="ctx-list">{d.context.map(c => <ContextCard card={c} />)}</div>
+        </section>
+      )}
+
+      <section id="sources" class="sources" aria-labelledby="src-h">
+        <h2 id="src-h">Sources</h2>
+        <ol>{d.sources.map(s => <li id={`source-${s.id}`}><a href={s.url} target="_blank" rel="noopener">{s.title}</a>, {s.publisher}, {s.date} <span class="where">({new URL(s.url).hostname.replace(/^www\./, '')}, opens a new tab)</span></li>)}</ol>
+        <p>Checked {sayDate(d.checked)}. <button class="link-btn" type="button" data-ask="correction" data-about={about}>Tell us what's wrong or missing.</button></p>
+      </section>
+
+      <nav class="next" aria-label="Other places">
+        {prev && <a href={`/not-a-game/${prev.id}/`}>Before: {prev.data.name}</a>}
+        <a href="/not-a-game/">Back to the board</a>
+        {next && <a href={`/not-a-game/${next.id}/`}>Next: {next.data.name}</a>}
+      </nav>
+    </div>
+  </main>
+  <footer class="game-foot">{site.footer[0]}</footer>
+</Page>

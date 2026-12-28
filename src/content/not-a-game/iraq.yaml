@@ -1,0 +1,31 @@
+name: "Iraq"
+did: bombed
+piece: jet
+since: 2026-03-01
+when: "March and July"
+at: [43.7, 33]
+stands: [46, 46]
+scorch: ["Iraq"]
+line: "Twenty-three years after the invasion, we're bombing it again. Its own government says stop."
+checked: 2026-12-28
+
+toll: { text: "At least 20 fighters killed and 32 wounded on July 28 and 29, says the militia network that was hit.", source: yahoo }
+said: { text: "Payback for more than 30 drone attacks in three days by militias tied to Iran.", source: examiner }
+
+facts:
+  - { text: "US forces struck Iran-aligned militias in Iraq in March, during the Iran war.", source: military }
+  - { text: "Overnight into July 29, the US struck again, together with Saudi Arabia. The militias are officially part of Iraq's security forces.", source: national }
+  - { text: "Iraq's presidency called it \"a blatant violation of the country's sovereignty.\"", source: yahoo }
+
+people:
+  - { text: "One armed group says the July strikes hit a convoy of pilgrims on their way to Karbala. Nobody independent has confirmed it, or ruled it out.", source: yahoo }
+
+history:
+  - { year: "2003 to 2023", text: "The US invades Iraq over weapons that weren't there. In the 20 years after, between 550,000 and 580,000 people are killed in Iraq and Syria.", source: costs }
+
+sources:
+  - { id: yahoo, title: "Iraq condemns US-Saudi airstrikes on its territory", publisher: "Yahoo News", date: "July 29, 2026", url: "https://www.yahoo.com/news/world/articles/iraq-condemns-us-saudi-airstrikes-193409005.html" }
+  - { id: examiner, title: "Where the US military carried out strikes in 2026", publisher: "Washington Examiner", date: "December 22, 2026", url: "https://www.washingtonexaminer.com/pentagon-posture/4833671/us-military-campaigns-2026-somalia-iran-venezuela-caribbean/" }
+  - { id: military, title: "Trump Ordered Strikes in 8 Countries in 2026, More Than Obama's Peak of 7", publisher: "Military.com", date: "December 28, 2026", url: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7" }
+  - { id: national, title: "At least 20 Iran-backed militia fighters killed in US-Saudi strikes on Iraq", publisher: "The National", date: "July 29, 2026", url: "https://www.thenationalnews.com/news/mena/2026/07/29/at-least-10-iran-backed-militia-fighters-killed-in-us-saudi-strikes-on-iraq/" }
+  - { id: costs, title: "Blood and Treasure: 20 Years of War in Iraq and Syria", publisher: "Costs of War, Brown University", date: "March 15, 2023", url: "https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria" }

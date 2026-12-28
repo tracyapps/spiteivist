@@ -1,0 +1,25 @@
+name: "Boats at sea"
+did: sea
+piece: ship
+since: 2026-01-01
+when: "All year"
+at: [-101, 11]
+stands: [-109, 5]
+line: "They blow up boats and call the dead \"narco-terrorists.\" They haven't shown us any proof."
+checked: 2026-12-28
+
+toll: { text: "130 people killed in 40 strikes in 2026, says the military.", source: examiner }
+said: { text: "That every boat was running drugs.", source: commondreams }
+
+facts:
+  - { text: "The strikes are in the Caribbean and the eastern Pacific. Just Security counts 79 of them since September 2025, and 262 people killed.", source: justsecurity }
+  - { text: "The administration has never presented evidence that the boats carried drugs.", source: commondreams }
+  - { text: "When crews were captured instead of killed, courts let them go: nearly 200 people from eight boats, for lack of evidence, the New York Times found.", source: commondreams }
+
+people:
+  - { text: "23 of the 262 were never found. The military announces every strike, and never says who was on the boat. If you know one of them, tell us who they were.", source: justsecurity }
+
+sources:
+  - { id: examiner, title: "Where the US military carried out strikes in 2026", publisher: "Washington Examiner", date: "December 22, 2026", url: "https://www.washingtonexaminer.com/pentagon-posture/4833671/us-military-campaigns-2026-somalia-iran-venezuela-caribbean/" }
+  - { id: commondreams, title: "Death Toll of Trump-Hegseth Murder Spree Tops 250 as Two More Killed in Eastern Pacific", publisher: "Common Dreams", date: "December 11, 2026", url: "https://www.commondreams.org/news/boat-strike-deaths-250" }
+  - { id: justsecurity, title: "Timeline of Boat Strikes and Related Actions", publisher: "Just Security", date: "December 23, 2026", url: "https://www.justsecurity.org/124002/timeline-vessel-strikes-related-actions/" }

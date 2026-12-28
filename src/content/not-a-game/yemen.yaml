@@ -1,0 +1,29 @@
+name: "Yemen"
+did: denied
+piece: drone
+since: 2026-01-11
+when: "January"
+at: [46.5, 15.5]
+stands: [60, 13]
+scorch: ["Yemen"]
+line: "Three strikes reported in January. Ask who did it, and nobody knows a thing."
+checked: 2026-12-28
+
+toll: { text: "Two people on a motorcycle reported killed in Marib on January 11. No count published for the other two strikes.", source: justsecurity }
+said: { text: "Nothing. A US defense official said there have been no deliberate strikes since May 2025.", source: justsecurity }
+
+facts:
+  - { text: "Strikes were reported on January 11 and 25 in Marib, and January 29 in al-Mahra.", source: justsecurity }
+  - { text: "The US hasn't confirmed a strike on al Qaeda in Yemen since 2020. New America, which tracks them, keeps finding reports of more.", source: justsecurity }
+
+people:
+  - { text: "The two people on the motorcycle were reported to be senior al Qaeda figures. The reports didn't name them.", source: justsecurity }
+
+history:
+  - { year: "2009", text: "A missile hits al-Majalah. Amnesty says 41 local people are killed, 21 of them children. Yemen says it did it. The missile parts are American.", source: amnesty }
+  - { year: "2025", text: "From March to May, the US bombs the Houthis for weeks. It costs more than $1 billion.", source: cfr }
+
+sources:
+  - { id: justsecurity, title: "Is the U.S. Conducting Air Strikes Against Al Qaeda in Yemen?", publisher: "Just Security", date: "February 12, 2026", url: "https://www.justsecurity.org/129392/us-airstrikes-alqaeda-yemen/" }
+  - { id: amnesty, title: "Yemen: Images of missile and cluster munitions point to US role in fatal attack", publisher: "Amnesty International", date: "June 7, 2010", url: "https://www.amnesty.org/en/latest/news/2010/06/yemen-images-missile-and-cluster-munitions-point-us-role-fatal-attack/" }
+  - { id: cfr, title: "A Guide to Trump's Second-Term Military Strikes and Actions", publisher: "Council on Foreign Relations", date: "March 3, 2026", url: "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions" }

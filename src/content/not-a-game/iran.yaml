@@ -1,0 +1,53 @@
+name: "Iran"
+did: bombed
+piece: jet
+since: 2026-02-28
+when: "Since February 28"
+at: [53.5, 32.5]
+stands: [62, 41]
+scorch: ["Iran"]
+line: "The biggest one. A whole war Congress never authorized. Then both the House and the Senate voted to pull out, and it kept going."
+checked: 2026-12-28
+
+toll: { text: "At least 1,701 civilians killed in the first 40 days, 254 of them children, by the count of the Iranian human rights group HRANA. Iran's health ministry says 2,362. US and Israeli strikes are counted together.", source: niac }
+said: { text: "Trump said Iran posed a direct threat to \"core [U.S.] national security interests.\" The goals: wreck its missiles and navy, and stop it from getting a nuclear weapon.", source: cfr }
+
+facts:
+  - { text: "The US and Israel attacked together on February 28, two days after the latest round of peace talks.", source: outlook }
+  - { text: "The US reports hitting more than 13,000 targets.", source: niac }
+  - { text: "A ceasefire came in April and a deal in June.", source: cfrtracker }
+  - { text: "The strikes started again on July 7.", source: globalsecurity }
+  - { text: "There's still no peace settlement.", source: outlook }
+  - { text: "Congress never authorized it.", source: cip }
+  - { text: "In June, both the House and the Senate voted to pull out of it.", source: sludge }
+  - { text: "The House has passed that at least four times now. It hasn't stopped him.", source: votes }
+  - { text: "At least 18 US service members had been killed by mid-September, by Congress's own researchers' count.", source: outlook }
+
+people:
+  - { text: "The kids at a primary school in Minab. 156 people were killed on the first morning, 120 of them children.", source: niac }
+  - { text: "UN-backed investigators found it was hit by US Tomahawk missiles, that the school building was \"the intended point of impact,\" and that there are reasonable grounds to call it a war crime. The Pentagon hasn't released its own investigation.", source: npr }
+  - { text: "22 people at a sports complex and in the homes around it in Lamerd. The same investigators found US missiles hit there too. The US military denies it.", source: npr }
+
+paid:
+  - { text: "Lockheed Martin, RTX, Boeing and the rest: $25.4 billion in munitions contracts in the war's first 110 days. The usual for those dates is $9.2 billion.", source: cip }
+  - { text: "93.7% of that money was handed out with no competition.", source: cip }
+  - { text: "Lockheed then got two more awards, together worth up to $89 billion, before anyone had agreed on a price.", source: cip }
+  - { text: "Palantir, whose software helps pick targets, had $834 million in contract money set aside in those 110 days. That's about six times its usual.", source: cip }
+
+history:
+  - { year: "1953", text: "The CIA helps overthrow Mohammad Mosaddeq, Iran's elected prime minister. It takes 60 years for the agency to admit it.", source: coup }
+  - { year: "1988", text: "The USS Vincennes shoots down Iran Air Flight 655. All 290 people on board are killed, 66 of them children. The captain later gets a medal.", source: flight }
+  - { year: "2025", text: "In June, the US bombs three nuclear sites at Fordow, Natanz and Isfahan.", source: cfr }
+
+sources:
+  - { id: niac, title: "Civilian casualties in the 2026 war on Iran", publisher: "National Iranian American Council", date: "July 2026", url: "https://niacouncil.org/wp-content/uploads/2026/07/Civiliancasualties_Niacreport.pdf" }
+  - { id: cfr, title: "A Guide to Trump's Second-Term Military Strikes and Actions", publisher: "Council on Foreign Relations", date: "March 3, 2026", url: "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions" }
+  - { id: cfrtracker, title: "Conflict With Iran", publisher: "Council on Foreign Relations", date: "December 2026", url: "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran" }
+  - { id: outlook, title: "Year Ender 2026: the Iran war", publisher: "Outlook India", date: "December 26, 2026", url: "https://www.outlookindia.com/international/iran-war-2026-us-israel-strikes-strait-hormuz-global-impact" }
+  - { id: globalsecurity, title: "Iran War 2026 daily update", publisher: "GlobalSecurity.org", date: "October 1, 2026", url: "https://www.globalsecurity.org/military/ops/iran-war-oprep.htm" }
+  - { id: cip, title: "Who Is Profiting from the War on Iran?", publisher: "Center for International Policy", date: "December 17, 2026", url: "https://internationalpolicy.org/publications/who-is-profiting-from-the-war-on-iran/" }
+  - { id: votes, title: "Top Democrats Respond to Trump's Cuba Attack by Arguing About Procedure", publisher: "The Intercept", date: "December 28, 2026", url: "https://theintercept.com/2026/12/28/trump-cuba-airstrikes-democrats-congress/" }
+  - { id: sludge, title: "Trump's $88B Iran War Supplemental Would Reward the Contractors Funding His Fourth of July Bash", publisher: "Sludge", date: "June 26, 2026", url: "https://readsludge.com/2026/06/26/trumps-88b-iran-war-supplemental-would-reward-the-contractors-funding-his-fourth-of-july-bash/" }
+  - { id: npr, title: "U.N.-backed experts cite possible U.S. war crimes in Iran, including a school attack", publisher: "NPR", date: "September 17, 2026", url: "https://www.npr.org/2026/09/17/nx-s1-5972934/us-iran-war-un-report-alleged-war-crimes" }
+  - { id: coup, title: "CIA Confirms Role in 1953 Iran Coup", publisher: "National Security Archive", date: "August 19, 2013", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/" }
+  - { id: flight, title: "Plane crash may be grim echo of U.S. downing of Iran flight in 1988", publisher: "PBS NewsHour", date: "January 2020", url: "https://www.pbs.org/newshour/world/plane-crash-may-be-grim-echo-of-u-s-downing-of-iran-flight-in-1988" }

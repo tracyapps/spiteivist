@@ -56,6 +56,21 @@ topics:
       - impeach
       - high crimes and misdemeanors
 
+  - id: war-powers
+    label: War without a vote
+    why: "Only Congress can declare war. It hasn't since 1942, and the bombs keep falling. These are the votes to stop them."
+    phrases:
+      - war powers resolution
+      - from hostilities
+      - unauthorized hostilities
+      - authorization for use of military force
+      - authorizations for use of military force
+      - declaration of war
+      - against cuba
+      - war with cuba
+      - against iran
+      - war with iran
+
   - id: foreign
     label: Working for somebody else
     why: "Lobbying for foreign governments, foreign money in our elections, and the revolving door between the two."
@@ -177,6 +192,38 @@ bills:
     note: "Rep. Sydney Kamlager-Dove's resolution."
     story: impeachment
 
+  # ---------- war powers ----------
+  - bill: 119 hconres 106
+    topic: war-powers
+    name: Get US forces out of hostilities against Cuba
+    want: Bring it back and vote yes
+    note: "Filed in May, seven months before the bombs. The House never voted on it."
+    story: cuba
+  - bill: 119 sjres 124
+    topic: war-powers
+    name: Get US forces out of hostilities against Cuba (Senate)
+    want: Bring it back and vote yes
+    note: "The Senate could have settled this in April. It voted 51 to 47 to throw it out."
+    story: cuba
+  - bill: 119 hconres 86
+    topic: war-powers
+    name: End the war on Iran
+    want: They passed it. Make him obey it
+    note: "The House and the Senate both voted to pull US forces out of hostilities with Iran."
+    story: impeachment
+  - bill: 119 hconres 89
+    topic: war-powers
+    name: End the war on Iran, the July try
+    want: Bring it back and vote yes
+    note: "The House passed it. In September the Senate voted it down by one vote, 49 to 50."
+    story: impeachment
+  - bill: 119 hconres 126
+    topic: war-powers
+    name: End the war on Iran, the December try
+    want: Bring it back and vote yes
+    note: "The House passed it on December 10. It dies on January 3 unless the Senate votes on it."
+    story: impeachment
+
   # ---------- working for somebody else ----------
   - bill: 119 s 2132
     topic: foreign
@@ -212,3 +259,23 @@ votes:
     yea: "Voted for it"
     nay: "Voted against it"
     note: "It got more yes votes than no votes, but this shortcut needed two-thirds."
+  senate-2026-108:
+    what: "Getting out of hostilities against Cuba, before the bombing (S.J.Res. 124)"
+    yea: "Voted to throw it out"
+    nay: "Voted to keep it alive"
+  house-2026-199:
+    what: "Ending the war on Iran, June 2026 (H.Con.Res. 86)"
+    yea: "Voted to end the war"
+    nay: "Voted to keep the war going"
+  senate-2026-184:
+    what: "Ending the war on Iran, June 2026 (H.Con.Res. 86)"
+    yea: "Voted to end the war"
+    nay: "Voted to keep the war going"
+  house-2026-282:
+    what: "Ending the war on Iran, July 2026 (H.Con.Res. 89)"
+    yea: "Voted to end the war"
+    nay: "Voted to keep the war going"
+  senate-2026-244:
+    what: "Ending the war on Iran, September 2026 (H.Con.Res. 89)"
+    yea: "Voted to end the war"
+    nay: "Voted to keep the war going"

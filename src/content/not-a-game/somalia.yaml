@@ -1,0 +1,35 @@
+name: "Somalia"
+did: bombed
+piece: drone
+since: 2026-01-01
+when: "All year"
+at: [45.5, 4]
+stands: [55, 1]
+scorch: ["Somalia"]
+line: "107 strikes this year. When did you last hear about one?"
+checked: 2026-12-28
+
+toll: { text: "New America estimates 178 to 463 militants and 11 or 12 civilians killed in Trump's second term so far. Those are the ones anyone could count.", source: examiner }
+said: { text: "To stop al-Shabaab and the Islamic State from being able to threaten the US and its allies.", source: cfr }
+
+facts:
+  - { text: "The military says it has carried out 107 strikes in Somalia in 2026, most recently on December 9.", source: examiner }
+  - { text: "26 of them were in January alone.", source: newamerica }
+  - { text: "It won't say how many strikes hit the town of Jamaame, or with what weapons.", source: aljazeera }
+
+people:
+  - { text: "At least 12 people, eight of them children, killed in Jamaame on November 15, 2025, a Guardian investigation found. The US has never admitted it.", source: guardian }
+  - { text: "Abdiqadir Salah was seven when shrapnel hit him in that offensive. In September, surgeons took out two pieces. They left the third, because removing it could paralyze him.", source: aljazeera }
+  - { text: "Ali Aden Borrow's wife was nine months pregnant. He says debris from an air strike killed her and the baby.", source: aljazeera }
+
+history:
+  - { year: "1993", text: "US helicopters fire missiles into a house in Mogadishu full of clan elders. The Red Cross counts 54 dead. The US side says it was a war council. Somali accounts say it was a peace meeting.", source: monday }
+  - { year: "2007 to 2025", text: "Airwars documents at least 216 civilians killed or hurt by US strikes. That's the least it could be, not the most.", source: aljazeera }
+
+sources:
+  - { id: examiner, title: "Where the US military carried out strikes in 2026", publisher: "Washington Examiner", date: "December 22, 2026", url: "https://www.washingtonexaminer.com/pentagon-posture/4833671/us-military-campaigns-2026-somalia-iran-venezuela-caribbean/" }
+  - { id: cfr, title: "A Guide to Trump's Second-Term Military Strikes and Actions", publisher: "Council on Foreign Relations", date: "March 3, 2026", url: "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions" }
+  - { id: newamerica, title: "AFRICOM Confirms 63 Strikes in Somalia in 2026", publisher: "New America", date: "May 29, 2026", url: "https://www.newamerica.org/insights/africom-confirms-63-strikes-in-somalia-in-2026/" }
+  - { id: aljazeera, title: "The human cost of surging US air strikes in Somalia", publisher: "Al Jazeera", date: "October 20, 2026", url: "https://www.aljazeera.com/news/2026/10/20/us-air-strikes-surge-in-somalia-as-families-seek-answers" }
+  - { id: guardian, title: "Killed walking home from school: why did Somali children become targets of US drone strikes?", publisher: "The Guardian, via inkl", date: "June 16, 2026", url: "https://www.inkl.com/news/killed-walking-home-from-school-why-did-somali-children-become-targets-of-us-drone-strikes" }
+  - { id: monday, title: "Bloody Monday raid", publisher: "Wikipedia", date: "2026", url: "https://en.wikipedia.org/wiki/Bloody_Monday_raid" }

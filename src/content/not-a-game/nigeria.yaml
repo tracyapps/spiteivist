@@ -1,0 +1,29 @@
+name: "Nigeria"
+did: bombed
+piece: drone
+since: 2026-05-16
+when: "May"
+at: [13, 12]
+stands: [1, -3]
+scorch: ["Nigeria"]
+line: "Trump called it \"flawlessly executed.\" The village head has a list of 27 names."
+checked: 2026-12-28
+
+toll: { text: "The US says it killed more than 175 Islamic State fighters. The head of Metele village says 27 civilians died there. The military hasn't answered questions about it.", source: dropsite }
+said: { text: "To go after the Islamic State, and, says Trump, to protect Christians.", source: dropsite }
+
+facts:
+  - { text: "The strikes ran from May 16 to 18 in Borno state, together with Nigeria's military.", source: dropsite }
+  - { text: "The legal excuse is the 2001 law about the people behind September 11.", source: military }
+  - { text: "Days earlier, the Pentagon's own watchdog had reported that it can't carry out its plan for protecting civilians. The money and the staff had been cut.", source: dropsite }
+
+people:
+  - { text: "Yagana Ya-Umar, a mother of four. She made it to the hospital and died there.", source: dropsite }
+  - { text: "Women cooking and children playing, says Goni Ahmed, who was there just before the bombs. Twelve of the 27 people on the village's list are women and children.", source: dropsite }
+
+history:
+  - { year: "2025", text: "On Christmas Day, the US bombs Nigeria for the first time.", source: dropsite }
+
+sources:
+  - { id: dropsite, title: "U.S.-Nigerian Strikes Killed Dozens of Civilians, Villagers Say", publisher: "Drop Site News", date: "June 8, 2026", url: "https://www.dropsitenews.com/p/united-states-nigeria-iswap-borno-strikes-civilian-casualties" }
+  - { id: military, title: "Trump Ordered Strikes in 8 Countries in 2026, More Than Obama's Peak of 7", publisher: "Military.com", date: "December 28, 2026", url: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7" }

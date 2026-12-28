@@ -1,0 +1,6 @@
+---
+/* a source number, like [2], that jumps to the source list at the bottom of the page */
+interface Props { id: string; sources: { id: string }[] }
+const { id, sources } = Astro.props;
+---
+<a class="src" href={`#source-${id}`}><span class="sr">source </span>[{sources.findIndex(s => s.id === id) + 1}]</a>

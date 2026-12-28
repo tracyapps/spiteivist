@@ -1,0 +1,31 @@
+name: "Ecuador"
+did: bombed
+piece: jet
+since: 2026-03-03
+when: "March"
+at: [-77.2, 0.3]
+stands: [-91, -7]
+scorch: ["Ecuador"]
+line: "They released a video of a drug camp blowing up. It was a dairy farm."
+checked: 2026-12-28
+
+toll: { text: "Four dairy farm workers detained and tortured by Ecuadorian soldiers, Human Rights Watch found. None was charged with anything.", source: hrw }
+said: { text: "That it was a camp where about 50 drug traffickers trained, says Ecuador's government. It hasn't shown any evidence.", source: gvwire }
+
+facts:
+  - { text: "In a letter dated March 9, Trump told Congress that US and Ecuadorian forces had struck facilities tied to a designated terrorist group.", source: military }
+  - { text: "Who pulled the trigger is disputed. The Pentagon said the March 6 strike was done \"jointly.\" Two US officials told the New York Times that Ecuadorian helicopters did the bombing and a US helicopter helped.", source: gvwire }
+  - { text: "Human Rights Watch found no credible evidence that the properties had anything to do with armed groups.", source: hrw }
+
+people:
+  - { text: "Miguel, 32, a carpenter and father of two. He says he paid $9,000 for the farm about six years ago and built it up to more than 50 cows.", source: gvwire }
+  - { text: "The crews of two fishing boats attacked by armed drones in March. Survivors say men in uniforms with US flag patches detained them. The US denies it did this.", source: hrw }
+  - { text: "The eight people aboard the fishing boat Fiorella, missing since January 20.", source: hrw }
+
+voices:
+  - { quote: "They poured water on me and then shocked me, and I passed out. I lost consciousness at least twice.", who: "One of the four farm workers, to Human Rights Watch", source: hrw }
+
+sources:
+  - { id: hrw, title: "US/Ecuador: Abuses Proliferate as Security Cooperation Deepens", publisher: "Human Rights Watch", date: "July 21, 2026", url: "https://www.hrw.org/news/2026/07/21/us/ecuador-abuses-proliferate-as-security-cooperation-deepens" }
+  - { id: gvwire, title: "The US Said It Helped Bomb a Drug Camp. It Was a Dairy Farm.", publisher: "The New York Times, via GV Wire", date: "March 25, 2026", url: "https://gvwire.com/2026/03/25/the-us-said-it-helped-bomb-a-drug-camp-it-was-a-dairy-farm/" }
+  - { id: military, title: "Trump Ordered Strikes in 8 Countries in 2026, More Than Obama's Peak of 7", publisher: "Military.com", date: "December 28, 2026", url: "https://www.military.com/trump-ordered-strikes-in-8-countries-in-2026-more-than-obamas-peak-of-7" }
