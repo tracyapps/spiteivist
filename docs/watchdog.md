@@ -26,6 +26,8 @@ On a day with no news, you hear nothing.
 
 When you change the list in a pull request, the scan runs on that branch and fills in the new data, so the preview is real. It also reports each new bill's official title, so a wrong number is easy to catch.
 
+After the scan saves its data to a pull request, GitHub may show the checks as "waiting for approval", because a robot made the last commit. That's normal, and you can still merge.
+
 ## Turn on the last piece: a free key
 
 Without a key, the scan borrows a shared one that runs out quickly. The only part that can't work without yours is outside spending (super PACs).
