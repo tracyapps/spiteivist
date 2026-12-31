@@ -1,5 +1,5 @@
 {
- "scannedTo": "2026-12-30T17:34:06.497Z",
+ "scannedTo": "2026-12-31T16:35:15.853Z",
  "flagged": {
   "119-s-527": "new",
   "119-hr-2290": "Presented to President.",
@@ -24,7 +24,7 @@
   "119-s-282": "Presented to President.",
   "119-hr-2001": "Presented to President.",
   "119-s-4035": "Presented to President.",
-  "119-s-296": "Presented to President.",
+  "119-s-296": "Vetoed by President.",
   "119-s-71": "Presented to President.",
   "119-s-3467": "Presented to President.",
   "119-hr-6332": "Presented to President.",
@@ -100,7 +100,12 @@
   "119-hr-7959": "new",
   "119-hr-9237": "Presented to President.",
   "119-hr-8481": "Presented to President.",
-  "119-s-6069": "new"
+  "119-s-6069": "new",
+  "119-s-6024": "new",
+  "119-hr-5682": "Vetoed by President.",
+  "119-s-5848": "Vetoed by President.",
+  "119-hr-5238": "new",
+  "119-s-4631": "new"
  },
  "agentsTo": null
 }
