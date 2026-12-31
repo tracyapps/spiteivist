@@ -1,20 +1,21 @@
 # The bombing of Cuba. Written 2026-12-28, the day it started. MOVING FAST: re-check before every edit.
 # The board and Cuba's own page (people, history, who gets paid) are in src/content/not-a-game/cuba.yaml.
+# AFTER JANUARY 5: update the summary, status and urgentNote with how the House voted, then point it at the Senate.
 # When the new war powers resolution is filed (after January 3), put its number in `bill` here and in src/data/watchlist.yaml.
 
 title: "They bombed Cuba at 2 a.m. and nobody asked you"
 short: "the bombing of Cuba"
 summary: >-
   On December 28, US jets dropped 32 bombs on Havana's port. Congress didn't vote on it. The same Congress had a
-  chance to stop this in April and threw the question out. Votes to end it are coming once the new Congress
-  starts January 3, and most of the country is already against this war.
+  chance to stop this in April and threw the question out. The new House is expected to vote on ending it
+  Tuesday, January 5, and most of the country is already against this war.
 bill:
   number: "War powers resolution on Cuba"
-  status: "Not filed yet. Senate Democrats say they'll file one, and Sen. Tim Kaine expects votes once the new Congress starts January 3. The last House version, H.Con.Res. 106, never got a vote and dies that day."
-  url: "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"
+  status: "The House is expected to vote Tuesday, January 5. No number yet, because the new Congress doesn't start until January 3. The last House version, H.Con.Res. 106, never got a vote and dies that day."
+  url: "https://www.spokesman.com/stories/2026/dec/30/cuba-strike-adds-to-crowded-agenda-for-new-congres/"
 urgent: true
-urgentNote: "The bombing started December 28. Votes to stop it could come soon after January 3."
-checked: 2026-12-28
+urgentNote: "The House is expected to vote Tuesday, January 5. Write or call before then."
+checked: 2026-12-31
 order: 1
 
 facts:
@@ -22,6 +23,14 @@ facts:
     source: cbs
   - text: "About 6,000 people live near the shipyard that was hit. Cuba's government says one person was injured."
     source: ap
+  - text: "The House is expected to vote Tuesday, January 5, on a resolution against the strikes. Rep. Gregory Meeks, who's about to chair Foreign Affairs, says it will pass, and that he expects Trump to veto it."
+    source: rollcall
+  - text: "It's a joint resolution, so the Senate has to pass it too. It can't be filibustered there."
+    source: rollcall
+  - text: "If Trump vetoes it, overriding him takes two-thirds of the House and two-thirds of the Senate. That's why Republicans need to hear from you too."
+    source: constitution
+  - text: "Trump sent Congress the formal notice on December 29, the day after the bombs. It says he had the power as commander in chief."
+    source: notice
   - text: "Only Congress can declare war. It says so in Article I of the Constitution."
     source: constitution
   - text: "Asked about keeping it limited, Trump said: \"We may go all the way.\""
@@ -48,7 +57,8 @@ magnets:
     - text: "Babies in Cuba are dying at twice the rate they were, and our blockade is part of why."
       source: un
   ask:
-    - "Vote YES on a war powers resolution to end the attack on Cuba."
+    - "Vote YES on the war powers resolution to end the attack on Cuba."
+    - "When he vetoes it, vote to override him."
     - "Not one more dollar for bombing Cuba. Cut off the money."
     - "Put Rubio and Hegseth under oath, in public."
     - "End the fuel blockade. Let the oil and the medicine in."
@@ -85,6 +95,16 @@ sources:
     publisher: "Associated Press, via VINnews"
     date: "December 28, 2026"
     url: "https://vinnews.com/2026/12/28/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana/"
+  - id: rollcall
+    title: "Cuba strike adds to crowded agenda for new Congress"
+    publisher: "CQ-Roll Call, via The Spokesman-Review"
+    date: "December 30, 2026"
+    url: "https://www.spokesman.com/stories/2026/dec/30/cuba-strike-adds-to-crowded-agenda-for-new-congres/"
+  - id: notice
+    title: "Trump formally notifies Congress of U.S. military strikes in Cuba"
+    publisher: "NBC4 Washington"
+    date: "December 30, 2026"
+    url: "https://www.nbcwashington.com/news/national-international/trump-notifies-congress-u-s-military-strikes-cuba/4201314/"
   - id: senate
     title: "Roll call vote 108, on S.J.Res. 124"
     publisher: "U.S. Senate"
@@ -101,7 +121,7 @@ sources:
     date: "June 8, 2026"
     url: "https://news.un.org/en/story/2026/06/1167671"
   - id: constitution
-    title: "Constitution of the United States, Article I, Sections 8 and 9"
+    title: "Constitution of the United States, Article I, Sections 7, 8 and 9"
     publisher: "National Archives"
     date: "1787"
     url: "https://www.archives.gov/founding-docs/constitution-transcript"

@@ -11,7 +11,7 @@ bill:
   number: "Articles of impeachment"
   status: "The old ones (including H.Res. 1690 and H.Res. 1575) die when this Congress ends January 3. New ones have to be filed."
   url: "https://www.congress.gov/bill/119th-congress/house-resolution/1690"
-checked: 2026-12-28
+checked: 2026-12-31
 order: 10
 
 facts:
@@ -23,6 +23,10 @@ facts:
     source: clerk
   - text: "Rep. Steve Cohen filed 26 articles of impeachment in September, and read them out loud on the House floor in December."
     source: tracker
+  - text: "Then he bombed Cuba on December 28, also without a vote. Rep. Ro Khanna says \"the first thing Democrats must do after being sworn in on January 3 is impeach Trump.\""
+    source: khanna
+  - text: "Rep. Al Green said he'd file new articles over Cuba on December 31. He leaves Congress January 3 and they die the same day, so somebody else has to pick them up."
+    source: green
   - text: "Jamie Raskin is in line to run the Judiciary Committee, where impeachment starts. Asked if Trump has committed impeachable offenses, he said: \"Undoubtedly.\""
     source: snopes
   - text: "Hakeem Jeffries, set to be the next speaker, says of impeachment: \"we haven't ruled anything in and we haven't ruled anything out.\""
@@ -36,6 +40,8 @@ magnets:
       source: tracker
     - text: "He took us to war with Iran without asking Congress. That was your job, and he took it."
       source: record
+    - text: "First Iran, now Cuba. He keeps going to war without you, and you keep letting him."
+      source: khanna
     - text: "\"Present\" is not a position. It's hiding."
     - text: "If I broke the law at work, nobody would tell me the timing was bad."
   ask:
@@ -85,6 +91,16 @@ sources:
     publisher: "Political.org"
     date: "December 11, 2026"
     url: "https://political.org/2026/12/11/jeffries-says-democrats-have-ruled-nothing-in-on-trump-impeachment-will-push-accountability-agenda-in-january/"
+  - id: khanna
+    title: "Ro Khanna condemns Cuba strike, says Democrats 'must' impeach Trump when they take over Congress in January"
+    publisher: "Fox News"
+    date: "December 28, 2026"
+    url: "https://www.foxnews.com/politics/ro-khanna-condemns-cuba-strike-says-democrats-must-impeach-trump-they-take-congress-january"
+  - id: green
+    title: "House Democrat to file articles of impeachment against Trump"
+    publisher: "Just The News"
+    date: "December 30, 2026"
+    url: "https://justthenews.com/politics-policy/all-things-trump/house-democrat-file-articles-impeachment-against-trump"
   - id: constitution
     title: "Constitution of the United States, Article I, Sections 2 and 3"
     publisher: "National Archives"

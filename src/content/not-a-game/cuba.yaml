@@ -8,7 +8,7 @@ at: [-82.35, 23.13]
 stands: [-72, 32]
 scorch: ["Cuba"]
 line: "32 bombs on Havana's port, in the middle of the night, after a year of cutting off the island's fuel."
-checked: 2026-12-28
+checked: 2026-12-31
 story: cuba
 
 toll: { text: "One person injured, says Cuba's government. Nobody reported killed, as of the afternoon of December 28.", source: miami }
@@ -18,6 +18,8 @@ facts:
   - { text: "The strikes began at 2 a.m. Eastern. Trump told Fox News that 32 guided bombs were dropped. F-35 jets carried it out.", source: cbs }
   - { text: "US officials said the target was four warehouse units holding military drones. Cuba's foreign minister says there was no offensive military equipment there.", source: aljazeera }
   - { text: "Congress never voted on it. Republican Rep. Brian Fitzpatrick said the War Powers Act was violated, because the required notice didn't happen. Trump says, \"We told Congress.\"", source: cbslive }
+  - { text: "The formal notice came the next day, December 29. It says he had the power as commander in chief.", source: notice }
+  - { text: "The new House is expected to vote on ending it Tuesday, January 5.", source: rollcall }
   - { text: "Asked about keeping it limited, Trump said: \"We may go all the way.\"", source: cbslive }
   - { text: "Cuba cut diplomatic ties, ordered American diplomats out, and said it wants to avoid a wider fight but will defend itself.", source: miami }
   - { text: "This started long before the bombs. In January the US declared an emergency and choked off Cuba's fuel. By May, blackouts regularly ran past 20 hours a day.", source: un }
@@ -52,6 +54,8 @@ sources:
   - { id: ap, title: "Awoken by the sounds of explosions, Cubans fear what will come next after US attack on Havana", publisher: "Associated Press, via VINnews", date: "December 28, 2026", url: "https://vinnews.com/2026/12/28/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana/" }
   - { id: afp, title: "Seen and heard in Havana after US strikes on Cuba", publisher: "AFP, via Yahoo News", date: "December 28, 2026", url: "https://www.yahoo.com/news/world/articles/seen-heard-havana-us-strikes-134511876.html" }
   - { id: un, title: "Children are dying as US sanctions push Cuba to the brink, warns UN human rights chief", publisher: "UN News", date: "June 8, 2026", url: "https://news.un.org/en/story/2026/06/1167671" }
+  - { id: notice, title: "Trump formally notifies Congress of U.S. military strikes in Cuba", publisher: "NBC4 Washington", date: "December 30, 2026", url: "https://www.nbcwashington.com/news/national-international/trump-notifies-congress-u-s-military-strikes-cuba/4201314/" }
+  - { id: rollcall, title: "Cuba strike adds to crowded agenda for new Congress", publisher: "CQ-Roll Call, via The Spokesman-Review", date: "December 30, 2026", url: "https://www.spokesman.com/stories/2026/dec/30/cuba-strike-adds-to-crowded-agenda-for-new-congres/" }
   - { id: senate, title: "Roll call vote 108, on S.J.Res. 124", publisher: "U.S. Senate", date: "April 28, 2026", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00108.htm" }
   - { id: benzinga, title: "8 Stocks That Could Benefit From a Cuba Regime Shift", publisher: "Benzinga", date: "December 28, 2026", url: "https://www.benzinga.com/markets/equities/26/12/64446957/stocks-benefit-cuba-regime-shift-cruise-mastec-exxon-marriott" }
   - { id: platt, title: "Platt Amendment (1903)", publisher: "National Archives", date: "1903", url: "https://www.archives.gov/milestone-documents/platt-amendment" }
