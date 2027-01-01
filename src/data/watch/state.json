@@ -1,5 +1,5 @@
 {
- "scannedTo": "2026-12-31T16:35:15.853Z",
+ "scannedTo": "2027-01-01T16:51:10.374Z",
  "flagged": {
   "119-s-527": "new",
   "119-hr-2290": "Presented to President.",
@@ -102,10 +102,12 @@
   "119-hr-8481": "Presented to President.",
   "119-s-6069": "new",
   "119-s-6024": "new",
-  "119-hr-5682": "Vetoed by President.",
+  "119-hr-5682": "Without objection, the veto message of the President on the bill, H.R. 5682, together with the accompanying bill, is referred to the Committee on Natural Resources.",
   "119-s-5848": "Vetoed by President.",
   "119-hr-5238": "new",
-  "119-s-4631": "new"
+  "119-s-4631": "new",
+  "119-hres-1712": "new",
+  "119-hr-8103": "new"
  },
  "agentsTo": null
 }
