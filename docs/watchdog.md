@@ -6,7 +6,7 @@ A scan that checks Congress every day, so nobody has to. It feeds [/issues/watch
 
 | When | What | Where it ends up |
 | --- | --- | --- |
-| Every day, about 2 am Chicago | Status of every bill on the list, and how each member voted on it | The Watchdog page and the state pages |
+| Every day, usually between 10 am and noon Chicago | Status of every bill on the list, and how each member voted on it | The Watchdog page and the state pages |
 | Every day | New bills whose titles match a phrase you picked, and what passed or became law | A comment on the **Watchdog** issue on GitHub, which emails you |
 | Every day | Watched topics on the House floor schedule for the week | The Watchdog issue |
 | Every day | Stock trade reports filed by House members, and newly registered foreign agents | The site |
